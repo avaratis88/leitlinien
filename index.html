@@ -52,7 +52,7 @@ h1,h2,h3{font-stretch:82%;font-weight:700;line-height:1.12;margin:0;text-wrap:ba
 .ab,.ll .ab{color:var(--alt);font-weight:600}
 
 .neu{margin:18px 0 -8px;color:var(--mut);font-size:15px}.neu a{display:inline-block;padding:8px 0}
-.hi h3{margin:14px 0 2px}.hi h3+ul{margin-bottom:22px}
+.th .meta{margin:4px 0 0}
 
 /* Leitlinie */
 .kopf{padding-block:26px 16px}
@@ -179,13 +179,18 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 90px}
 <p>Die .txt erst danach in der App vom Homebildschirm einfügen: Auf dem iPhone haben Browser und Homebildschirm-App getrennten Speicher.</p></details><!--app-ende--></footer>
 <script>
 {
-/*daten*/let LL=[],SYN=[],GR={},FG={},VERLAUF=[];
+/*daten*/let LL=[],SYN=[],GR={},FG={};
 /*daten-ende*/const pass=r=>!st.g||(st.g==='schl'?/Schlüsselempf/.test(r[4]||''):FG[st.g][1].includes(r[1]));
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // längengleiche Faltung, damit Trefferpositionen zum Original passen
 const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.toLowerCase()].map(c=>M[c]||c).join('');
-// Update-Historie der App, Neuestes zuerst: [Datum, Änderungen]. Änderungen an Leitlinien stehen in VERLAUF bei den Inhalten: [Datum, Text, Kürzel]
-const UPDATES=[['26.12.2026',['Update-Historie','Neuer Aufbau: Übersicht nach Themen, Notfallabläufe auf der Startseite, je Leitlinie Kurzfassung, Abläufe, Tabellen und Empfehlungen','Empfehlungsnummern öffnen die Empfehlung direkt, ohne die Seite zu verlassen','Suche nach Leitlinie sortiert, findet auch Abläufe und Tabellen','Kapitel als gelesen markieren','App für den Homebildschirm, offline nutzbar, Inhalte per .txt']]];
+// Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
+let UPDATES=[];
+/*app*/UPDATES=[
+['2.0','26.12.2026',['Startseite mit Notfallabläufen und allen Leitlinien nach Themen, abgelaufene markiert','Je Leitlinie Kurzfassung, Abläufe, Tabellen und Empfehlungen, mit Kapitelliste zum Springen','Empfehlungsnummern öffnen die Empfehlung direkt, ohne die Seite zu verlassen','Suche nach Leitlinie sortiert, findet auch Abläufe und Tabellen','Neue Gestaltung für Handy und Computer, hell und dunkel','Update-Historie']],
+['1.1','26.12.2026',['Kapitel als gelesen markieren']],
+['1.0','26.12.2026',['Erste App: installierbar, offline nutzbar, Inhalte per .txt']]];
+/*app-ende*/
 let FS=[],L,st={l:'',tab:'k',g:'',q:''};
 // Themen der Übersicht. Neue Leitlinie: Kürzel hier eintragen, sonst erscheint sie unter „Weitere“.
 const THEMEN=[['Atemweg und Beatmung','awm bea niv'],['Intensivmedizin','sep das net hap lm'],['Hämodynamik und Volumen','hm hmk vo'],['Perioperativ und Schmerz','akut an hy pap fr'],['Regionalanästhesie','ra rap hg la'],['Geburtshilfe','gh pph'],['Kinder','nz ki med ed osa fk'],['Notfall und Schockraum','pt gz anaph mh']];
@@ -238,17 +243,13 @@ const alt=l=>{const d=ende(l);return d&&d<new Date()},offen=l=>!ende(l);
 const gilt=l=>alt(l)?`<span class="ab">abgelaufen ${l.bis.slice(-7).replace('.','/')}</span>`:offen(l)?'<span class="ab">Gültigkeit offen</span>':`<span>gültig bis ${l.bis.slice(-7).replace('.','/')}</span>`;
 const zeile=l=>`<li><a href="#${l.id}"><b>${esc(l.titel)}${nRead(l)?` <span class="gel">${nRead(l)===l.kap.length?'✓ gelesen':`${nRead(l)} von ${l.kap.length} gelesen`}</span>`:''}</b><span>${stufe(l)||'–'}</span><span>${esc(l.reg.replace('AWMF ',''))}</span>${gilt(l)}</a></li>`;
 
-const tage=()=>{const z=d=>d.split('.').reverse().join('');return[...new Set([...UPDATES,...VERLAUF].map(x=>x[0]))].sort((a,b)=>z(b).localeCompare(z(a)))};
-function historie(){
- const li=a=>`<ul class="k">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
- return`<div class="w kopf"><h1>Update-Historie</h1></div><div class="w">${tage().map(d=>{const a=UPDATES.filter(x=>x[0]===d).flatMap(x=>x[1]),v=VERLAUF.filter(x=>x[0]===d);
-  return`<section class="th"><h2>${esc(d)}</h2><div class="hi">${v.length?`<h3>Leitlinien</h3>${li(v.map(([,t,ids])=>{const l=(ids||[]).map(i=>LL.find(l=>l.id===i)).filter(Boolean).map(l=>`<a href="#${l.id}">${esc(l.titel)}</a>${alt(l)?' (abgelaufen)':''}`).join(', ');return esc(t)+(l?`: ${l}`:'')}))}`:''}${a.length?`<h3>App</h3>${li(a.map(esc))}`:''}</div></section>`}).join('')}</div>`}
+const historie=()=>`<div class="w kopf"><h1>Update-Historie</h1></div><div class="w">${UPDATES.map(([v,d,a])=>`<section class="th"><div><h2>Version ${esc(v)}</h2><p class="meta">${esc(d)}</p></div><ul class="k">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>`;
 
 function heim(){
  const by=id=>LL.find(l=>l.id===id),da=new Set(THEMEN.flatMap(t=>t[1].split(' ')));
  const nf=NOTFALL.flatMap(([id,s,t])=>{const l=by(id),i=l?l.ablauf.findIndex(a=>at1(a).toLowerCase().startsWith(s)):-1;return i<0?[]:[`<li><a href="#${id}/a/${i}">${t}${alt(l)?'<small class="ab">Leitlinie abgelaufen</small>':offen(l)?'<small class="ab">Gültigkeit offen</small>':`<small>${stufe(l)} ${esc(l.reg.replace('AWMF ',''))}</small>`}</a></li>`]});
  const th=[...THEMEN.map(([t,ids])=>[t,ids.split(' ').map(by).filter(Boolean)]),['Weitere',LL.filter(l=>!da.has(l.id))]].filter(t=>t[1].length);
- return`<div id="notfall"><div class="w"><h1>Notfallabläufe</h1><p>Direkt zum Fließschema.</p><ul class="nf">${nf.join('')}</ul></div></div><div class="w"><p class="neu">Zuletzt aktualisiert am ${esc(tage()[0])}. <a href="#updates">Update-Historie</a></p>${th.map(([t,a])=>`<section class="th"><h2>${t}</h2><ul class="ll">${a.map(zeile).join('')}</ul></section>`).join('')}</div>`}
+ return`<div id="notfall"><div class="w"><h1>Notfallabläufe</h1><p>Direkt zum Fließschema.</p><ul class="nf">${nf.join('')}</ul></div></div><div class="w">${UPDATES.length?`<p class="neu">App-Version ${esc(UPDATES[0][0])} vom ${esc(UPDATES[0][1])}. <a href="#updates">Update-Historie</a></p>`:''}${th.map(([t,a])=>`<section class="th"><h2>${t}</h2><ul class="ll">${a.map(zeile).join('')}</ul></section>`).join('')}</div>`}
 
 // Verweise eines Kapitels auf Abläufe, Tabellen und Empfehlungen
 const quer=(k,i,ohneE)=>{const x=[...L.ablauf.map((a,j)=>a.k===i?`<a href="#${L.id}/a/${j}">Ablauf: ${esc(at1(a))}</a>`:''),...(L.tab||[]).map((t,j)=>t.k===i?`<a href="#${L.id}/t/${j}">Tabelle: ${esc(tt(t)[0])}</a>`:''),ohneE?'':`<a href="#${L.id}/e/${i}">${k.recs.length===1?'1 Empfehlung':k.recs.length+' Empfehlungen'} im Detail</a>`].filter(Boolean);return x.length?`<ul class="quer">${x.map(a=>`<li>${a}</li>`).join('')}</ul>`:''};
@@ -307,7 +308,7 @@ function route(zurueck){
  const h=decodeURIComponent(location.hash.slice(1)),neu=ORT!==h;if(ORT!==null&&neu)POS.set(ORT,ORTY);ORT=h;
  $('blatt').close();
  const m=/^([a-z0-9]+)(?:\/([ate])(?:\/(\d+))?|-(.+))?$/.exec(h),l=m&&LL.find(l=>l.id===m[1]);
- st={u:h==='updates',l:l?l.id:'',tab:l?m[4]?'e':m[2]||'k':'k',g:h[0]==='?'?st.g:'',q:h[0]==='?'?h.slice(1).trim():''};
+ st={u:h==='updates'&&UPDATES.length>0,l:l?l.id:'',tab:l?m[4]?'e':m[2]||'k':'k',g:h[0]==='?'?st.g:'',q:h[0]==='?'?h.slice(1).trim():''};
  if($('q').value.trim()!==st.q)$('q').value=st.q;
  draw();
  if(zurueck&&POS.has(h)){scrollTo(0,POS.get(h))}
@@ -346,7 +347,7 @@ function start(){FS=SYN.map(g=>g.map(fold));ORT=null;route()}
 const KEY='llk-inhalte';
 function parse(t){
  const o=JSON.parse(t.replace(/^\uFEFF/,'').trim()),need=x=>{if(!x)throw Error('Format')},A=Array.isArray,S=x=>typeof x==='string',web=x=>S(x)&&/^https:\/\//.test(x),nr=x=>S(x)&&/^[\wÀ-ÿ.-]+$/.test(x),nrs=x=>A(x)&&x.every(nr);
- need(o&&o.format===1&&S(o.stand)&&A(o.ll)&&o.ll.length&&A(o.syn)&&o.syn.every(g=>A(g)&&g.every(S))&&o.gr&&Object.values(o.gr).every(S)&&o.fg&&Object.values(o.fg).every(f=>A(f)&&S(f[0]))&&(!o.verlauf||A(o.verlauf)&&o.verlauf.every(v=>A(v)&&/^\d\d\.\d\d\.\d{4}$/.test(v[0])&&S(v[1])&&(!v[2]||A(v[2])&&v[2].every(S)))));
+ need(o&&o.format===1&&S(o.stand)&&A(o.ll)&&o.ll.length&&A(o.syn)&&o.syn.every(g=>A(g)&&g.every(S))&&o.gr&&Object.values(o.gr).every(S)&&o.fg&&Object.values(o.fg).every(f=>A(f)&&S(f[0])));
  need(new Set(o.ll.map(l=>l.id)).size===o.ll.length);
  for(const l of o.ll){
   need(/^[a-z0-9]+$/.test(l.id)&&['titel','art','reg','version','stand','bis','hinweis','zitat'].every(k=>S(l[k]))&&web(l.url)&&web(l.pdf)&&(!l.grade||l.grade.every(g=>o.fg[g])));
@@ -361,7 +362,7 @@ function parse(t){
  return o}
 const panel=open=>{$('imp').hidden=!open;$('cancel').hidden=!LL.length;$('out').hidden=$('suche').hidden=$('foot').hidden=$('impbar').hidden=open;if(open)$('sprung').hidden=true;$('impmsg').textContent='';if(!LL.length)$('help').open=true};
 function use(o){
- LL=o.ll;GR=o.gr;FG=o.fg;SYN=o.syn;VERLAUF=o.verlauf||[];
+ LL=o.ll;GR=o.gr;FG=o.fg;SYN=o.syn;
  const d=new Date(o.stand);$('stand').textContent=`Stand der Inhalte: ${isNaN(d)?o.stand:d.toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}`;
  panel(false);start()}
 function load(t){

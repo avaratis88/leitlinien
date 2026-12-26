@@ -63,7 +63,8 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 .warn{border:1.5px solid var(--hot);border-radius:6px;padding:10px 14px;margin:18px 0 0;max-width:80ch}
 footer{margin-top:52px;border-top:1px solid var(--line);padding-block:20px 48px}a{color:var(--link)}
 @media(max-width:600px){.fc,.fc .col{row-gap:42px}.fc{column-gap:44px;padding-right:20px}.nd{padding:10px 8px;font-size:13px}.nd b{font-size:14.5px}.nd.q{padding:12px 17px;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%)}.nd li,.nd em{padding:6px 4px}.fc text{font-size:13px}.rec{grid-template-columns:36px 72px 1fr}.wg .rec{grid-template-columns:36px 116px 1fr}.ln .rec{grid-template-columns:88px 100px 1fr}.rec p{grid-column:1/-1}.rec .p{text-align:right;order:1}.rec p{order:2}.seg{flex:1 1 100%}.seg button{flex:1;padding:0 8px}html{scroll-padding-top:190px}}
-.btn{min-height:44px;padding:0 18px;background:var(--blue);color:#fff;border:0;border-radius:6px;font-weight:600}
+.rd{min-height:44px;padding:0 14px;margin:0 0 10px;border:1px solid var(--line);border-radius:6px;background:none;font-size:15px}.rd[aria-pressed=true]{background:light-dark(#137a3a,#17673a);border-color:transparent;color:#fff}
+.btn{margin-bottom:6px;min-height:44px;padding:0 18px;background:var(--blue);color:#fff;border:0;border-radius:6px;font-weight:600}
 #imp p{max-width:75ch}#imp textarea{display:block;width:100%;max-width:75ch;margin-top:6px;font:inherit;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}
 #impmsg{color:var(--hot);font-weight:600}summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}
 [hidden]{display:none!important}
@@ -125,8 +126,13 @@ const wires=()=>document.querySelectorAll('.fc').forEach(b=>wire(b,L.ablauf[+b.d
 const wireRo=new ResizeObserver(wires);document.fonts?.ready.then(()=>wires());
 const flow=(a,i)=>`<h2>${esc(a.t)}</h2><div class="fc" data-i="${i}"><svg aria-hidden="true"></svg>${raster(a)}</div><p class="meta">${a.a?`<a href="${esc(a.url)}">${esc(a.quelle||'Originalalgorithmus (Anlage '+a.a+')')}</a>`:'Aus den verlinkten Empfehlungen abgeleitet, kein Originalalgorithmus der Leitlinie.'}</p>`;
 const tab=t=>`<h2>${esc(t.t)}</h2><div class="tb${t.w?' w':''}" tabindex="0"><table>${t.w?`<thead><tr>${t.z[0].map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.z.slice(t.w?1:0).map(z=>`<tr><th scope="row">${esc(z[0])}</th>${z.slice(1).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="meta">${esc(t.h||'')}</p>`;
+// Gelesen-Marken je Kapitel; neue Version der Leitlinie = wieder ungelesen
+const RKEY='llk-gelesen';let READ=new Set();try{READ=new Set(JSON.parse(localStorage.getItem(RKEY))||[])}catch{}
+const rk=(l,k)=>JSON.stringify([l.id,l.version,k.t]),nRead=l=>l.kap.filter(k=>READ.has(rk(l,k))).length;
+const rb=(l,k)=>{const on=READ.has(rk(l,k));return`<button class="rd" data-read="${l.kap.indexOf(k)}" aria-pressed="${on}" aria-label="Kapitel ${esc(k.t)} gelesen">${on?'✓ Gelesen':'Als gelesen markieren'}</button>`};
+const opts=()=>{$('ll').innerHTML=LL.map(l=>`<option value="${l.id}">${nRead(l)===l.kap.length?'✓ ':''}${esc(l.titel)}</option>`).join('');$('ll').value=L.id};
 const kurz=()=>L.ablauf.map((a,i)=>st.c===''||st.c===a.k?flow(a,i):'').join('')+(L.tab||[]).map(t=>st.c===''||st.c===t.k?tab(t):'').join('')+(st.c===''?`<h2>Zahlen zum Merken</h2><dl class="nums">${L.zahlen.map(z=>`<div><dt>${esc(z[0])}</dt><dd>${esc(z[1])} ${refs(z[2],L)}</dd></div>`).join('')}</dl>`:'')+
- L.kap.map((k,i)=>st.c!==''&&st.c!==i?'':`<h2>${esc(k.t)}</h2><ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>`).join('');
+ L.kap.map((k,i)=>st.c!==''&&st.c!==i?'':`<h2>${esc(k.t)}</h2>${rb(L,k)}<ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>`).join('');
 const list=()=>{const gs=st.q?groups(st.q):[];let n=0;
  const h=(st.q?LL:[L]).map(l=>l.kap.map((k,i)=>{if(!st.q&&st.c!==''&&st.c!==i)return'';const ok=t=>gs.every(g=>has(fold(t+' '+k.t),g));
   const direct=t=>gs.some(g=>has(fold(t),g));
@@ -134,18 +140,19 @@ const list=()=>{const gs=st.q?groups(st.q):[];let n=0;
   const num=/^e?\s?\d+(\.s?\d+)*[ab]?$/i.test(st.q)?st.q.replace(/\D*/,''):'';
   const a=k.recs.filter(r=>pass(r)&&(f(r[2])||r[0].toLowerCase()===st.q.trim().toLowerCase()||num&&r[0].replace(/[ab]$/,'')===num.replace(/[ab]$/,'')));
   const b=st.g?[]:k.info.filter(r=>f(r[0]));n+=a.length+b.length;
-  return a.length+b.length?`<section class="${l.grade?'wg':''}${l.kap.some(k=>k.recs.some(r=>r[0].length>7))?' ln':''}"><h2>${LL.length>1&&st.q?esc(l.titel)+': ':''}${esc(k.t)}</h2>${a.map(r=>row(l,r,gs)).join('')}${b.map(r=>inf(r,gs)).join('')}</section>`:''}).join('')).join('');
+  return a.length+b.length?`<section class="${l.grade?'wg':''}${l.kap.some(k=>k.recs.some(r=>r[0].length>7))?' ln':''}"><h2>${LL.length>1&&st.q?esc(l.titel)+': ':''}${esc(k.t)}</h2>${st.q?'':rb(l,k)}${a.map(r=>row(l,r,gs)).join('')}${b.map(r=>inf(r,gs)).join('')}</section>`:''}).join('')).join('');
  return[n,h]};
 const filt=()=>`<div class="chips" role="group" aria-label="Empfehlungsgrad">${[['','Alle Grade'],...[...new Set((st.q?LL:[L]).flatMap(l=>l.grade||['soll','sollte','kann']))].map(g=>[g,esc(FG[g][0])])].map(g=>`<button data-g="${g[0]}" aria-pressed="${st.g===g[0]}">${g[1]}</button>`).join('')}</div>`;
 function meta(){const n=L.kap.reduce((a,k)=>a+k.recs.length,0);
  $('sub').innerHTML=`<b>${esc(L.titel)}</b>, ${esc(L.art)}, ${esc(L.reg)}, Version ${esc(L.version)}. Stand ${esc(L.stand)}, gültig bis ${esc(L.bis)}${new Date(L.bis.split('.').reverse().join('-')+'T23:59:59')<new Date()?' <b class="exp">abgelaufen</b>':''} ${L.geprueft?` (${L.status?esc(L.status)+', ':''}geprüft am ${esc(L.geprueft)})`:''}.`;
+ $('sub').innerHTML+=` <b>${nRead(L)} von ${L.kap.length}</b> Kapiteln gelesen.`;
  $('foot').innerHTML=`<p>${n} Empfehlungen in eigener Kurzformulierung, kein Originalwortlaut. Maßgeblich ist die <a href="${esc(L.pdf)}">Langfassung</a>, aktueller Status im <a href="${esc(L.url)}">AWMF-Register</a>. Ersetzt nicht den Klinikstandard.</p><p>${esc(L.hinweis)}</p><p>${esc(L.zitat)}</p>`;$('foot').hidden=false}
 function draw(){
  if(!LL.length)return;
- L=LL.find(l=>l.id===st.l)||LL[0];$('ll').value=L.id;meta();
+ L=LL.find(l=>l.id===st.l)||LL[0];opts();meta();
  $('mk').setAttribute('aria-pressed',st.m==='k'&&!st.q);$('mv').setAttribute('aria-pressed',st.m==='v'&&!st.q);$('x').hidden=!st.q;
  $('chips').hidden=!!st.q;$('chips').style.display=st.q?'none':'';
- $('chips').innerHTML=`<button data-c="" aria-pressed="${st.c===''}">Alle Kapitel</button>`+L.kap.map((k,i)=>`<button data-c="${i}" aria-pressed="${st.c===i}">${esc(k.k)}</button>`).join('');
+ $('chips').innerHTML=`<button data-c="" aria-pressed="${st.c===''}">Alle Kapitel</button>`+L.kap.map((k,i)=>`<button data-c="${i}" aria-pressed="${st.c===i}">${READ.has(rk(L,k))?'✓ ':''}${esc(k.k)}</button>`).join('');
  if(!st.q&&st.m==='k'){$('out').innerHTML=kurz();wireRo.disconnect();document.querySelectorAll('.fc').forEach(e=>wireRo.observe(e));wires();return}
  const[n,h]=list();
  $('out').innerHTML=filt()+(st.q?`<p class="meta">${n} Treffer für „${esc(st.q)}“, inklusive Synonyme</p>`:'')+(h||'<p>Nichts gefunden. Kürzerer Begriff oder „Alle Grade“ hilft oft weiter.</p>');
@@ -157,7 +164,7 @@ $('mk').onclick=()=>mode('k');$('mv').onclick=()=>mode('v');
 $('x').onclick=()=>{$('q').value='';st.q='';draw();$('q').focus()};
 $('q').oninput=()=>{st.q=$('q').value.trim();draw();top()};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('chips').scrollLeft;st.c=b.dataset.c===''?'':+b.dataset.c;draw();$('chips').scrollLeft=x;top()};
-$('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){if(location.hash==='#'+b.dataset.r)go(b.dataset.r);else location.hash=b.dataset.r}else if('g'in b.dataset){st.g=b.dataset.g;draw()}};
+$('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.read){const k=rk(L,L.kap[b.dataset.read]),x=$('chips').scrollLeft;READ.delete(k)||READ.add(k);try{localStorage.setItem(RKEY,JSON.stringify([...READ]))}catch{}draw();$('chips').scrollLeft=x;document.querySelector(`[data-read="${b.dataset.read}"]`)?.focus({preventScroll:true});return}if(b.dataset.r){if(location.hash==='#'+b.dataset.r)go(b.dataset.r);else location.hash=b.dataset.r}else if('g'in b.dataset){st.g=b.dataset.g;draw()}};
 const hash=()=>{const h=location.hash.slice(1);if(LL.some(l=>h.startsWith(l.id+'-')))go(h)};addEventListener('hashchange',hash);
 $('ll').onchange=()=>{st={...st,l:$('ll').value,c:'',g:'',q:''};$('q').value='';try{localStorage.setItem('llk-leitlinie',st.l)}catch{}draw()};
 // Inhalte kommen aus der eingefügten .txt und bleiben auf dem Gerät. Erzeugt wird sie mit werkzeug/export.mjs.
@@ -182,7 +189,7 @@ function use(o){
  LL=o.ll;GR=o.gr;FG=o.fg;FS=o.syn.map(g=>g.map(fold));
  st={m:'k',c:'',g:'',q:'',l:LL[0].id};$('q').value='';
  try{if(localStorage.getItem('llk-modus')==='v')st.m='v';const x=localStorage.getItem('llk-leitlinie');if(LL.some(l=>l.id===x))st.l=x}catch{}
- $('ll').hidden=LL.length<2;$('ll').innerHTML=LL.map(l=>`<option value="${l.id}">${esc(l.titel)}</option>`).join('');
+ $('ll').hidden=LL.length<2;
  const d=new Date(o.stand);$('stand').textContent=`${LL.length} Leitlinien, Stand der Inhalte: ${isNaN(d)?o.stand:d.toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}`;
  panel(false);draw();hash()}
 function load(t){

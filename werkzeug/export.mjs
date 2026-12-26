@@ -16,7 +16,7 @@ if (a < 0 || b < 0) throw Error('Datenblock (const LL= bis const pass=) nicht ge
 // nd() liefert hier keinen HTML-Text, sondern eine Marke auf den Knoten
 const nodes = [];
 const nd = (n, c, t, d = '', e = [], o = [], w = '') => { nodes.push([n, c, t, d, e, o, w]); return `\u0001${nodes.length - 1}\u0002`; };
-const { LL, SYN, GR, FG } = vm.runInNewContext(html.slice(a, b) + ';({LL,SYN,GR,FG})', { nd });
+const { LL, SYN, GR, FG, VERLAUF } = vm.runInNewContext(html.slice(a, b) + ';({LL,SYN,GR,FG,VERLAUF})', { nd });
 
 // Raster eines Ablaufs: Knoten = Array, Spalte = {col:[Knoten]}, Leerfeld = null
 function raster(a) {
@@ -43,7 +43,7 @@ const ll = LL.map(({ anlage, ablauf, ...l }) => ({
 }));
 
 const stand = new Date(Math.floor(fs.statSync(src).mtimeMs / 1000) * 1000).toISOString().replace('.000', '');
-const txt = JSON.stringify({ format: 1, stand, ll, syn: SYN, gr: GR, fg: FG });
+const txt = JSON.stringify({ format: 1, stand, ll, syn: SYN, gr: GR, fg: FG, verlauf: VERLAUF });
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'leitlinien-inhalte.txt'), txt);
 fs.writeFileSync(path.join(out, 'leitlinien.json'), JSON.stringify({ stand, bytes: Buffer.byteLength(txt) }));

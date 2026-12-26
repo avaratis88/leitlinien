@@ -12,7 +12,7 @@ Erzeugt `leitlinien-inhalte.txt` und `leitlinien.json` (`stand`, `bytes`). Der S
 
 ## App ändern
 
-Bei jeder Änderung in `sw.js` die Versionsnummer in `CACHE` erhöhen.
+Bei jeder Änderung in `sw.js` die Versionsnummer in `CACHE` erhöhen und in `index.html` einen Eintrag in `UPDATES` (Update-Historie) ergänzen. Neue oder geänderte Leitlinien kommen in `VERLAUF` im Datenblock der Kompendium-HTML: `[Datum, Text, [Kürzel]]`.
 
 Neue Leitlinie: Kürzel in `THEMEN` in `index.html` eintragen, sonst steht sie in der Übersicht unter „Weitere“. `NOTFALL` legt die Notfallabläufe der Startseite fest.
 

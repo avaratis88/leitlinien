@@ -1,98 +1,191 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leitlinienkompendium</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#1440c4">
+<!--app--><meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a4c5b">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Leitlinien">
-<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><!--app-ende-->
 <style>
-@font-face{font-family:Archivo;font-weight:400 700;font-display:swap;src:url(archivo.woff2) format('woff2')}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1120);--ink:light-dark(#10162b,#e9edf8);--mut:light-dark(#525b75,#a5afc9);--line:light-dark(#d5daea,#2b3454);--soft:light-dark(#edf1ff,#161e38);--blue:light-dark(#1440c4,#1a3ba3);--link:light-dark(#1440c4,#9db6ff);--hot:light-dark(#d3301b,#ff8b75);--mark:light-dark(#ffe14d,#7a6300)}
+/*app*/@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo.woff2) format('woff2')}/*app-ende*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f191c);--soft:light-dark(#eaf2f2,#18272b);--line:light-dark(#cbdada,#2d4147);
+--ink:light-dark(#10262c,#e4eeee);--mut:light-dark(#4a6168,#9fb4b9);
+--tuch:light-dark(#0a4c5b,#0c3d49);--tuch2:light-dark(#1d6373,#1b5361);--link:light-dark(#086176,#83d2e0);
+--hot:light-dark(#b8281a,#ff9482);--rot:light-dark(#b8281a,#9c2a1d);--gruen:light-dark(#1c7440,#1c6339);--alt:light-dark(#8a5200,#f0bd6a);--mark:light-dark(#ffe14d,#7a6300);
+--top:64px;--tabs:49px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:150px}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--top) + var(--tabs) + 14px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1120px;margin:auto;padding-inline:max(4vw,16px)}
-header{background:var(--blue);color:#fff;padding-block:clamp(22px,4vw,44px) 18px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
-header p{margin:0;max-width:68ch}header a{color:#fff}
-#bar{position:sticky;top:0;z-index:5;background:var(--blue);padding-bottom:14px}
-#bar .w{display:flex;flex-wrap:wrap;gap:10px}
-.s{flex:1 1 300px;position:relative}
-#q{width:100%;height:48px;border:0;border-radius:6px;padding:0 48px 0 14px;font:inherit;font-size:17px;background:#fff;color:#10162b}
-#q::placeholder{color:#525b75}#q::-webkit-search-cancel-button{display:none}
-#x{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:#10162b;font-size:22px}
+.w{max-width:1160px;margin-inline:auto;padding-inline:max(3vw,16px)}
 button{font:inherit;cursor:pointer;color:inherit}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-.seg{display:flex;flex:0 1 auto;border:1px solid #fff;border-radius:6px;overflow:hidden}
-.seg button{min-height:46px;padding:0 16px;border:0;background:none;color:#fff;font-weight:600}
-.seg button[aria-pressed=true]{background:#fff;color:#1440c4}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-block:14px}
-.chips button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:none;font-size:15px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-h2{font-size:clamp(23px,3vw,30px);line-height:1.15;margin:44px 0 12px;letter-spacing:-.01em}
-h3{font-size:18px;margin:0 0 8px}
-.fc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px clamp(42px,8vw,84px);max-width:900px;padding-right:clamp(20px,4vw,40px);margin-top:18px}
-.fc>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.fc .col{display:flex;flex-direction:column;gap:46px}.w2{grid-column:1/-1}.r2{grid-row:span 2}.r4{grid-row:span 4}
-.nd{background:var(--soft);border:1.5px solid var(--link);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.35;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow-wrap:break-word;hyphens:auto}
-.nd b{font-size:17px;line-height:1.25}.nd span{margin-top:3px}
-.nd ul{list-style:none;padding:0;margin:9px 0 2px;display:grid;gap:6px}.nd li{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:7px 8px}
-.nd em{font-style:normal;font-weight:600;background:#ffe14d;color:#10162b;border-radius:5px;padding:7px 8px;margin-top:6px}
-.nd.st{background:var(--ink);color:var(--bg);border-color:var(--ink);border-radius:26px}
-.nd.q{background:var(--blue);color:#fff;border:0;border-radius:0;padding:14px 24px;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}
-.nd.no{background:light-dark(#d3301b,#a82616);border-color:transparent;color:#fff}.nd.ok{background:light-dark(#137a3a,#17673a);border-color:transparent;color:#fff}
-.nd.q .r,.nd.no .r,.nd.ok .r{color:#fff}.nd.st .r{color:inherit}.nd .rs{margin-top:4px}
-.fc text{font:600 14px Archivo,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
-.cj{--c:light-dark(#137a3a,#5fd08a)}.cx{--c:var(--hot)}.cn{--c:var(--ink)}
-.fc path{fill:none;stroke:var(--c);stroke-width:2.5}.fc polygon,.fc text{fill:var(--c)}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:0 28px;margin:0}
-.nums div{border-top:1px solid var(--line);padding:12px 0}.nums dt{font-size:25px;font-weight:700;line-height:1.15}.nums dd{margin:3px 0 0;color:var(--mut);font-size:15px}
-ul.k{margin:0;padding-left:20px}ul.k li{margin:7px 0;max-width:75ch}
-.r{border:0;background:none;padding:4px 3px;margin:-4px 0;color:var(--link);font-size:14px;text-decoration:underline;text-underline-offset:3px}
-.rec{display:grid;grid-template-columns:44px 72px minmax(0,1fr) auto;gap:4px 12px;padding:13px 0;border-top:1px solid var(--line);align-items:start}
-.rec p{margin:0;max-width:72ch}.rec small{display:block;color:var(--mut);font-size:14px}#ll{display:block;height:48px;width:100%;max-width:560px;margin:0 0 10px;border:0;border-radius:6px;padding:0 12px;font:inherit;font-size:17px;font-weight:600;background:#fff;color:#10162b}#ll[hidden]{display:none}.rec .n{font-weight:700;font-variant-numeric:tabular-nums}.rec .p{color:var(--mut);font-size:14px;white-space:nowrap}
-.rec:target,.rec.hit{background:var(--soft);box-shadow:-10px 0 var(--soft),10px 0 var(--soft)}
-.g{font-size:14px;font-weight:600;text-align:center;border:1.5px solid var(--link);border-radius:4px;padding:0 4px;color:var(--link);line-height:21px;white-space:nowrap}
-.g.soll{background:var(--blue);border-color:var(--blue);color:#fff}.g.kann{border-style:dashed}.g.nicht,.g.snicht{background:light-dark(#d3301b,#a82616);border-color:transparent;color:#fff}.g.text{border-color:transparent;color:var(--mut);font-weight:400}
-.wg .rec{grid-template-columns:44px 116px minmax(0,1fr) auto}.g.st{background:var(--blue);border-color:var(--blue);color:#fff}.g.ng{background:light-dark(#d3301b,#a82616);border-color:transparent;color:#fff}.g.sg,.g.eg{border-color:var(--hot);color:var(--hot)}.g.ek,.g.eg{border-style:dotted}.exp{display:inline-block;background:#d3301b;color:#fff;border-radius:4px;padding:1px 8px}.ln .rec{grid-template-columns:96px 116px minmax(0,1fr) auto}.tb.w table{min-width:760px}.tb.w th,.tb.w td{white-space:normal;text-align:left;vertical-align:top;min-width:120px}.g.of,.g.zu{border-style:dashed}
-.tb{overflow-x:auto}.tb table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.tb th,.tb td{border:1px solid var(--line);padding:6px 9px;text-align:center;white-space:nowrap}.tb th{text-align:left}.tb tr:nth-child(odd){background:var(--soft)}
-.tb thead th{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700;border-right-color:#ffffff59}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+h1,h2,h3{font-stretch:82%;font-weight:700;line-height:1.12;margin:0;text-wrap:balance;hyphens:auto}
+
+/* Kopfleiste */
+#bar{position:sticky;top:0;z-index:5;background:var(--tuch);color:#fff}
+#bar .w{display:flex;align-items:center;gap:14px;height:var(--top)}
+#heim{color:#fff;text-decoration:none;font-size:22px;font-stretch:78%;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:9px;min-height:44px}
+#heim svg{width:26px;height:26px;flex:none}
+#bar :focus-visible,#notfall :focus-visible{outline-color:#ffe14d}
+.s{flex:1;position:relative;max-width:620px;margin-left:auto}
+#q{width:100%;height:44px;border:0;border-radius:6px;padding:0 46px 0 14px;font:inherit;background:#fff;color:#10262c;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#4a6168;opacity:1}#q::-webkit-search-cancel-button{display:none}
+#x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#10262c;font-size:22px}
+
+/* Übersicht */
+#notfall{background:var(--tuch);color:#fff;padding-block:22px 34px}
+#notfall h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.01em}
+#notfall p{margin:6px 0 20px;color:#d5e6ea;max-width:60ch}
+.nf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nf a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;min-height:92px;padding:12px 14px;border-radius:6px;background:var(--tuch2);color:#fff;text-decoration:none;font-size:19px;line-height:1.15;font-weight:600;font-stretch:84%;hyphens:auto}
+.nf small{font-size:14px;font-weight:400;font-stretch:95%;color:#d5e6ea;line-height:1.25}
+.nf .ab{color:#ffd48a}
+.th{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 32px;padding-block:30px 0}
+.th h2{font-size:23px;padding-top:11px}
+.ll{list-style:none;margin:0;padding:0}
+.ll a{display:grid;grid-template-columns:minmax(0,1fr) 44px 76px 150px;gap:2px 14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.ll b{font-size:17px;font-weight:600;line-height:1.3;hyphens:auto}.ll .gel{font-weight:400;font-size:14px;color:var(--gruen);color:light-dark(#1c7440,#74cf9a);white-space:nowrap}
+.ll span{color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ab,.ll .ab{color:var(--alt);font-weight:600}
+
+/* Leitlinie */
+.kopf{padding-block:26px 16px}
+.kopf h1{font-size:clamp(28px,4.4vw,42px);letter-spacing:-.01em}
+.kopf p{margin:8px 0 0;color:var(--mut);max-width:80ch}
+.kopf .warn{color:var(--alt);font-weight:600}
+#tabs{position:sticky;top:var(--top);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+#tabs .w{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+#tabs a{flex:none;padding:12px 0 9px;border-bottom:3px solid transparent;color:var(--mut);text-decoration:none;font-weight:600;font-stretch:92%;line-height:24px}
+#tabs a[aria-current]{color:var(--ink);border-color:var(--link)}
+#tabs small{font-size:14px;font-weight:400;margin-left:3px;font-variant-numeric:tabular-nums}
+.sp{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 48px;align-items:start}
+.toc{position:sticky;top:calc(var(--top) + var(--tabs));max-height:calc(100vh - var(--top) - var(--tabs));overflow-y:auto;padding-block:26px 30px}
+.such .toc{top:var(--top)}
+.toc button,#blatt .ziel button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:7px 10px;font-size:15px;line-height:1.3;font-stretch:92%;border-radius:4px;color:var(--mut)}
+.toc button:hover{color:var(--ink)}
+.toc button[aria-current]{background:var(--soft);color:var(--ink);font-weight:600}
+.toc small,.ziel small{font-size:14px;font-variant-numeric:tabular-nums;font-weight:400}
+.in{padding-block:30px 20px;overflow-wrap:break-word}
+.in>section{margin-bottom:46px}
+.hk{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.hk h2{font-size:clamp(22px,2.6vw,27px)}.hk h2 a{text-decoration:none}.hk h2 a:hover{text-decoration:underline}
+.que{margin:-8px 0 12px}
+h3{font-size:18px;margin:26px 0 4px}
+.rd{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;margin:-8px 0;padding:0;border:0;background:none;color:var(--mut);font-size:15px}
+.rd i{width:20px;height:20px;border:1.5px solid var(--mut);border-radius:4px;display:grid;place-items:center;font:700 14px/1 Archivo,sans-serif;color:transparent}
+.rd[aria-pressed=true] i{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.quer{display:flex;flex-wrap:wrap;gap:2px 20px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}.quer a{display:inline-block;padding:6px 0}
+ul.k{margin:0;padding:0;list-style:none}ul.k li{margin:0;padding:9px 0 9px 18px;max-width:74ch;position:relative}
+ul.k li:before{content:'';position:absolute;left:0;top:18px;width:8px;height:2px;background:var(--link)}
+.r{border:0;background:none;padding:4px 3px;margin:-4px 0;color:var(--link);font-size:14px;font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:22px 30px;margin:0}
+.nums dt{font-size:27px;font-stretch:78%;font-weight:700;line-height:1.1}.nums dd{margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.4}
+
+/* Empfehlungen: Füllung = Stärke, Rot = Abraten */
+.rec{display:grid;grid-template-columns:var(--nr,40px) 104px minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line);align-items:start}
+.ln{--nr:58px}.ln2{--nr:92px}
+.rec p{margin:0;max-width:70ch}.rec small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.rec .n{font-weight:700;font-variant-numeric:tabular-nums}.rec .p{color:var(--mut);font-size:14px;line-height:24px;white-space:nowrap}
+.rec.tx{grid-template-columns:minmax(0,1fr) auto}
+.rec.hit{background:var(--soft);box-shadow:-12px 0 var(--soft),12px 0 var(--soft)}
+.g{font-size:14px;font-weight:600;font-stretch:92%;text-align:center;border:1.5px solid var(--tuch);border-radius:4px;padding:0 6px;line-height:21px;white-space:nowrap}
+.g.soll,.g.st{background:var(--tuch);color:#fff}
+.g.sollte,.g.sw{background:light-dark(#cfe4e7,#1f4650);border-color:transparent;color:light-dark(#0a4c5b,#cdeaf0)}
+.g.kann,.g.of,.g.zu,.g.ek{border-color:var(--link);color:var(--link)}.g.of,.g.zu{border-style:dashed}.g.ek{border-color:var(--line);color:var(--mut)}
+.g.nicht,.g.ng{background:var(--rot);border-color:var(--rot);color:#fff}
+.g.snicht,.g.sg{background:light-dark(#fbdcd7,#4d201a);border-color:transparent;color:light-dark(#96190d,#ffc0b5)}.g.eg{border-color:var(--hot);color:var(--hot)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.fil button{min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:6px;background:none;font-size:15px}
+.fil button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 mark{background:var(--mark);color:inherit;border-radius:2px}
 .meta{color:var(--mut);font-size:15px;max-width:75ch}
-.warn{border:1.5px solid var(--hot);border-radius:6px;padding:10px 14px;margin:18px 0 0;max-width:80ch}
-footer{margin-top:52px;border-top:1px solid var(--line);padding-block:20px 48px}a{color:var(--link)}
-@media(max-width:600px){.fc,.fc .col{row-gap:42px}.fc{column-gap:44px;padding-right:20px}.nd{padding:10px 8px;font-size:13px}.nd b{font-size:14.5px}.nd.q{padding:12px 17px;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%)}.nd li,.nd em{padding:6px 4px}.fc text{font-size:13px}.rec{grid-template-columns:36px 72px 1fr}.wg .rec{grid-template-columns:36px 116px 1fr}.ln .rec{grid-template-columns:88px 100px 1fr}.rec p{grid-column:1/-1}.rec .p{text-align:right;order:1}.rec p{order:2}.seg{flex:1 1 100%}.seg button{flex:1;padding:0 8px}html{scroll-padding-top:190px}}
-.rd{min-height:44px;padding:0 14px;margin:0 0 10px;border:1px solid var(--line);border-radius:6px;background:none;font-size:15px}.rd[aria-pressed=true]{background:light-dark(#137a3a,#17673a);border-color:transparent;color:#fff}
-.btn{margin-bottom:6px;min-height:44px;padding:0 18px;background:var(--blue);color:#fff;border:0;border-radius:6px;font-weight:600}
-#imp p{max-width:75ch}#imp textarea{display:block;width:100%;max-width:75ch;margin-top:6px;font:inherit;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}
-#impmsg{color:var(--hot);font-weight:600}summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}
-[hidden]{display:none!important}
+
+/* Tabellen */
+.tb{overflow-x:auto;border:1px solid var(--line);border-radius:6px}.tb table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+.tb th,.tb td{border-top:1px solid var(--line);padding:9px 12px;text-align:center;white-space:nowrap}.tb th{text-align:left}
+.tb tr:first-child>*{border-top:0}
+.tb.w table{min-width:var(--tw,0)}.tb.w{padding:0;max-width:none}.tb.w th,.tb.w td{white-space:normal;text-align:left;vertical-align:top}
+.tb tbody th{font-weight:600;background:var(--bg)}
+.tb thead th{background:var(--soft);font-weight:600;font-stretch:90%}
+.tb.w table.br th:first-child{position:sticky;left:0;border-right:1px solid var(--line)}
+
+/* Fließschemata */
+.fc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px clamp(42px,7vw,76px);max-width:840px;padding-right:clamp(20px,4vw,36px);margin-top:16px}
+.fc>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fc .col{display:flex;flex-direction:column;gap:44px}.w2{grid-column:1/-1}.r2{grid-row:span 2}.r4{grid-row:span 4}
+.nd{background:var(--soft);border-radius:6px;padding:12px 14px;font-size:15px;line-height:1.35;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow-wrap:break-word;hyphens:auto}
+.nd b{font-size:17px;line-height:1.22;font-weight:600;font-stretch:90%}.nd span{margin-top:3px}
+.nd ul{list-style:none;padding:0;margin:9px 0 2px;display:grid;gap:5px}.nd li{background:var(--bg);color:var(--ink);border-radius:4px;padding:7px 8px}
+.nd em{font-style:normal;font-weight:600;background:#ffe14d;color:#10262c;border-radius:4px;padding:7px 8px;margin-top:6px}
+.nd.st{background:var(--ink);color:var(--bg);border-radius:26px}
+.nd.hi{box-shadow:inset 0 0 0 2px var(--link)}
+.nd.q{background:var(--tuch);color:#fff;border-radius:0;padding:14px 24px;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}
+.nd.no{background:var(--rot);color:#fff}.nd.ok{background:var(--gruen);color:#fff}
+.nd.q .r,.nd.no .r,.nd.ok .r{color:#fff}.nd.st .r{color:inherit}.nd .rs{margin-top:4px}
+.fc text{font:600 14px Archivo,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.cj{--c:light-dark(#1c7440,#74cf9a)}.cx{--c:var(--hot)}.cn{--c:var(--ink)}
+.fc path{fill:none;stroke:var(--c);stroke-width:2.25}.fc polygon,.fc text{fill:var(--c)}
+
+/* Blatt: Empfehlung nachschlagen, Sprungliste */
+#blatt{border:0;padding:0;margin:auto;width:min(620px,calc(100vw - 32px));max-height:80vh;border-radius:10px;background:var(--bg);color:var(--ink)}
+#blatt::backdrop{background:#04141999}
+#blatt .bk{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-bottom:1px solid var(--line)}
+#blatt .bk b{font-stretch:84%;font-size:18px;line-height:1.2}#zu{flex:none;width:44px;height:44px;border:0;background:none;font-size:24px}
+#blatt .bi{padding:8px 20px 20px}#blatt .rec{border:0;grid-template-columns:auto auto 1fr}#blatt .rec p{grid-column:1/-1;order:2}#blatt .rec .p{text-align:right}#blatt .rec .g{min-width:92px}
+#blatt .ziel button{min-height:44px;align-items:center;font-size:16px;padding-inline:0;color:var(--ink);border-radius:0;border-top:1px solid var(--line)}#blatt .ziel button:first-child{border:0}
+#sprung{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;min-height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:600;box-shadow:0 3px 14px #0005}
+
+footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 90px}
+.btn{margin-bottom:6px;min-height:44px;padding:0 18px;background:var(--tuch);color:#fff;border:0;border-radius:6px;font-weight:600}
+/*app*/#imp{padding-block:34px 0}#imp h2{font-size:27px}#imp p{max-width:75ch}#imp textarea{display:block;width:100%;max-width:75ch;margin-top:6px;font:inherit;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}
+#impmsg{color:var(--hot);font-weight:600}summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}/*app-ende*/
+
+@media(max-width:900px){.sp{display:block}.toc{display:none}#sprung{display:block}.nf{grid-template-columns:1fr 1fr}.th{display:block}.th h2{padding:0 0 10px}}
+@media(max-width:600px){
+#heim span{display:none}#bar .w{gap:8px}#q{font-size:16px}
+.nf a{font-size:17px;padding:10px 12px;min-height:84px}
+.ll a{grid-template-columns:auto auto 1fr;gap:1px 12px}.ll b{grid-column:1/-1}.ll span:last-child{text-align:right}
+.fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 22px;padding-inline:16px}.fil button{flex:none}
+#tabs .w{gap:0;justify-content:space-between}#tabs a{font-size:15px;font-stretch:84%}#tabs small{display:none}
+.rec{grid-template-columns:auto auto 1fr}.rec p{grid-column:1/-1;order:2}.rec .p{text-align:right}.rec .n{min-width:28px}.rec .g{min-width:80px}
+.rec.tx p{grid-column:auto;order:0}
+.nums{grid-template-columns:1fr 1fr;gap:20px 18px}.nums dt{font-size:24px}
+.fc,.fc .col{row-gap:42px}.fc{column-gap:44px;padding-right:20px}.nd{padding:10px 8px;font-size:14px}.nd b{font-size:15px;font-stretch:84%}.nd.q{padding:12px 17px;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%)}.nd li,.nd em{padding:6px 4px}
+#blatt{margin:auto 0 0;width:100%;max-width:none;border-radius:14px 14px 0 0}#blatt .bi{padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:no-preference){#blatt[open]{animation:auf .18s ease-out}@keyframes auf{from{transform:translateY(24px);opacity:0}}}
 </style></head><body>
-<header><div class="w"><h1>Leitlinienkompendium</h1><select id="ll" aria-label="Leitlinie wählen" hidden></select><p id="sub">Noch keine Inhalte geladen.</p></div></header>
-<div id="bar"><div class="w"><div class="s"><input id="q" type="search" autocomplete="off" aria-label="Leitlinien durchsuchen" placeholder="Suchen, z. B. Koniotomie, PEEP, Weaning"><button id="x" aria-label="Suche leeren" hidden>×</button></div>
-<div class="seg" role="group" aria-label="Ansicht"><button id="mk">Kurzfassung</button><button id="mv">Alle Empfehlungen</button></div></div></div>
-<main class="w"><div id="home"><div class="chips" id="chips"></div><div id="out" aria-live="polite"></div></div>
-<section id="imp" hidden><h2>.txt einfügen</h2><p>Die Datei <b>leitlinien-inhalte.txt</b> auswählen. Die Inhalte bleiben nur auf diesem Gerät gespeichert. Neue Inhalte ersetzen die alten.</p>
+<div id="bar"><div class="w"><a id="heim" href="#" aria-label="Zur Übersicht"><svg viewBox="0 0 26 26" fill="#fff" aria-hidden="true"><path d="M8 2h10a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-4v3h7v4h-2v-2H7v2H5v-4h7V9H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM15 17h9a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/><path fill="#ffe14d" d="M2 17h9a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/></svg><span>Leitlinienkompendium</span></a>
+<div class="s" id="suche"><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Alle Leitlinien durchsuchen" placeholder="Suchen, z. B. Koniotomie, PEEP"><button id="x" aria-label="Suche leeren" hidden>×</button></div></div></div>
+<main><div id="out"></div>
+<!--app--><div class="w"><section id="imp" hidden><h2>.txt einfügen</h2><p>Die Datei <b>leitlinien-inhalte.txt</b> auswählen. Die Inhalte bleiben nur auf diesem Gerät gespeichert. Neue Inhalte ersetzen die alten.</p>
 <p><button type="button" id="pick" class="btn">Datei auswählen</button> <button type="button" id="clip" class="btn">Aus Zwischenablage einfügen</button></p>
 <input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden>
 <p><label for="txt">oder den ganzen Text hier einfügen</label><textarea id="txt" rows="6" autocomplete="off" spellcheck="false"></textarea></p>
 <p><button type="button" id="apply" class="btn">Übernehmen</button> <button type="button" id="cancel" class="btn">Abbrechen</button></p>
-<p id="impmsg" role="status"></p></section></main>
-<footer class="w meta"><div id="foot" hidden></div>
-<p id="impbar" hidden><button type="button" id="impopen" class="btn">.txt einfügen</button> <span id="stand"></span></p>
+<p id="impmsg" role="status"></p></section></div><!--app-ende--></main>
+<button id="sprung" hidden></button>
+<dialog id="blatt" aria-labelledby="bt"><div class="bk"><b id="bt"></b><button id="zu" aria-label="Schließen">×</button></div><div class="bi" id="bi"></div></dialog>
+<footer class="w meta"><div id="foot"></div>
+<!--app--><p id="impbar" hidden><button type="button" id="impopen" class="btn">.txt einfügen</button> <span id="stand"></span></p>
 <details id="help"><summary>Installation auf dem Homebildschirm</summary>
 <p><b>iPhone (Safari):</b> Seite öffnen, <b>Teilen</b> antippen, <b>Zum Home-Bildschirm</b>, <b>Hinzufügen</b>.</p>
 <p><b>Android (Chrome):</b> Seite öffnen, Menü <b>⋮</b>, <b>Zum Startbildschirm hinzufügen</b>.</p>
-<p>Die .txt erst danach in der App vom Homebildschirm einfügen: Auf dem iPhone haben Browser und Homebildschirm-App getrennten Speicher.</p></details></footer>
+<p>Die .txt erst danach in der App vom Homebildschirm einfügen: Auf dem iPhone haben Browser und Homebildschirm-App getrennten Speicher.</p></details><!--app-ende--></footer>
 <script>
 {
-let LL=[],GR={},FG={},FS=[];
-const pass=r=>!st.g||(st.g==='schl'?/Schlüsselempf/.test(r[4]||''):FG[st.g][1].includes(r[1]));
-const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/*daten*/let LL=[],SYN=[],GR={},FG={};
+/*daten-ende*/const pass=r=>!st.g||(st.g==='schl'?/Schlüsselempf/.test(r[4]||''):FG[st.g][1].includes(r[1]));
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // längengleiche Faltung, damit Trefferpositionen zum Original passen
 const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.toLowerCase()].map(c=>M[c]||c).join('');
-let st={m:'k',c:'',g:'',q:'',l:''};
+let FS=[],L,st={l:'',tab:'k',g:'',q:''};
+// Themen der Übersicht. Neue Leitlinie: Kürzel hier eintragen, sonst erscheint sie unter „Weitere“.
+const THEMEN=[['Atemweg und Beatmung','awm bea niv'],['Intensivmedizin','sep das net hap lm'],['Hämodynamik und Volumen','hm hmk vo'],['Perioperativ und Schmerz','akut an hy pap fr'],['Regionalanästhesie','ra rap hg la'],['Geburtshilfe','gh pph'],['Kinder','nz ki med ed osa fk'],['Notfall und Schockraum','pt gz anaph mh']];
+// Notfallabläufe: Kürzel, Anfang des Ablauftitels, Beschriftung
+const NOTFALL=[['awm','unerwartet','Unerwartet schwieriger Atemweg'],['anaph','','Anaphylaxie'],['la','','Lokalanästhetika-Intoxikation'],['mh','','Maligne Hyperthermie'],['pph','','Peripartale Blutung'],['sep','die ersten','Sepsis, erste Stunden'],['pt','blutender','Blutender Schwerverletzter'],['bea','ards','ARDS bis ECMO']];
 const groups=q=>{let f=fold(q).trim(),o=[];
  // mehrteilige Begriffe zuerst
  for(const g of FS)for(const t of g)if(/[ ]/.test(t)&&f.includes(t)){o.push(g);f=f.replace(t,' ')}
@@ -104,12 +197,12 @@ const has=(f,g)=>g.some(t=>spell(t).some(x=>at(f,x)>=0));
 const hl=(s,gs)=>{if(!gs.length)return esc(s);const f=fold(s),on=new Array(s.length).fill(0);if(f.length!==s.length)return esc(s);
  for(const t of gs.flat().flatMap(spell)){let o=0,i;while((i=at(f.slice(o),t))>=0){on.fill(1,o+i,o+i+t.length);o+=i+t.length}}
  let r='',p=0;for(let i=0;i<s.length;i++){if(on[i]!==p){r+=on[i]?'<mark>':'</mark>';p=on[i]}r+=esc(s[i])}return r+(p?'</mark>':'')};
-const refs=(a,l)=>a.map(n=>`<button class="r" data-r="${l.id}-${n}" aria-label="Empfehlung ${n} öffnen">E${n}</button>`).join(' ');
-const row=(l,r,gs=[])=>`<div class="rec" id="${l.id}-${r[0]}"><span class="n">${r[0]}</span><span class="g ${r[1]}">${esc(GR[r[1]])}</span><p>${hl(r[2],gs)}${r[4]?`<small>${esc(r[4])}</small>`:''}</p><span class="p">S. ${esc(r[3])}</span></div>`;
-const inf=(r,gs=[])=>`<div class="rec"><span class="n"></span><span class="g text">Text</span><p>${hl(r[0],gs)}</p><span class="p">S. ${esc(r[1])}</span></div>`;
-let L;
-const nd=([n,c,t,d='',e=[],o=[],w=''])=>`<div class="nd ${c}" data-n="${n}"><b>${esc(t)}</b>${d?`<span>${esc(d)}</span>`:''}${o.length?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w?`<em>${esc(w)}</em>`:''}${e.length?`<div class="rs">${refs(e,L)}</div>`:''}</div>`;
-const raster=a=>a.raster.map(x=>!x?'<i></i>':x.col?`<div class="col">${x.col.map(nd).join('')}</div>`:nd(x)).join('');
+
+const refs=(a,l)=>a.map(n=>`<button class="r" data-r="${l.id}-${n}" aria-label="Empfehlung ${n} anzeigen">E${n}</button>`).join(' ');
+const row=(l,r,gs=[],id=1)=>`<div class="rec"${id?` id="${l.id}-${r[0]}"`:''}><span class="n">${r[0]}</span><span class="g ${r[1]}">${esc(GR[r[1]])}</span><p>${hl(r[2],gs)}${r[4]?`<small>${esc(r[4])}</small>`:''}</p><span class="p">S. ${esc(r[3])}</span></div>`;
+const inf=(r,gs=[])=>`<div class="rec tx"><p>${hl(r[0],gs)}</p><span class="p">S. ${esc(r[1])}</span></div>`;
+const nd=(n,c,t,d='',e=[],o=[],w='')=>`<div class="nd ${c}" data-n="${n}"><b>${esc(t)}</b>${d?`<span>${esc(d)}</span>`:''}${o.length?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w?`<em>${esc(w)}</em>`:''}${e.length?`<div class="rs">${refs(e,L)}</div>`:''}</div>`;
+const raster=a=>a.html?a.html():a.raster.map(x=>!x?'<i></i>':x.col?`<div class="col">${x.col.map(y=>nd(...y)).join('')}</div>`:nd(...x)).join('');
 // zeichnet die Pfeile anhand der tatsächlichen Knotenpositionen
 const wire=(box,ps)=>{const B=box.getBoundingClientRect(),P=n=>{const q=box.querySelector(`[data-n=${n}]`).getBoundingClientRect();return{l:q.left-B.left,r:q.right-B.left,t:q.top-B.top,b:q.bottom-B.top,x:(q.left+q.right)/2-B.left,y:(q.top+q.bottom)/2-B.top,w:q.width}};
  const tip=(x,y,d)=>`<polygon points="${{d:[x,y,x-6,y-10,x+6,y-10],u:[x,y,x-6,y+10,x+6,y+10],r:[x,y,x-10,y-6,x-10,y+6],l:[x,y,x+10,y-6,x+10,y+6]}[d].join(' ')}"/>`;
@@ -123,50 +216,121 @@ const wire=(box,ps)=>{const B=box.getBoundingClientRect(),P=n=>{const q=box.quer
   if(k==='s')h=`<path d="M${a.r} ${a.y}H${far}V${b.y}H${b.r+8}"/>`+tip(b.r,b.y,'l');
   return`<g class="c${c}">${h}</g>`}).join('')};
 const wires=()=>document.querySelectorAll('.fc').forEach(b=>wire(b,L.ablauf[+b.dataset.i].pfeile));
-const wireRo=new ResizeObserver(wires);document.fonts?.ready.then(()=>wires());
-const flow=(a,i)=>`<h2>${esc(a.t)}</h2><div class="fc" data-i="${i}"><svg aria-hidden="true"></svg>${raster(a)}</div><p class="meta">${a.a?`<a href="${esc(a.url)}">${esc(a.quelle||'Originalalgorithmus (Anlage '+a.a+')')}</a>`:'Aus den verlinkten Empfehlungen abgeleitet, kein Originalalgorithmus der Leitlinie.'}</p>`;
-const tab=t=>`<h2>${esc(t.t)}</h2><div class="tb${t.w?' w':''}" tabindex="0"><table>${t.w?`<thead><tr>${t.z[0].map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.z.slice(t.w?1:0).map(z=>`<tr><th scope="row">${esc(z[0])}</th>${z.slice(1).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="meta">${esc(t.h||'')}</p>`;
+const wireRo=new ResizeObserver(wires);document.fonts?.ready.then(wires);
+const at1=a=>{const t=a.t.replace(/^Ablauf: /,'');return t[0].toUpperCase()+t.slice(1)};
+const flow=(a,i)=>`${alt(L)||offen(L)?`<p class="meta que">Leitlinie: ${gilt(L)}</p>`:''}<div class="fc" data-i="${i}"><svg aria-hidden="true"></svg>${raster(a)}</div><p class="meta">${a.a?`<a href="${esc(a.url||L.anlage(a.a))}">${esc(a.quelle||'Originalalgorithmus (Anlage '+a.a+')')}</a>`:'Aus den verlinkten Empfehlungen abgeleitet, kein Originalalgorithmus der Leitlinie.'}</p>`;
+// Fundstelle in Klammern vom Tabellentitel trennen
+const tt=t=>{const m=/^(.*?) \(([^()]*(?:Tab\.|S\.|Abb\.|Infobox|Kapitel|Anhang|Expertenempf)[^()]*)\)$/.exec(t.t);return m?[m[1],m[2]]:[t.t,'']};
+const tab=t=>{const n=t.z[0].length,z=(x,i)=>x.map((c,j)=>i<0?`<th scope="col">${esc(c)}</th>`:j?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('');
+ return`${tt(t)[1]?`<p class="meta que">${esc(tt(t)[1])}</p>`:''}<div class="tb${t.w?' w':''}" tabindex="0" role="region" aria-label="${esc(t.t)}"><table${n>2?` class="br" style="--tw:${n*165}px"`:''}>${t.w?`<thead><tr>${z(t.z[0],-1)}</tr></thead>`:''}<tbody>${t.z.slice(t.w?1:0).map(x=>`<tr>${z(x,1)}</tr>`).join('')}</tbody></table></div>${t.h?`<p class="meta">${esc(t.h)}</p>`:''}`};
 // Gelesen-Marken je Kapitel; neue Version der Leitlinie = wieder ungelesen
 const RKEY='llk-gelesen';let READ=new Set();try{READ=new Set(JSON.parse(localStorage.getItem(RKEY))||[])}catch{}
 const rk=(l,k)=>JSON.stringify([l.id,l.version,k.t]),nRead=l=>l.kap.filter(k=>READ.has(rk(l,k))).length;
-const rb=(l,k)=>{const on=READ.has(rk(l,k));return`<button class="rd" data-read="${l.kap.indexOf(k)}" aria-pressed="${on}" aria-label="Kapitel ${esc(k.t)} gelesen">${on?'✓ Gelesen':'Als gelesen markieren'}</button>`};
-const opts=()=>{$('ll').innerHTML=LL.map(l=>`<option value="${l.id}">${nRead(l)===l.kap.length?'✓ ':''}${esc(l.titel)}</option>`).join('');$('ll').value=L.id};
-const kurz=()=>L.ablauf.map((a,i)=>st.c===''||st.c===a.k?flow(a,i):'').join('')+(L.tab||[]).map(t=>st.c===''||st.c===t.k?tab(t):'').join('')+(st.c===''?`<h2>Zahlen zum Merken</h2><dl class="nums">${L.zahlen.map(z=>`<div><dt>${esc(z[0])}</dt><dd>${esc(z[1])} ${refs(z[2],L)}</dd></div>`).join('')}</dl>`:'')+
- L.kap.map((k,i)=>st.c!==''&&st.c!==i?'':`<h2>${esc(k.t)}</h2>${rb(L,k)}<ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>`).join('');
-const list=()=>{const gs=st.q?groups(st.q):[];let n=0;
- const h=(st.q?LL:[L]).map(l=>l.kap.map((k,i)=>{if(!st.q&&st.c!==''&&st.c!==i)return'';const ok=t=>gs.every(g=>has(fold(t+' '+k.t),g));
-  const direct=t=>gs.some(g=>has(fold(t),g));
-  const f=t=>!gs.length||ok(t)&&direct(t);
-  const num=/^e?\s?\d+(\.s?\d+)*[ab]?$/i.test(st.q)?st.q.replace(/\D*/,''):'';
-  const a=k.recs.filter(r=>pass(r)&&(f(r[2])||r[0].toLowerCase()===st.q.trim().toLowerCase()||num&&r[0].replace(/[ab]$/,'')===num.replace(/[ab]$/,'')));
-  const b=st.g?[]:k.info.filter(r=>f(r[0]));n+=a.length+b.length;
-  return a.length+b.length?`<section class="${l.grade?'wg':''}${l.kap.some(k=>k.recs.some(r=>r[0].length>7))?' ln':''}"><h2>${LL.length>1&&st.q?esc(l.titel)+': ':''}${esc(k.t)}</h2>${st.q?'':rb(l,k)}${a.map(r=>row(l,r,gs)).join('')}${b.map(r=>inf(r,gs)).join('')}</section>`:''}).join('')).join('');
- return[n,h]};
-const filt=()=>`<div class="chips" role="group" aria-label="Empfehlungsgrad">${[['','Alle Grade'],...[...new Set((st.q?LL:[L]).flatMap(l=>l.grade||['soll','sollte','kann']))].map(g=>[g,esc(FG[g][0])])].map(g=>`<button data-g="${g[0]}" aria-pressed="${st.g===g[0]}">${g[1]}</button>`).join('')}</div>`;
-function meta(){const n=L.kap.reduce((a,k)=>a+k.recs.length,0);
- $('sub').innerHTML=`<b>${esc(L.titel)}</b>, ${esc(L.art)}, ${esc(L.reg)}, Version ${esc(L.version)}. Stand ${esc(L.stand)}, gültig bis ${esc(L.bis)}${new Date(L.bis.split('.').reverse().join('-')+'T23:59:59')<new Date()?' <b class="exp">abgelaufen</b>':''} ${L.geprueft?` (${L.status?esc(L.status)+', ':''}geprüft am ${esc(L.geprueft)})`:''}.`;
- $('sub').innerHTML+=` <b>${nRead(L)} von ${L.kap.length}</b> Kapiteln gelesen.`;
- $('foot').innerHTML=`<p>${n} Empfehlungen in eigener Kurzformulierung, kein Originalwortlaut. Maßgeblich ist die <a href="${esc(L.pdf)}">Langfassung</a>, aktueller Status im <a href="${esc(L.url)}">AWMF-Register</a>. Ersetzt nicht den Klinikstandard.</p><p>${esc(L.hinweis)}</p><p>${esc(L.zitat)}</p>`;$('foot').hidden=false}
+const rb=(l,k)=>`<button class="rd" data-read="${l.kap.indexOf(k)}" aria-pressed="${READ.has(rk(l,k))}" aria-label="Kapitel ${esc(k.t)} gelesen"><i aria-hidden="true">✓</i>Gelesen</button>`;
+const nRec=l=>l.kap.reduce((a,k)=>a+k.recs.length,0),nTab=l=>(l.tab||[]).length;
+const stufe=l=>(l.art.match(/^S\d\w?/)||[''])[0],ende=l=>/^\d+\.\d+\.\d{4}$/.test(l.bis)?new Date(l.bis.split('.').reverse().map(x=>x.padStart(2,'0')).join('-')+'T23:59:59'):null;
+const alt=l=>{const d=ende(l);return d&&d<new Date()},offen=l=>!ende(l);
+const gilt=l=>alt(l)?`<span class="ab">abgelaufen ${l.bis.slice(-7).replace('.','/')}</span>`:offen(l)?'<span class="ab">Gültigkeit offen</span>':`<span>gültig bis ${l.bis.slice(-7).replace('.','/')}</span>`;
+const zeile=l=>`<li><a href="#${l.id}"><b>${esc(l.titel)}${nRead(l)?` <span class="gel">${nRead(l)===l.kap.length?'✓ gelesen':`${nRead(l)} von ${l.kap.length} gelesen`}</span>`:''}</b><span>${stufe(l)||'–'}</span><span>${esc(l.reg.replace('AWMF ',''))}</span>${gilt(l)}</a></li>`;
+
+function heim(){
+ const by=id=>LL.find(l=>l.id===id),da=new Set(THEMEN.flatMap(t=>t[1].split(' ')));
+ const nf=NOTFALL.flatMap(([id,s,t])=>{const l=by(id),i=l?l.ablauf.findIndex(a=>at1(a).toLowerCase().startsWith(s)):-1;return i<0?[]:[`<li><a href="#${id}/a/${i}">${t}${alt(l)?'<small class="ab">Leitlinie abgelaufen</small>':offen(l)?'<small class="ab">Gültigkeit offen</small>':`<small>${stufe(l)} ${esc(l.reg.replace('AWMF ',''))}</small>`}</a></li>`]});
+ const th=[...THEMEN.map(([t,ids])=>[t,ids.split(' ').map(by).filter(Boolean)]),['Weitere',LL.filter(l=>!da.has(l.id))]].filter(t=>t[1].length);
+ return`<div id="notfall"><div class="w"><h1>Notfallabläufe</h1><p>Direkt zum Fließschema.</p><ul class="nf">${nf.join('')}</ul></div></div><div class="w">${th.map(([t,a])=>`<section class="th"><h2>${t}</h2><ul class="ll">${a.map(zeile).join('')}</ul></section>`).join('')}</div>`}
+
+// Verweise eines Kapitels auf Abläufe, Tabellen und Empfehlungen
+const quer=(k,i,ohneE)=>{const x=[...L.ablauf.map((a,j)=>a.k===i?`<a href="#${L.id}/a/${j}">Ablauf: ${esc(at1(a))}</a>`:''),...(L.tab||[]).map((t,j)=>t.k===i?`<a href="#${L.id}/t/${j}">Tabelle: ${esc(tt(t)[0])}</a>`:''),ohneE?'':`<a href="#${L.id}/e/${i}">${k.recs.length===1?'1 Empfehlung':k.recs.length+' Empfehlungen'} im Detail</a>`].filter(Boolean);return x.length?`<ul class="quer">${x.map(a=>`<li>${a}</li>`).join('')}</ul>`:''};
+const nrw=l=>{const n=Math.max(...l.kap.flatMap(k=>k.recs.map(r=>r[0].length)));return n>7?'ln2':n>4?'ln':''};
+// Abschnitte eines Reiters: {t: Titel, h: Inhalt, k: Kapitel, n: Anzahl}
+const teile={
+ k:()=>[...(L.zahlen.length?[{t:'Zahlen zum Merken',h:`<dl class="nums">${L.zahlen.map(z=>`<div><dt>${esc(z[0])}</dt><dd>${esc(z[1])} ${refs(z[2],L)}</dd></div>`).join('')}</dl>`}]:[]),...L.kap.map((k,i)=>({t:k.t,k,h:`<ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>${quer(k,i)}`}))],
+ a:()=>L.ablauf.map((a,i)=>({t:at1(a),i,h:flow(a,i)})),
+ t:()=>(L.tab||[]).map((t,i)=>({t:tt(t)[0],i,h:tab(t)})),
+ e:()=>L.kap.map((k,i)=>{const a=k.recs.filter(pass),b=st.g?[]:k.info;return{t:k.t,k,i,n:a.length,h:a.map(r=>row(L,r)).join('')+(b.length?`<h3>Aus dem Begleittext</h3>${b.map(r=>inf(r)).join('')}`:'')+quer(k,i,1),leer:!a.length&&!b.length}}).filter(x=>!x.leer)};
+const filt=ls=>{const g=[...new Set(ls.flatMap(l=>l.grade||['soll','sollte','kann']))];return`<div class="fil" role="group" aria-label="Empfehlungsgrad">${[['','Alle Grade'],...g.map(x=>[x,FG[x][0]])].map(x=>`<button data-g="${x[0]}" aria-pressed="${st.g===x[0]}">${esc(x[1])}</button>`).join('')}</div>`};
+let SEK=[];
+const seite=(vor,s)=>{SEK=s;return`<div class="w sp"><nav class="toc" aria-label="Auf dieser Seite">${s.map((x,i)=>`<button data-s="${i}">${ziel(x)}</button>`).join('')}</nav><div class="in">${vor}${s.map((x,i)=>`<section id="s${x.i??i}"${x.cls?` class="${x.cls}"`:''}><div class="hk"><h2>${x.href?`<a href="${x.href}">${esc(x.t)}</a>`:esc(x.t)}</h2>${x.k?rb(L,x.k):''}</div>${x.h}</section>`).join('')}</div></div>`};
+const ziel=x=>`<span>${esc(x.t)}</span>${x.k&&READ.has(rk(L,x.k))?'<small aria-label="gelesen">✓</small>':x.n!=null?`<small>${x.n}</small>`:''}`;
+
+function leitlinie(){
+ const T=[['k','Kurzfassung',''],['a','Abläufe',L.ablauf.length],['t','Tabellen',nTab(L)],['e','Empfehlungen',nRec(L)]].filter(t=>t[2]!==0);
+ if(!T.some(t=>t[0]===st.tab))st.tab='k';
+ return`<div class="w kopf"><h1>${esc(L.titel)}</h1><p>${esc(L.art)}, ${esc(L.reg)}, Version ${esc(L.version)}, Stand ${esc(L.stand)}${alt(L)||offen(L)?'':`, gültig bis ${esc(L.bis)}`}${L.status?`, ${esc(L.status)}`:''}. <a href="${esc(L.pdf)}">Langfassung</a></p>${alt(L)?`<p class="warn">Gültigkeit am ${esc(L.bis)} abgelaufen.</p>`:offen(L)?`<p class="warn">Gültigkeit: ${esc(L.bis)}</p>`:''}</div>
+ <nav id="tabs" aria-label="Ansicht"><div class="w">${T.map(t=>`<a href="#${L.id}${t[0]==='k'?'':'/'+t[0]}"${t[0]===st.tab?' aria-current="page"':''}>${t[1]}${t[2]?`<small>${t[2]}</small>`:''}</a>`).join('')}</div></nav>
+ <div class="${nrw(L)}">${seite(st.tab==='e'?filt([L]):'',teile[st.tab]())}</div>`}
+
+function treffer(){
+ const gs=groups(st.q),direct=t=>gs.some(g=>has(fold(t),g)),alle=(t,x='')=>gs.every(g=>has(fold(t+' '+x),g))&&direct(t);
+ const num=/^e?\s?\d+(\.s?\d+)*[ab]?$/i.test(st.q)?st.q.replace(/\D*/,''):'',tx=x=>typeof x==='string'?x:'';
+ const knoten=a=>a.raster?a.raster.flatMap(x=>!x?[]:x.col||[x]).flatMap(x=>[x[2],x[3],...x[5],x[6]]).join(' '):a.html().replace(/<[^>]+>/g,' ');
+ let n=0;const s=LL.map((l,o)=>{L=l;const titel=alle(l.titel);let m=0;
+  const li=st.g?[]:[...l.ablauf.map((a,j)=>alle(a.t+' '+knoten(a))?`<a href="#${l.id}/a/${j}">Ablauf: ${esc(at1(a))}</a>`:''),...(l.tab||[]).map((t,j)=>alle(t.t+' '+t.z.flat().map(tx).join(' '))?`<a href="#${l.id}/t/${j}">Tabelle: ${esc(tt(t)[0])}</a>`:'')].filter(Boolean);
+  const h=l.kap.map(k=>{const a=k.recs.filter(r=>pass(r)&&(alle(r[2],k.t)||r[0].toLowerCase()===st.q.toLowerCase()||num&&r[0].replace(/[ab]$/,'')===num.replace(/[ab]$/,''))),b=st.g?[]:k.info.filter(r=>alle(r[0],k.t));m+=a.length+b.length;
+   return a.length+b.length?`<h3>${esc(k.t)}</h3>${a.map(r=>row(l,r,gs)).join('')}${b.map(r=>inf(r,gs)).join('')}`:''}).join('');
+  n+=m;return m||li.length||titel?{t:l.titel,href:'#'+l.id,n:m,cls:nrw(l),r:titel?-1:o,h:(alt(l)||offen(l)?`<p class="meta">${gilt(l)}</p>`:'')+(li.length?`<ul class="quer">${li.map(a=>`<li>${a}</li>`).join('')}</ul>`:'')+h}:null}).filter(Boolean).sort((a,b)=>a.r-b.r);
+ return`<div class="such">${seite(filt(LL)+(s.length?`<p class="meta" role="status">${n} Treffer in ${s.length===1?'1 Leitlinie':s.length+' Leitlinien'}, Synonyme eingeschlossen</p>`:`<p role="status">Nichts gefunden für „${esc(st.q)}“. Kürzerer Begriff oder „Alle Grade“ hilft oft weiter.</p>`),s)}</div>`}
+
+function fuss(){$('foot').innerHTML=st.l&&!st.q?`<p>${nRec(L)} Empfehlungen in eigener Kurzformulierung, kein Originalwortlaut. Maßgeblich ist die <a href="${esc(L.pdf)}">Langfassung</a>, aktueller Status im <a href="${esc(L.url)}">AWMF-Register</a>${L.geprueft?` (geprüft am ${esc(L.geprueft)})`:''}. Ersetzt nicht den Klinikstandard.</p><p>${esc(L.hinweis)}</p><p>${esc(L.zitat)}</p>`:`<p>${LL.length} Leitlinien, ${LL.reduce((a,l)=>a+nRec(l),0)} Empfehlungen in eigener Kurzformulierung. Maßgeblich sind die Langfassungen. Ersetzt nicht den Klinikstandard.</p>`}
+
 function draw(){
  if(!LL.length)return;
- L=LL.find(l=>l.id===st.l)||LL[0];opts();meta();
- $('mk').setAttribute('aria-pressed',st.m==='k'&&!st.q);$('mv').setAttribute('aria-pressed',st.m==='v'&&!st.q);$('x').hidden=!st.q;
- $('chips').hidden=!!st.q;$('chips').style.display=st.q?'none':'';
- $('chips').innerHTML=`<button data-c="" aria-pressed="${st.c===''}">Alle Kapitel</button>`+L.kap.map((k,i)=>`<button data-c="${i}" aria-pressed="${st.c===i}">${READ.has(rk(L,k))?'✓ ':''}${esc(k.k)}</button>`).join('');
- if(!st.q&&st.m==='k'){$('out').innerHTML=kurz();wireRo.disconnect();document.querySelectorAll('.fc').forEach(e=>wireRo.observe(e));wires();return}
- const[n,h]=list();
- $('out').innerHTML=filt()+(st.q?`<p class="meta">${n} Treffer für „${esc(st.q)}“, inklusive Synonyme</p>`:'')+(h||'<p>Nichts gefunden. Kürzerer Begriff oder „Alle Grade“ hilft oft weiter.</p>');
-}
-const top=()=>{const y=$('bar').offsetTop;const h=document.querySelector('header').offsetHeight;if(scrollY>h)scrollTo(0,h)};
-const mode=m=>{st.m=m;st.q=$('q').value='';try{localStorage.setItem('llk-modus',m)}catch{}draw();top()};
-const go=id=>{st={m:'v',c:'',g:'',q:'',l:id.split('-')[0]};$('q').value='';draw();const e=$(id);if(e){e.classList.add('hit');e.scrollIntoView({block:'center'})}};
-$('mk').onclick=()=>mode('k');$('mv').onclick=()=>mode('v');
-$('x').onclick=()=>{$('q').value='';st.q='';draw();$('q').focus()};
-$('q').oninput=()=>{st.q=$('q').value.trim();draw();top()};
-$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('chips').scrollLeft;st.c=b.dataset.c===''?'':+b.dataset.c;draw();$('chips').scrollLeft=x;top()};
-$('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.read){const k=rk(L,L.kap[b.dataset.read]),x=$('chips').scrollLeft;READ.delete(k)||READ.add(k);try{localStorage.setItem(RKEY,JSON.stringify([...READ]))}catch{}draw();$('chips').scrollLeft=x;document.querySelector(`[data-read="${b.dataset.read}"]`)?.focus({preventScroll:true});return}if(b.dataset.r){if(location.hash==='#'+b.dataset.r)go(b.dataset.r);else location.hash=b.dataset.r}else if('g'in b.dataset){st.g=b.dataset.g;draw()}};
-const hash=()=>{const h=location.hash.slice(1);if(LL.some(l=>h.startsWith(l.id+'-')))go(h)};addEventListener('hashchange',hash);
-$('ll').onchange=()=>{st={...st,l:$('ll').value,c:'',g:'',q:''};$('q').value='';try{localStorage.setItem('llk-leitlinie',st.l)}catch{}draw()};
+ $('x').hidden=!st.q;SEK=[];
+ if(st.q)$('out').innerHTML=treffer();else if(st.l){L=LL.find(l=>l.id===st.l);$('out').innerHTML=leitlinie()}else $('out').innerHTML=heim();
+ document.title=(st.l&&!st.q?L.titel+' – ':'')+'Leitlinienkompendium';
+ $('sprung').hidden=SEK.length<2;$('sprung').textContent=st.q?'Leitlinien':{k:'Kapitel',a:'Abläufe',t:'Tabellen',e:'Kapitel'}[st.tab];
+ fuss();wireRo.disconnect();document.querySelectorAll('.fc').forEach(e=>wireRo.observe(e));wires();spion()}
+
+// Markiert den sichtbaren Abschnitt in der Seitenleiste
+let AKT=-1;
+const sekEl=()=>[...document.querySelectorAll('.in>section')];
+function spion(){const e=sekEl();if(!e.length)return;let a=e.findLastIndex(x=>x.getBoundingClientRect().top<200);if(a<0)a=0;
+ if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)a=e.length-1;
+ AKT=a;document.querySelectorAll('.toc button').forEach((b,i)=>{if(i===a){if(!b.hasAttribute('aria-current')){b.setAttribute('aria-current','true');const t=b.parentNode;if(b.offsetTop<t.scrollTop||b.offsetTop+b.offsetHeight>t.scrollTop+t.clientHeight)t.scrollTop=b.offsetTop-t.clientHeight/2}}else b.removeAttribute('aria-current')})}
+addEventListener('scroll',spion,{passive:true});
+const spring=i=>sekEl()[i]?.scrollIntoView();
+
+// Adresse: #kürzel, #kürzel/a|t|e, #kürzel/a/0, #kürzel-Empfehlung, #?Suchbegriff
+const POS=new Map;let ORT=null;
+function route(zurueck){
+ const h=decodeURIComponent(location.hash.slice(1)),neu=ORT!==h;if(ORT!==null&&neu)POS.set(ORT,ORTY);ORT=h;
+ $('blatt').close();
+ const m=/^([a-z0-9]+)(?:\/([ate])(?:\/(\d+))?|-(.+))?$/.exec(h),l=m&&LL.find(l=>l.id===m[1]);
+ st={l:l?l.id:'',tab:l?m[4]?'e':m[2]||'k':'k',g:h[0]==='?'?st.g:'',q:h[0]==='?'?h.slice(1).trim():''};
+ if($('q').value.trim()!==st.q)$('q').value=st.q;
+ draw();
+ if(zurueck&&POS.has(h)){scrollTo(0,POS.get(h))}
+ else if(l&&m[4]){const e=$(h);if(e){e.classList.add('hit');e.scrollIntoView({block:'center'})}else scrollTo(0,0)}
+ else if(l&&+m[3])$('s'+m[3])?.scrollIntoView();
+ else scrollTo(0,0);
+ ORTY=scrollY}
+let ORTY=0;addEventListener('scroll',()=>{ORTY=scrollY},{passive:true});
+try{history.scrollRestoration='manual'}catch{}
+let KLICK=false;
+addEventListener('hashchange',()=>{const z=!KLICK;KLICK=false;route(z)});
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(decodeURIComponent(location.hash.slice(1))===h){e.preventDefault();route()}else KLICK=true});
+const nach=h=>{if(decodeURIComponent(location.hash.slice(1))===h)route();else{KLICK=true;location.hash=h}};
+
+let VOR='';
+$('q').oninput=()=>{const q=$('q').value.trim();
+ if(q&&!st.q){VOR=st.l?location.hash.slice(1):'';POS.set(ORT,scrollY);st.g='';KLICK=true;try{history.pushState(null,'','#?'+encodeURIComponent(q))}catch{}KLICK=false}
+ else try{history.replaceState(null,'','#'+(q?'?'+encodeURIComponent(q):VOR))}catch{}
+ if(!q){ORT=null;route(true);return}
+ st={...st,l:'',q};ORT='?'+q;draw();scrollTo(0,0)};
+$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
+$('x').onclick=()=>{$('q').value='';$('q').oninput();$('q').focus()};
+
+const blatt=(t,h)=>{$('bt').textContent=t;$('bi').innerHTML=h;$('blatt').showModal();$('bi').scrollTop=0};
+$('zu').onclick=()=>$('blatt').close();
+$('blatt').onclick=e=>{if(e.target===$('blatt'))return $('blatt').close();const s=e.target.closest('[data-s]');if(s){$('blatt').close();spring(+s.dataset.s)}};
+$('sprung').onclick=()=>{blatt($('sprung').textContent,`<div class="ziel">${SEK.map((x,i)=>`<button data-s="${i}"${i===AKT?' aria-current="true"':''}>${ziel(x)}</button>`).join('')}</div>`)};
+$('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.s)spring(+d.s);
+ else if(d.read){const k=rk(L,L.kap[d.read]);READ.delete(k)||READ.add(k);try{localStorage.setItem(RKEY,JSON.stringify([...READ]))}catch{}b.setAttribute('aria-pressed',READ.has(k));document.querySelectorAll('.toc button').forEach((t,i)=>t.innerHTML=ziel(SEK[i]))}
+ else if(d.r){const i=d.r.indexOf('-'),n=d.r.slice(i+1),k=L.kap.find(k=>k.recs.some(r=>r[0]===n)),r=k?.recs.find(r=>r[0]===n);if(r)blatt(k.t,row(L,r,[],0)+`<a href="#${d.r}">Im Kapitel zeigen</a>`)}
+ else if('g'in d){st.g=d.g;const y=scrollY;draw();scrollTo(0,Math.min(y,document.querySelector('.in').offsetTop))}};
+function start(){FS=SYN.map(g=>g.map(fold));ORT=null;route()}
+/*app*/
 // Inhalte kommen aus der eingefügten .txt und bleiben auf dem Gerät. Erzeugt wird sie mit werkzeug/export.mjs.
 const KEY='llk-inhalte';
 function parse(t){
@@ -184,14 +348,11 @@ function parse(t){
   }
  }
  return o}
-const panel=open=>{$('imp').hidden=!open;$('cancel').hidden=!LL.length;$('home').hidden=$('bar').hidden=open;$('impbar').hidden=open;$('impmsg').textContent='';if(!LL.length)$('help').open=true};
+const panel=open=>{$('imp').hidden=!open;$('cancel').hidden=!LL.length;$('out').hidden=$('suche').hidden=$('foot').hidden=$('impbar').hidden=open;if(open)$('sprung').hidden=true;$('impmsg').textContent='';if(!LL.length)$('help').open=true};
 function use(o){
- LL=o.ll;GR=o.gr;FG=o.fg;FS=o.syn.map(g=>g.map(fold));
- st={m:'k',c:'',g:'',q:'',l:LL[0].id};$('q').value='';
- try{if(localStorage.getItem('llk-modus')==='v')st.m='v';const x=localStorage.getItem('llk-leitlinie');if(LL.some(l=>l.id===x))st.l=x}catch{}
- $('ll').hidden=LL.length<2;
- const d=new Date(o.stand);$('stand').textContent=`${LL.length} Leitlinien, Stand der Inhalte: ${isNaN(d)?o.stand:d.toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}`;
- panel(false);draw();hash()}
+ LL=o.ll;GR=o.gr;FG=o.fg;SYN=o.syn;
+ const d=new Date(o.stand);$('stand').textContent=`Stand der Inhalte: ${isNaN(d)?o.stand:d.toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}`;
+ panel(false);start()}
 function load(t){
  let o;try{o=parse(t)}catch{$('impmsg').textContent='Das ist kein vollständiger Inhaltstext. Bitte die ganze Datei nehmen, vom ersten { bis zum letzten }. Die bisherigen Inhalte bleiben unverändert.';return}
  let ok=true;try{localStorage.setItem(KEY,JSON.stringify(o))}catch{ok=false}
@@ -201,9 +362,11 @@ $('pick').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''};
 $('clip').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch{}if(t)load(t);else $('impmsg').textContent='Zwischenablage nicht lesbar. Bitte den Text ins Feld einfügen oder die Datei auswählen.'};
 $('impopen').onclick=()=>{panel(true);scrollTo(0,0)};$('cancel').onclick=()=>{panel(false);draw()};
+$('heim').addEventListener('click',()=>{if(LL.length&&!$('imp').hidden)panel(false)});
 let saved=null;try{const t=localStorage.getItem(KEY);if(t)saved=parse(t)}catch{}
 if(saved)use(saved);else panel(true);
 navigator.storage?.persist?.();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+/*app-ende*/
 }
 </script></body></html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leitlinienkompendium</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1440c4">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Leitlinien">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Archivo;font-weight:400 700;font-display:swap;src:url(archivo.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1120);--ink:light-dark(#10162b,#e9edf8);--mut:light-dark(#525b75,#a5afc9);--line:light-dark(#d5daea,#2b3454);--soft:light-dark(#edf1ff,#161e38);--blue:light-dark(#1440c4,#1a3ba3);--link:light-dark(#1440c4,#9db6ff);--hot:light-dark(#d3301b,#ff8b75);--mark:light-dark(#ffe14d,#7a6300)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:auto;padding-inline:max(4vw,16px)}
+header{background:var(--blue);color:#fff;padding-block:clamp(22px,4vw,44px) 18px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
+header p{margin:0;max-width:68ch}header a{color:#fff}
+#bar{position:sticky;top:0;z-index:5;background:var(--blue);padding-bottom:14px}
+#bar .w{display:flex;flex-wrap:wrap;gap:10px}
+.s{flex:1 1 300px;position:relative}
+#q{width:100%;height:48px;border:0;border-radius:6px;padding:0 48px 0 14px;font:inherit;font-size:17px;background:#fff;color:#10162b}
+#q::placeholder{color:#525b75}#q::-webkit-search-cancel-button{display:none}
+#x{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:#10162b;font-size:22px}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.seg{display:flex;flex:0 1 auto;border:1px solid #fff;border-radius:6px;overflow:hidden}
+.seg button{min-height:46px;padding:0 16px;border:0;background:none;color:#fff;font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;color:#1440c4}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:14px}
+.chips button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:none;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.15;margin:44px 0 12px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 8px}
+.fc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px clamp(42px,8vw,84px);max-width:900px;padding-right:clamp(20px,4vw,40px);margin-top:18px}
+.fc>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fc .col{display:flex;flex-direction:column;gap:46px}.w2{grid-column:1/-1}.r2{grid-row:span 2}.r4{grid-row:span 4}
+.nd{background:var(--soft);border:1.5px solid var(--link);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.35;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow-wrap:break-word;hyphens:auto}
+.nd b{font-size:17px;line-height:1.25}.nd span{margin-top:3px}
+.nd ul{list-style:none;padding:0;margin:9px 0 2px;display:grid;gap:6px}.nd li{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:7px 8px}
+.nd em{font-style:normal;font-weight:600;background:#ffe14d;color:#10162b;border-radius:5px;padding:7px 8px;margin-top:6px}
+.nd.st{background:var(--ink);color:var(--bg);border-color:var(--ink);border-radius:26px}
+.nd.q{background:var(--blue);color:#fff;border:0;border-radius:0;padding:14px 24px;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}
+.nd.no{background:light-dark(#d3301b,#a82616);border-color:transparent;color:#fff}.nd.ok{background:light-dark(#137a3a,#17673a);border-color:transparent;color:#fff}
+.nd.q .r,.nd.no .r,.nd.ok .r{color:#fff}.nd.st .r{color:inherit}.nd .rs{margin-top:4px}
+.fc text{font:600 14px Archivo,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.cj{--c:light-dark(#137a3a,#5fd08a)}.cx{--c:var(--hot)}.cn{--c:var(--ink)}
+.fc path{fill:none;stroke:var(--c);stroke-width:2.5}.fc polygon,.fc text{fill:var(--c)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:0 28px;margin:0}
+.nums div{border-top:1px solid var(--line);padding:12px 0}.nums dt{font-size:25px;font-weight:700;line-height:1.15}.nums dd{margin:3px 0 0;color:var(--mut);font-size:15px}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:7px 0;max-width:75ch}
+.r{border:0;background:none;padding:4px 3px;margin:-4px 0;color:var(--link);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.rec{display:grid;grid-template-columns:44px 72px minmax(0,1fr) auto;gap:4px 12px;padding:13px 0;border-top:1px solid var(--line);align-items:start}
+.rec p{margin:0;max-width:72ch}.rec small{display:block;color:var(--mut);font-size:14px}#ll{display:block;height:48px;width:100%;max-width:560px;margin:0 0 10px;border:0;border-radius:6px;padding:0 12px;font:inherit;font-size:17px;font-weight:600;background:#fff;color:#10162b}#ll[hidden]{display:none}.rec .n{font-weight:700;font-variant-numeric:tabular-nums}.rec .p{color:var(--mut);font-size:14px;white-space:nowrap}
+.rec:target,.rec.hit{background:var(--soft);box-shadow:-10px 0 var(--soft),10px 0 var(--soft)}
+.g{font-size:14px;font-weight:600;text-align:center;border:1.5px solid var(--link);border-radius:4px;padding:0 4px;color:var(--link);line-height:21px;white-space:nowrap}
+.g.soll{background:var(--blue);border-color:var(--blue);color:#fff}.g.kann{border-style:dashed}.g.nicht,.g.snicht{background:light-dark(#d3301b,#a82616);border-color:transparent;color:#fff}.g.text{border-color:transparent;color:var(--mut);font-weight:400}
+.wg .rec{grid-template-columns:44px 116px minmax(0,1fr) auto}.g.st{background:var(--blue);border-color:var(--blue);color:#fff}.g.ng{background:light-dark(#d3301b,#a82616);border-color:transparent;color:#fff}.g.sg,.g.eg{border-color:var(--hot);color:var(--hot)}.g.ek,.g.eg{border-style:dotted}.exp{display:inline-block;background:#d3301b;color:#fff;border-radius:4px;padding:1px 8px}.ln .rec{grid-template-columns:96px 116px minmax(0,1fr) auto}.tb.w table{min-width:760px}.tb.w th,.tb.w td{white-space:normal;text-align:left;vertical-align:top;min-width:120px}.g.of,.g.zu{border-style:dashed}
+.tb{overflow-x:auto}.tb table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.tb th,.tb td{border:1px solid var(--line);padding:6px 9px;text-align:center;white-space:nowrap}.tb th{text-align:left}.tb tr:nth-child(odd){background:var(--soft)}
+.tb thead th{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700;border-right-color:#ffffff59}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+.meta{color:var(--mut);font-size:15px;max-width:75ch}
+.warn{border:1.5px solid var(--hot);border-radius:6px;padding:10px 14px;margin:18px 0 0;max-width:80ch}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-block:20px 48px}a{color:var(--link)}
+@media(max-width:600px){.fc,.fc .col{row-gap:42px}.fc{column-gap:44px;padding-right:20px}.nd{padding:10px 8px;font-size:13px}.nd b{font-size:14.5px}.nd.q{padding:12px 17px;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%)}.nd li,.nd em{padding:6px 4px}.fc text{font-size:13px}.rec{grid-template-columns:36px 72px 1fr}.wg .rec{grid-template-columns:36px 116px 1fr}.ln .rec{grid-template-columns:88px 100px 1fr}.rec p{grid-column:1/-1}.rec .p{text-align:right;order:1}.rec p{order:2}.seg{flex:1 1 100%}.seg button{flex:1;padding:0 8px}html{scroll-padding-top:190px}}
+.btn{min-height:44px;padding:0 18px;background:var(--blue);color:#fff;border:0;border-radius:6px;font-weight:600}
+#imp p{max-width:75ch}#imp textarea{display:block;width:100%;max-width:75ch;margin-top:6px;font:inherit;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}
+#impmsg{color:var(--hot);font-weight:600}summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="w"><h1>Leitlinienkompendium</h1><select id="ll" aria-label="Leitlinie wählen" hidden></select><p id="sub">Noch keine Inhalte geladen.</p></div></header>
+<div id="bar"><div class="w"><div class="s"><input id="q" type="search" autocomplete="off" aria-label="Leitlinien durchsuchen" placeholder="Suchen, z. B. Koniotomie, PEEP, Weaning"><button id="x" aria-label="Suche leeren" hidden>×</button></div>
+<div class="seg" role="group" aria-label="Ansicht"><button id="mk">Kurzfassung</button><button id="mv">Alle Empfehlungen</button></div></div></div>
+<main class="w"><div id="home"><div class="chips" id="chips"></div><div id="out" aria-live="polite"></div></div>
+<section id="imp" hidden><h2>.txt einfügen</h2><p>Die Datei <b>leitlinien-inhalte.txt</b> auswählen. Die Inhalte bleiben nur auf diesem Gerät gespeichert. Neue Inhalte ersetzen die alten.</p>
+<p><button type="button" id="pick" class="btn">Datei auswählen</button> <button type="button" id="clip" class="btn">Aus Zwischenablage einfügen</button></p>
+<input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden>
+<p><label for="txt">oder den ganzen Text hier einfügen</label><textarea id="txt" rows="6" autocomplete="off" spellcheck="false"></textarea></p>
+<p><button type="button" id="apply" class="btn">Übernehmen</button> <button type="button" id="cancel" class="btn">Abbrechen</button></p>
+<p id="impmsg" role="status"></p></section></main>
+<footer class="w meta"><div id="foot" hidden></div>
+<p id="impbar" hidden><button type="button" id="impopen" class="btn">.txt einfügen</button> <span id="stand"></span></p>
+<details id="help"><summary>Installation auf dem Homebildschirm</summary>
+<p><b>iPhone (Safari):</b> Seite öffnen, <b>Teilen</b> antippen, <b>Zum Home-Bildschirm</b>, <b>Hinzufügen</b>.</p>
+<p><b>Android (Chrome):</b> Seite öffnen, Menü <b>⋮</b>, <b>Zum Startbildschirm hinzufügen</b>.</p>
+<p>Die .txt erst danach in der App vom Homebildschirm einfügen: Auf dem iPhone haben Browser und Homebildschirm-App getrennten Speicher.</p></details></footer>
+<script>
+{
+let LL=[],GR={},FG={},FS=[];
+const pass=r=>!st.g||(st.g==='schl'?/Schlüsselempf/.test(r[4]||''):FG[st.g][1].includes(r[1]));
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// längengleiche Faltung, damit Trefferpositionen zum Original passen
+const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.toLowerCase()].map(c=>M[c]||c).join('');
+let st={m:'k',c:'',g:'',q:'',l:''};
+const groups=q=>{let f=fold(q).trim(),o=[];
+ // mehrteilige Begriffe zuerst
+ for(const g of FS)for(const t of g)if(/[ ]/.test(t)&&f.includes(t)){o.push(g);f=f.replace(t,' ')}
+ for(const w of f.split(/[\s,;]+/).filter(Boolean)){const g=FS.find(g=>g.some(t=>t===w||(w.length>3&&t.startsWith(stem(spell(w).pop())))));o.push(g?[w,...g]:[w])}return o.map(g=>[...new Set(g.map(stem))])};
+const at=(f,t)=>{for(let i=f.indexOf(t);i>=0;i=f.indexOf(t,i+1))if(t.length>3&&(t!=='wach'||!/[a-z]/.test(f[i-1]||' '))||t.length<4&&!/[a-z0-9]/.test(f[i-1]||' ')&&!/[a-z]/.test(f[i+t.length]||' '))return i;return -1};
+const spell=t=>{const v=new Set([t,t.replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u')]);for(const x of[...v]){v.add(x.replace(/graf/g,'graph'));v.add(x.replace(/kric/g,'krik'))}return[...v]};
+const stem=w=>{const x=w.replace(/(ierung|ieren|iert|ische?|ie|ung|en|e)$/,'');return x.length>4?x:w};
+const has=(f,g)=>g.some(t=>spell(t).some(x=>at(f,x)>=0));
+const hl=(s,gs)=>{if(!gs.length)return esc(s);const f=fold(s),on=new Array(s.length).fill(0);if(f.length!==s.length)return esc(s);
+ for(const t of gs.flat().flatMap(spell)){let o=0,i;while((i=at(f.slice(o),t))>=0){on.fill(1,o+i,o+i+t.length);o+=i+t.length}}
+ let r='',p=0;for(let i=0;i<s.length;i++){if(on[i]!==p){r+=on[i]?'<mark>':'</mark>';p=on[i]}r+=esc(s[i])}return r+(p?'</mark>':'')};
+const refs=(a,l)=>a.map(n=>`<button class="r" data-r="${l.id}-${n}" aria-label="Empfehlung ${n} öffnen">E${n}</button>`).join(' ');
+const row=(l,r,gs=[])=>`<div class="rec" id="${l.id}-${r[0]}"><span class="n">${r[0]}</span><span class="g ${r[1]}">${esc(GR[r[1]])}</span><p>${hl(r[2],gs)}${r[4]?`<small>${esc(r[4])}</small>`:''}</p><span class="p">S. ${esc(r[3])}</span></div>`;
+const inf=(r,gs=[])=>`<div class="rec"><span class="n"></span><span class="g text">Text</span><p>${hl(r[0],gs)}</p><span class="p">S. ${esc(r[1])}</span></div>`;
+let L;
+const nd=([n,c,t,d='',e=[],o=[],w=''])=>`<div class="nd ${c}" data-n="${n}"><b>${esc(t)}</b>${d?`<span>${esc(d)}</span>`:''}${o.length?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w?`<em>${esc(w)}</em>`:''}${e.length?`<div class="rs">${refs(e,L)}</div>`:''}</div>`;
+const raster=a=>a.raster.map(x=>!x?'<i></i>':x.col?`<div class="col">${x.col.map(nd).join('')}</div>`:nd(x)).join('');
+// zeichnet die Pfeile anhand der tatsächlichen Knotenpositionen
+const wire=(box,ps)=>{const B=box.getBoundingClientRect(),P=n=>{const q=box.querySelector(`[data-n=${n}]`).getBoundingClientRect();return{l:q.left-B.left,r:q.right-B.left,t:q.top-B.top,b:q.bottom-B.top,x:(q.left+q.right)/2-B.left,y:(q.top+q.bottom)/2-B.top,w:q.width}};
+ const tip=(x,y,d)=>`<polygon points="${{d:[x,y,x-6,y-10,x+6,y-10],u:[x,y,x-6,y+10,x+6,y+10],r:[x,y,x-10,y-6,x-10,y+6],l:[x,y,x+10,y-6,x+10,y+6]}[d].join(' ')}"/>`;
+ const tx=(x,y,t,a='start',rot='')=>t?`<text x="${x}" y="${y}" text-anchor="${a}"${rot?` transform="rotate(-90 ${x} ${y})"`:''}>${esc(t)}</text>`:'';
+ box.querySelector('svg').innerHTML=ps.map(([k,f,g,c,t,o])=>{const a=P(f),b=P(g),n=a.w<b.w?a:b,x=o?n.l+n.w*o:n.x,far=B.width-3;let h='';
+  if(k==='v')h=`<path d="M${x} ${a.b}V${b.t-8}"/>`+tip(x,b.t,'d')+tx(x+9,b.t-17,t);
+  if(k==='u')h=`<path d="M${x} ${a.t}V${b.b+8}"/>`+tip(x,b.b,'u')+tx(x+9,a.t-17,t);
+  if(k==='h')h=`<path d="M${a.r} ${a.y}H${b.l-8}"/>`+tip(b.l,a.y,'r')+tx((a.r+b.l)/2-3,a.y-9,t,'middle');
+  if(k==='r')h=`<path d="M${a.r} ${a.y}H${far}V${b.y}H${b.r+8}"/>`+tip(b.r,b.y,'l')+tx(far-6,a.y-14,t,'end');
+  if(k==='l'){const m=a.l-16;h=`<path d="M${a.l} ${a.y}H${m}V${b.t-8}"/>`+tip(m,b.t,'d')+tx(m-8,(a.y+b.t)/2,t,'middle',1)}
+  if(k==='s')h=`<path d="M${a.r} ${a.y}H${far}V${b.y}H${b.r+8}"/>`+tip(b.r,b.y,'l');
+  return`<g class="c${c}">${h}</g>`}).join('')};
+const wires=()=>document.querySelectorAll('.fc').forEach(b=>wire(b,L.ablauf[+b.dataset.i].pfeile));
+const wireRo=new ResizeObserver(wires);document.fonts?.ready.then(()=>wires());
+const flow=(a,i)=>`<h2>${esc(a.t)}</h2><div class="fc" data-i="${i}"><svg aria-hidden="true"></svg>${raster(a)}</div><p class="meta">${a.a?`<a href="${esc(a.url)}">${esc(a.quelle||'Originalalgorithmus (Anlage '+a.a+')')}</a>`:'Aus den verlinkten Empfehlungen abgeleitet, kein Originalalgorithmus der Leitlinie.'}</p>`;
+const tab=t=>`<h2>${esc(t.t)}</h2><div class="tb${t.w?' w':''}" tabindex="0"><table>${t.w?`<thead><tr>${t.z[0].map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.z.slice(t.w?1:0).map(z=>`<tr><th scope="row">${esc(z[0])}</th>${z.slice(1).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="meta">${esc(t.h||'')}</p>`;
+const kurz=()=>L.ablauf.map((a,i)=>st.c===''||st.c===a.k?flow(a,i):'').join('')+(L.tab||[]).map(t=>st.c===''||st.c===t.k?tab(t):'').join('')+(st.c===''?`<h2>Zahlen zum Merken</h2><dl class="nums">${L.zahlen.map(z=>`<div><dt>${esc(z[0])}</dt><dd>${esc(z[1])} ${refs(z[2],L)}</dd></div>`).join('')}</dl>`:'')+
+ L.kap.map((k,i)=>st.c!==''&&st.c!==i?'':`<h2>${esc(k.t)}</h2><ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>`).join('');
+const list=()=>{const gs=st.q?groups(st.q):[];let n=0;
+ const h=(st.q?LL:[L]).map(l=>l.kap.map((k,i)=>{if(!st.q&&st.c!==''&&st.c!==i)return'';const ok=t=>gs.every(g=>has(fold(t+' '+k.t),g));
+  const direct=t=>gs.some(g=>has(fold(t),g));
+  const f=t=>!gs.length||ok(t)&&direct(t);
+  const num=/^e?\s?\d+(\.s?\d+)*[ab]?$/i.test(st.q)?st.q.replace(/\D*/,''):'';
+  const a=k.recs.filter(r=>pass(r)&&(f(r[2])||r[0].toLowerCase()===st.q.trim().toLowerCase()||num&&r[0].replace(/[ab]$/,'')===num.replace(/[ab]$/,'')));
+  const b=st.g?[]:k.info.filter(r=>f(r[0]));n+=a.length+b.length;
+  return a.length+b.length?`<section class="${l.grade?'wg':''}${l.kap.some(k=>k.recs.some(r=>r[0].length>7))?' ln':''}"><h2>${LL.length>1&&st.q?esc(l.titel)+': ':''}${esc(k.t)}</h2>${a.map(r=>row(l,r,gs)).join('')}${b.map(r=>inf(r,gs)).join('')}</section>`:''}).join('')).join('');
+ return[n,h]};
+const filt=()=>`<div class="chips" role="group" aria-label="Empfehlungsgrad">${[['','Alle Grade'],...[...new Set((st.q?LL:[L]).flatMap(l=>l.grade||['soll','sollte','kann']))].map(g=>[g,esc(FG[g][0])])].map(g=>`<button data-g="${g[0]}" aria-pressed="${st.g===g[0]}">${g[1]}</button>`).join('')}</div>`;
+function meta(){const n=L.kap.reduce((a,k)=>a+k.recs.length,0);
+ $('sub').innerHTML=`<b>${esc(L.titel)}</b>, ${esc(L.art)}, ${esc(L.reg)}, Version ${esc(L.version)}. Stand ${esc(L.stand)}, gültig bis ${esc(L.bis)}${new Date(L.bis.split('.').reverse().join('-')+'T23:59:59')<new Date()?' <b class="exp">abgelaufen</b>':''} ${L.geprueft?` (${L.status?esc(L.status)+', ':''}geprüft am ${esc(L.geprueft)})`:''}.`;
+ $('foot').innerHTML=`<p>${n} Empfehlungen in eigener Kurzformulierung, kein Originalwortlaut. Maßgeblich ist die <a href="${esc(L.pdf)}">Langfassung</a>, aktueller Status im <a href="${esc(L.url)}">AWMF-Register</a>. Ersetzt nicht den Klinikstandard.</p><p>${esc(L.hinweis)}</p><p>${esc(L.zitat)}</p>`;$('foot').hidden=false}
+function draw(){
+ if(!LL.length)return;
+ L=LL.find(l=>l.id===st.l)||LL[0];$('ll').value=L.id;meta();
+ $('mk').setAttribute('aria-pressed',st.m==='k'&&!st.q);$('mv').setAttribute('aria-pressed',st.m==='v'&&!st.q);$('x').hidden=!st.q;
+ $('chips').hidden=!!st.q;$('chips').style.display=st.q?'none':'';
+ $('chips').innerHTML=`<button data-c="" aria-pressed="${st.c===''}">Alle Kapitel</button>`+L.kap.map((k,i)=>`<button data-c="${i}" aria-pressed="${st.c===i}">${esc(k.k)}</button>`).join('');
+ if(!st.q&&st.m==='k'){$('out').innerHTML=kurz();wireRo.disconnect();document.querySelectorAll('.fc').forEach(e=>wireRo.observe(e));wires();return}
+ const[n,h]=list();
+ $('out').innerHTML=filt()+(st.q?`<p class="meta">${n} Treffer für „${esc(st.q)}“, inklusive Synonyme</p>`:'')+(h||'<p>Nichts gefunden. Kürzerer Begriff oder „Alle Grade“ hilft oft weiter.</p>');
+}
+const top=()=>{const y=$('bar').offsetTop;const h=document.querySelector('header').offsetHeight;if(scrollY>h)scrollTo(0,h)};
+const mode=m=>{st.m=m;st.q=$('q').value='';try{localStorage.setItem('llk-modus',m)}catch{}draw();top()};
+const go=id=>{st={m:'v',c:'',g:'',q:'',l:id.split('-')[0]};$('q').value='';draw();const e=$(id);if(e){e.classList.add('hit');e.scrollIntoView({block:'center'})}};
+$('mk').onclick=()=>mode('k');$('mv').onclick=()=>mode('v');
+$('x').onclick=()=>{$('q').value='';st.q='';draw();$('q').focus()};
+$('q').oninput=()=>{st.q=$('q').value.trim();draw();top()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('chips').scrollLeft;st.c=b.dataset.c===''?'':+b.dataset.c;draw();$('chips').scrollLeft=x;top()};
+$('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){if(location.hash==='#'+b.dataset.r)go(b.dataset.r);else location.hash=b.dataset.r}else if('g'in b.dataset){st.g=b.dataset.g;draw()}};
+const hash=()=>{const h=location.hash.slice(1);if(LL.some(l=>h.startsWith(l.id+'-')))go(h)};addEventListener('hashchange',hash);
+$('ll').onchange=()=>{st={...st,l:$('ll').value,c:'',g:'',q:''};$('q').value='';try{localStorage.setItem('llk-leitlinie',st.l)}catch{}draw()};
+// Inhalte kommen aus der eingefügten .txt und bleiben auf dem Gerät. Erzeugt wird sie mit werkzeug/export.mjs.
+const KEY='llk-inhalte';
+function parse(t){
+ const o=JSON.parse(t.replace(/^\uFEFF/,'').trim()),need=x=>{if(!x)throw Error('Format')},A=Array.isArray,S=x=>typeof x==='string',web=x=>S(x)&&/^https:\/\//.test(x),nr=x=>S(x)&&/^[\wÀ-ÿ.-]+$/.test(x),nrs=x=>A(x)&&x.every(nr);
+ need(o&&o.format===1&&S(o.stand)&&A(o.ll)&&o.ll.length&&A(o.syn)&&o.syn.every(g=>A(g)&&g.every(S))&&o.gr&&Object.values(o.gr).every(S)&&o.fg&&Object.values(o.fg).every(f=>A(f)&&S(f[0])));
+ need(new Set(o.ll.map(l=>l.id)).size===o.ll.length);
+ for(const l of o.ll){
+  need(/^[a-z0-9]+$/.test(l.id)&&['titel','art','reg','version','stand','bis','hinweis','zitat'].every(k=>S(l[k]))&&web(l.url)&&web(l.pdf)&&(!l.grade||l.grade.every(g=>o.fg[g])));
+  need(A(l.zahlen)&&l.zahlen.every(z=>S(z[0])&&S(z[1])&&nrs(z[2]))&&(!l.tab||l.tab.every(t=>S(t.t)&&t.z.every(z=>z.every(S)))));
+  need(A(l.kap)&&l.kap.every(k=>S(k.t)&&S(k.k)&&k.kurz.every(x=>S(x[0])&&nrs(x[1]))&&k.recs.every(r=>nr(r[0])&&S(o.gr[r[1]])&&/^[a-z]+$/.test(r[1])&&S(r[2])&&S(r[3]))&&k.info.every(r=>S(r[0])&&S(r[1]))));
+  for(const a of l.ablauf){
+   const n=a.raster.flatMap(x=>!x?[]:x.col||[x]),ids=n.map(x=>x[0]);
+   need(S(a.t)&&(!a.a||web(a.url))&&n.every(x=>/^[a-z0-9]+$/i.test(x[0])&&/^[a-z0-9 ]*$/.test(x[1])&&S(x[2])&&S(x[3])&&nrs(x[4])&&x[5].every(S)&&S(x[6])));
+   need(a.pfeile.every(p=>/^[vuhrls]$/.test(p[0])&&ids.includes(p[1])&&ids.includes(p[2])&&/^[jxn]$/.test(p[3])));
+  }
+ }
+ return o}
+const panel=open=>{$('imp').hidden=!open;$('cancel').hidden=!LL.length;$('home').hidden=$('bar').hidden=open;$('impbar').hidden=open;$('impmsg').textContent='';if(!LL.length)$('help').open=true};
+function use(o){
+ LL=o.ll;GR=o.gr;FG=o.fg;FS=o.syn.map(g=>g.map(fold));
+ st={m:'k',c:'',g:'',q:'',l:LL[0].id};$('q').value='';
+ try{if(localStorage.getItem('llk-modus')==='v')st.m='v';const x=localStorage.getItem('llk-leitlinie');if(LL.some(l=>l.id===x))st.l=x}catch{}
+ $('ll').hidden=LL.length<2;$('ll').innerHTML=LL.map(l=>`<option value="${l.id}">${esc(l.titel)}</option>`).join('');
+ const d=new Date(o.stand);$('stand').textContent=`${LL.length} Leitlinien, Stand der Inhalte: ${isNaN(d)?o.stand:d.toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}`;
+ panel(false);draw();hash()}
+function load(t){
+ let o;try{o=parse(t)}catch{$('impmsg').textContent='Das ist kein vollständiger Inhaltstext. Bitte die ganze Datei nehmen, vom ersten { bis zum letzten }. Die bisherigen Inhalte bleiben unverändert.';return}
+ let ok=true;try{localStorage.setItem(KEY,JSON.stringify(o))}catch{ok=false}
+ $('txt').value='';use(o);scrollTo(0,0);if(!ok)$('stand').textContent+='. Speichern war nicht möglich, die Inhalte gelten nur bis zum Schließen.'}
+$('apply').onclick=()=>load($('txt').value);
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''};
+$('clip').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch{}if(t)load(t);else $('impmsg').textContent='Zwischenablage nicht lesbar. Bitte den Text ins Feld einfügen oder die Datei auswählen.'};
+$('impopen').onclick=()=>{panel(true);scrollTo(0,0)};$('cancel').onclick=()=>{panel(false);draw()};
+let saved=null;try{const t=localStorage.getItem(KEY);if(t)saved=parse(t)}catch{}
+if(saved)use(saved);else panel(true);
+navigator.storage?.persist?.();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+}
+</script></body></html>

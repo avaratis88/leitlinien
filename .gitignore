@@ -1,0 +1,4 @@
+# Leitlinieninhalte gehören nicht ins öffentliche Repo
+*.txt
+leitlinien.json
+*.pdf

@@ -137,6 +137,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 .fc path{fill:none;stroke:var(--c);stroke-width:2.25}.fc polygon,.fc text{fill:var(--c)}
 
 /* Blatt: Empfehlung nachschlagen, Sprungliste */
+.ge{padding-bottom:12px}.ge .rec{padding-bottom:2px}.ge .meta{margin:0;font-size:14px}.ge a{display:inline-block;padding:4px 0}
 .gz{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.gz span{display:grid}.gz small{color:var(--mut);font-size:14px}.gz small.ab{color:var(--alt)}.gz a{font-weight:600}
 #blatt{border:0;padding:0;margin:auto;width:min(620px,calc(100vw - 32px));max-height:80vh;border-radius:10px;background:var(--bg);color:var(--ink)}
 #blatt::backdrop{background:#04141999}
@@ -192,7 +193,7 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
-['2.3','27.12.2026',['Lesezeichen für Kapitel, Abläufe, Tabellen und einzelne Empfehlungen, gesammelt unter „Gemerkt“ oben rechts']],
+['2.3','27.12.2026',['Lesezeichen für Kapitel, Abläufe, Tabellen, einzelne Empfehlungen und Absätze aus dem Begleittext, gesammelt unter „Gemerkt“ oben rechts']],
 ['2.2','27.12.2026',['Leseanteil in Prozent je Leitlinie, berechnet aus den als gelesen markierten Kapiteln']],
 ['2.1','27.12.2026',['Notfallabläufe von der Startseite entfernt, die Abläufe stehen weiter in der jeweiligen Leitlinie']],
 ['2.0','26.12.2026',['Startseite mit Notfallabläufen und allen Leitlinien nach Themen, abgelaufene markiert','Je Leitlinie Kurzfassung, Abläufe, Tabellen und Empfehlungen, mit Kapitelliste zum Springen','Empfehlungsnummern öffnen die Empfehlung direkt, ohne die Seite zu verlassen','Suche nach Leitlinie sortiert, findet auch Abläufe und Tabellen','Neue Gestaltung für Handy und Computer, hell und dunkel','Update-Historie']],
@@ -214,13 +215,13 @@ const hl=(s,gs)=>{if(!gs.length)return esc(s);const f=fold(s),on=new Array(s.len
  for(const t of gs.flat().flatMap(spell)){let o=0,i;while((i=at(f.slice(o),t))>=0){on.fill(1,o+i,o+i+t.length);o+=i+t.length}}
  let r='',p=0;for(let i=0;i<s.length;i++){if(on[i]!==p){r+=on[i]?'<mark>':'</mark>';p=on[i]}r+=esc(s[i])}return r+(p?'</mark>':'')};
 
-// Gemerkte Stellen: [Leitlinie, Art (k Kapitel, a Ablauf, t Tabelle, e Empfehlung), Titel oder Nummer, Version]
+// Gemerkte Stellen: [Leitlinie, Art (k Kapitel, a Ablauf, t Tabelle, e Empfehlung, i Begleittext), Titel, Nummer oder Text, Version]
 const GKEY='llk-gemerkt';let GEM=[];try{const x=JSON.parse(localStorage.getItem(GKEY));if(Array.isArray(x))GEM=x.filter(Array.isArray)}catch{}
 const gleich=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2],gemerkt=m=>GEM.some(x=>gleich(x,m));
-const mk=(l,art,name)=>{const m=[l.id,art,name,l.version];return`<button class="mk" data-m="${esc(JSON.stringify(m))}" aria-pressed="${gemerkt(m)}" aria-label="${art==='e'?`Empfehlung ${esc(name)}`:esc(name)} merken" title="Merken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>`};
+const mk=(l,art,name)=>{const m=[l.id,art,name,l.version];return`<button class="mk" data-m="${esc(JSON.stringify(m))}" aria-pressed="${gemerkt(m)}" aria-label="${art==='e'?`Empfehlung ${esc(name)}`:art==='i'?'Absatz aus dem Begleittext':esc(name)} merken" title="Merken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>`};
 const refs=(a,l)=>a.map(n=>`<button class="r" data-r="${l.id}-${n}" aria-label="Empfehlung ${n} anzeigen">E${n}</button>`).join(' ');
 const row=(l,r,gs=[],id=1)=>`<div class="rec"${id?` id="${l.id}-${r[0]}"`:''}><span class="n">${r[0]}</span><span class="g ${r[1]}">${esc(GR[r[1]])}</span><p>${hl(r[2],gs)}${r[4]?`<small>${esc(r[4])}</small>`:''}</p><span class="p">S. ${esc(r[3])} ${mk(l,'e',r[0])}</span></div>`;
-const inf=(r,gs=[])=>`<div class="rec tx"><p>${hl(r[0],gs)}</p><span class="p">S. ${esc(r[1])}</span></div>`;
+const inf=(l,r,gs=[])=>`<div class="rec tx"><p>${hl(r[0],gs)}</p><span class="p">S. ${esc(r[1])} ${mk(l,'i',r[0])}</span></div>`;
 const nd=(n,c,t,d='',e=[],o=[],w='')=>`<div class="nd ${c}" data-n="${n}"><b>${esc(t)}</b>${d?`<span>${esc(d)}</span>`:''}${o.length?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w?`<em>${esc(w)}</em>`:''}${e.length?`<div class="rs">${refs(e,L)}</div>`:''}</div>`;
 const raster=a=>a.html?a.html():a.raster.map(x=>!x?'<i></i>':x.col?`<div class="col">${x.col.map(y=>nd(...y)).join('')}</div>`:nd(...x)).join('');
 // zeichnet die Pfeile anhand der tatsächlichen Knotenpositionen
@@ -262,10 +263,11 @@ const historie=()=>`<div class="w kopf"><h1>Update-Historie</h1></div><div class
 function merkseite(){
  const s=LL.map(l=>{const da=GEM.filter(m=>m[0]===l.id).map(m=>{const[,art,name,v]=m;L=l;
    const i=(art==='a'?l.ablauf.map(a=>a.t):art==='t'?(l.tab||[]).map(t=>t.t):l.kap.map(k=>k.t)).indexOf(name),neu=v===l.version?'':`<small class="ab">Gemerkt in Version ${esc(v)}, Inhalt bitte neu prüfen</small>`;
-   if(art==='e'){const x=l.kap.flatMap(k=>k.recs).find(x=>x[0]===name);return x?[1,row(l,x)+neu]:null}
+   if(art==='e'||art==='i'){const e=art==='e',j=l.kap.findIndex(k=>(e?k.recs:k.info).some(x=>x[0]===name));if(j<0)return null;const k=l.kap[j],x=(e?k.recs:k.info).find(x=>x[0]===name);
+    return[e?1:2,`<div class="ge">${e?row(l,x):inf(l,x)}<p class="meta">${e?'':'Begleittext, '}Kapitel <a href="#${e?`${l.id}-${name}`:`${l.id}/e/${j}`}">${esc(k.t)}</a></p>${neu}</div>`]}
    return i<0?null:[0,`<div class="gz"><span><small>${{k:'Kapitel',a:'Ablauf',t:'Tabelle'}[art]}</small><a href="#${l.id}/${art}/${i}">${esc(art==='a'?at1(l.ablauf[i]):art==='t'?tt(l.tab[i])[0]:name)}</a>${neu}</span>${mk(l,art,name)}</div>`]}).filter(Boolean).sort((a,b)=>a[0]-b[0]);
   return da.length?{t:l.titel,href:'#'+l.id,n:da.length,cls:nrw(l),h:(alt(l)||offen(l)?`<p class="meta que">${gilt(l)}</p>`:'')+da.map(x=>x[1]).join('')}:null}).filter(Boolean);
- return`<div class="w kopf"><h1>Gemerkt</h1>${s.length?'':'<p>Noch nichts gemerkt. Tippe in einer Leitlinie auf das Lesezeichen neben einem Kapitel, einem Ablauf, einer Tabelle oder einer Empfehlung.</p>'}</div>${s.length?`<div class="such">${seite('',s)}</div>`:''}`}
+ return`<div class="w kopf"><h1>Gemerkt</h1>${s.length?'':'<p>Noch nichts gemerkt. Tippe in einer Leitlinie auf das Lesezeichen neben einem Kapitel, einem Ablauf, einer Tabelle, einer Empfehlung oder einem Absatz aus dem Begleittext.</p>'}</div>${s.length?`<div class="such">${seite('',s)}</div>`:''}`}
 
 function heim(){
  const by=id=>LL.find(l=>l.id===id),da=new Set(THEMEN.flatMap(t=>t[1].split(' ')));
@@ -280,7 +282,7 @@ const teile={
  k:()=>[...(L.zahlen.length?[{t:'Zahlen zum Merken',i:'z',h:`<dl class="nums">${L.zahlen.map(z=>`<div><dt>${esc(z[0])}</dt><dd>${esc(z[1])} ${refs(z[2],L)}</dd></div>`).join('')}</dl>`}]:[]),...L.kap.map((k,i)=>({t:k.t,k,i,m:['k',k.t],h:`<ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>${quer(k,i)}`}))],
  a:()=>L.ablauf.map((a,i)=>({t:at1(a),i,m:['a',a.t],h:flow(a,i)})),
  t:()=>(L.tab||[]).map((t,i)=>({t:tt(t)[0],i,m:['t',t.t],h:tab(t)})),
- e:()=>L.kap.map((k,i)=>{const a=k.recs.filter(pass),b=st.g?[]:k.info;return{t:k.t,k,i,m:['k',k.t],n:a.length,h:a.map(r=>row(L,r)).join('')+(b.length?`<h3>Aus dem Begleittext</h3>${b.map(r=>inf(r)).join('')}`:'')+quer(k,i,1),leer:!a.length&&!b.length}}).filter(x=>!x.leer)};
+ e:()=>L.kap.map((k,i)=>{const a=k.recs.filter(pass),b=st.g?[]:k.info;return{t:k.t,k,i,m:['k',k.t],n:a.length,h:a.map(r=>row(L,r)).join('')+(b.length?`<h3>Aus dem Begleittext</h3>${b.map(r=>inf(L,r)).join('')}`:'')+quer(k,i,1),leer:!a.length&&!b.length}}).filter(x=>!x.leer)};
 const filt=ls=>{const g=[...new Set(ls.flatMap(l=>l.grade||['soll','sollte','kann']))];return`<div class="fil" role="group" aria-label="Empfehlungsgrad">${[['','Alle Grade'],...g.map(x=>[x,FG[x][0]])].map(x=>`<button data-g="${x[0]}" aria-pressed="${st.g===x[0]}">${esc(x[1])}</button>`).join('')}</div>`};
 let SEK=[];
 const seite=(vor,s)=>{SEK=s;return`<div class="w sp"><nav class="toc" aria-label="Auf dieser Seite">${s.map((x,i)=>`<button data-s="${i}">${ziel(x)}</button>`).join('')}</nav><div class="in">${vor}${s.map((x,i)=>`<section id="s${x.i??i}"${x.cls?` class="${x.cls}"`:''}><div class="hk"><h2>${x.href?`<a href="${x.href}">${esc(x.t)}</a>`:esc(x.t)}</h2>${x.m?`<div class="akt">${x.k?rb(L,x.k):''}${mk(L,...x.m)}</div>`:''}</div>${x.h}</section>`).join('')}</div></div>`};
@@ -300,7 +302,7 @@ function treffer(){
  let n=0;const s=LL.map((l,o)=>{L=l;const titel=alle(l.titel);let m=0;
   const li=st.g?[]:[...l.ablauf.map((a,j)=>alle(a.t+' '+knoten(a))?`<a href="#${l.id}/a/${j}">Ablauf: ${esc(at1(a))}</a>`:''),...(l.tab||[]).map((t,j)=>alle(t.t+' '+t.z.flat().map(tx).join(' '))?`<a href="#${l.id}/t/${j}">Tabelle: ${esc(tt(t)[0])}</a>`:'')].filter(Boolean);
   const h=l.kap.map(k=>{const a=k.recs.filter(r=>pass(r)&&(alle(r[2],k.t)||r[0].toLowerCase()===st.q.toLowerCase()||num&&r[0].replace(/[ab]$/,'')===num.replace(/[ab]$/,''))),b=st.g?[]:k.info.filter(r=>alle(r[0],k.t));m+=a.length+b.length;
-   return a.length+b.length?`<h3>${esc(k.t)}</h3>${a.map(r=>row(l,r,gs)).join('')}${b.map(r=>inf(r,gs)).join('')}`:''}).join('');
+   return a.length+b.length?`<h3>${esc(k.t)}</h3>${a.map(r=>row(l,r,gs)).join('')}${b.map(r=>inf(l,r,gs)).join('')}`:''}).join('');
   n+=m;return m||li.length||titel?{t:l.titel,href:'#'+l.id,n:m,cls:nrw(l),r:titel?-1:o,h:(alt(l)||offen(l)?`<p class="meta">${gilt(l)}</p>`:'')+(li.length?`<ul class="quer">${li.map(a=>`<li>${a}</li>`).join('')}</ul>`:'')+h}:null}).filter(Boolean).sort((a,b)=>a.r-b.r);
  return`<div class="such">${seite(filt(LL)+(s.length?`<p class="meta" role="status">${n} Treffer in ${s.length===1?'1 Leitlinie':s.length+' Leitlinien'}, Synonyme eingeschlossen</p>`:`<p role="status">Nichts gefunden für „${esc(st.q)}“. Kürzerer Begriff oder „Alle Grade“ hilft oft weiter.</p>`),s)}</div>`}
 

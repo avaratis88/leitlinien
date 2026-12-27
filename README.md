@@ -1,6 +1,6 @@
 # Leitlinienkompendium
 
-App zum Nachschlagen eigener Leitlinien-Kurzfassungen: Übersicht nach Themen mit Notfallabläufen, je Leitlinie Kurzfassung, Fließschemata, Tabellen und Empfehlungen, Suche mit Synonymen. Kapitel lassen sich als gelesen markieren (bleibt auf dem Gerät). Offline nutzbar, installierbar auf dem Homebildschirm.
+App zum Nachschlagen eigener Leitlinien-Kurzfassungen: Übersicht nach Themen, je Leitlinie Kurzfassung, Fließschemata, Tabellen und Empfehlungen, Suche mit Synonymen. Kapitel lassen sich als gelesen markieren (bleibt auf dem Gerät). Offline nutzbar, installierbar auf dem Homebildschirm.
 
 Das Repo enthält **keine Leitlinieninhalte**. Sie kommen als `leitlinien-inhalte.txt` über „.txt einfügen“ in die App und bleiben im Speicher des Geräts.
 
@@ -14,7 +14,7 @@ Erzeugt `leitlinien-inhalte.txt` und `leitlinien.json` (`stand`, `bytes`). Der S
 
 Bei jeder Änderung in `sw.js` die Versionsnummer in `CACHE` erhöhen und in `index.html` eine neue Version oben in `UPDATES` (Update-Historie) eintragen.
 
-Neue Leitlinie: Kürzel in `THEMEN` in `index.html` eintragen, sonst steht sie in der Übersicht unter „Weitere“. `NOTFALL` legt die Notfallabläufe der Startseite fest.
+Neue Leitlinie: Kürzel in `THEMEN` in `index.html` eintragen, sonst steht sie in der Übersicht unter „Weitere“.
 
 Die Kompendium-HTML übernimmt Aufbau und Gestaltung aus der App, ihr Datenblock bleibt unverändert:
 

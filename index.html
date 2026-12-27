@@ -29,20 +29,13 @@ h1,h2,h3{font-stretch:82%;font-weight:700;line-height:1.12;margin:0;text-wrap:ba
 #bar .w{display:flex;align-items:center;gap:14px;height:var(--top)}
 #heim{color:#fff;text-decoration:none;font-size:22px;font-stretch:78%;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:9px;min-height:44px}
 #heim svg{width:26px;height:26px;flex:none}
-#bar :focus-visible,#notfall :focus-visible{outline-color:#ffe14d}
+#bar :focus-visible{outline-color:#ffe14d}
 .s{flex:1;position:relative;max-width:620px;margin-left:auto}
 #q{width:100%;height:44px;border:0;border-radius:6px;padding:0 46px 0 14px;font:inherit;background:#fff;color:#10262c;-webkit-appearance:none;appearance:none}
 #q::placeholder{color:#4a6168;opacity:1}#q::-webkit-search-cancel-button{display:none}
 #x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#10262c;font-size:22px}
 
 /* Übersicht */
-#notfall{background:var(--tuch);color:#fff;padding-block:22px 34px}
-#notfall h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.01em}
-#notfall p{margin:6px 0 20px;color:#d5e6ea;max-width:60ch}
-.nf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.nf a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;min-height:92px;padding:12px 14px;border-radius:6px;background:var(--tuch2);color:#fff;text-decoration:none;font-size:19px;line-height:1.15;font-weight:600;font-stretch:84%;hyphens:auto}
-.nf small{font-size:14px;font-weight:400;font-stretch:95%;color:#d5e6ea;line-height:1.25}
-.nf .ab{color:#ffd48a}
 .th{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 32px;padding-block:30px 0}
 .th h2{font-size:23px;padding-top:11px}
 .ll{list-style:none;margin:0;padding:0}
@@ -51,7 +44,7 @@ h1,h2,h3{font-stretch:82%;font-weight:700;line-height:1.12;margin:0;text-wrap:ba
 .ll span{color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ab,.ll .ab{color:var(--alt);font-weight:600}
 
-.neu{margin:18px 0 -8px;color:var(--mut);font-size:15px}.neu a{display:inline-block;padding:8px 0}
+.neu{margin:4px 0 -8px;color:var(--mut);font-size:15px}.neu a{display:inline-block;padding:8px 0}
 .th .meta{margin:4px 0 0}
 
 /* Leitlinie */
@@ -147,10 +140,9 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 90px}
 /*app*/#imp{padding-block:34px 0}#imp h2{font-size:27px}#imp p{max-width:75ch}#imp textarea{display:block;width:100%;max-width:75ch;margin-top:6px;font:inherit;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}
 #impmsg{color:var(--hot);font-weight:600}summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}/*app-ende*/
 
-@media(max-width:900px){.sp{display:block}.toc{display:none}#sprung{display:block}.nf{grid-template-columns:1fr 1fr}.th{display:block}.th h2{padding:0 0 10px}}
+@media(max-width:900px){.sp{display:block}.toc{display:none}#sprung{display:block}.th{display:block}.th h2{padding:0 0 10px}}
 @media(max-width:600px){
 #heim span{display:none}#bar .w{gap:8px}#q{font-size:16px}
-.nf a{font-size:17px;padding:10px 12px;min-height:84px}
 .ll a{grid-template-columns:auto auto 1fr;gap:1px 12px}.ll b{grid-column:1/-1}.ll span:last-child{text-align:right}
 .fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 22px;padding-inline:16px}.fil button{flex:none}
 #tabs .w{gap:0;justify-content:space-between}#tabs a{font-size:15px;font-stretch:84%}#tabs small{display:none}
@@ -188,6 +180,7 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
+['2.1','27.12.2026',['Notfallabläufe von der Startseite entfernt, die Abläufe stehen weiter in der jeweiligen Leitlinie']],
 ['2.0','26.12.2026',['Startseite mit Notfallabläufen und allen Leitlinien nach Themen, abgelaufene markiert','Je Leitlinie Kurzfassung, Abläufe, Tabellen und Empfehlungen, mit Kapitelliste zum Springen','Empfehlungsnummern öffnen die Empfehlung direkt, ohne die Seite zu verlassen','Suche nach Leitlinie sortiert, findet auch Abläufe und Tabellen','Neue Gestaltung für Handy und Computer, hell und dunkel','Update-Historie']],
 ['1.1','26.12.2026',['Kapitel als gelesen markieren']],
 ['1.0','26.12.2026',['Erste App: installierbar, offline nutzbar, Inhalte per .txt']]];
@@ -195,8 +188,6 @@ let UPDATES=[];
 let FS=[],L,st={l:'',tab:'k',g:'',q:''};
 // Themen der Übersicht. Neue Leitlinie: Kürzel hier eintragen, sonst erscheint sie unter „Weitere“.
 const THEMEN=[['Atemweg und Beatmung','awm bea niv'],['Intensivmedizin','sep das net hap lm'],['Hämodynamik und Volumen','hm hmk vo'],['Perioperativ und Schmerz','akut an hy pap fr'],['Regionalanästhesie','ra rap hg la'],['Geburtshilfe','gh pph'],['Kinder','nz ki med ed osa fk'],['Notfall und Schockraum','pt gz anaph mh']];
-// Notfallabläufe: Kürzel, Anfang des Ablauftitels, Beschriftung
-const NOTFALL=[['awm','unerwartet','Unerwartet schwieriger Atemweg'],['anaph','','Anaphylaxie'],['la','','Lokalanästhetika-Intoxikation'],['mh','','Maligne Hyperthermie'],['pph','','Peripartale Blutung'],['sep','die ersten','Sepsis, erste Stunden'],['pt','blutender','Blutender Schwerverletzter'],['bea','ards','ARDS bis ECMO']];
 const groups=q=>{let f=fold(q).trim(),o=[];
  // mehrteilige Begriffe zuerst
  for(const g of FS)for(const t of g)if(/[ ]/.test(t)&&f.includes(t)){o.push(g);f=f.replace(t,' ')}
@@ -248,9 +239,8 @@ const historie=()=>`<div class="w kopf"><h1>Update-Historie</h1></div><div class
 
 function heim(){
  const by=id=>LL.find(l=>l.id===id),da=new Set(THEMEN.flatMap(t=>t[1].split(' ')));
- const nf=NOTFALL.flatMap(([id,s,t])=>{const l=by(id),i=l?l.ablauf.findIndex(a=>at1(a).toLowerCase().startsWith(s)):-1;return i<0?[]:[`<li><a href="#${id}/a/${i}">${t}${alt(l)?'<small class="ab">Leitlinie abgelaufen</small>':offen(l)?'<small class="ab">Gültigkeit offen</small>':`<small>${stufe(l)} ${esc(l.reg.replace('AWMF ',''))}</small>`}</a></li>`]});
  const th=[...THEMEN.map(([t,ids])=>[t,ids.split(' ').map(by).filter(Boolean)]),['Weitere',LL.filter(l=>!da.has(l.id))]].filter(t=>t[1].length);
- return`<div id="notfall"><div class="w"><h1>Notfallabläufe</h1><p>Direkt zum Fließschema.</p><ul class="nf">${nf.join('')}</ul></div></div><div class="w">${UPDATES.length?`<p class="neu">App-Version ${esc(UPDATES[0][0])} vom ${esc(UPDATES[0][1])}. <a href="#updates">Update-Historie</a></p>`:''}${th.map(([t,a])=>`<section class="th"><h2>${t}</h2><ul class="ll">${a.map(zeile).join('')}</ul></section>`).join('')}</div>`}
+ return`<div class="w kopf"><h1>Leitlinien nach Themen</h1></div><div class="w">${UPDATES.length?`<p class="neu">App-Version ${esc(UPDATES[0][0])} vom ${esc(UPDATES[0][1])}. <a href="#updates">Update-Historie</a></p>`:''}${th.map(([t,a])=>`<section class="th"><h2>${t}</h2><ul class="ll">${a.map(zeile).join('')}</ul></section>`).join('')}</div>`}
 
 // Verweise eines Kapitels auf Abläufe, Tabellen und Empfehlungen
 const quer=(k,i,ohneE)=>{const x=[...L.ablauf.map((a,j)=>a.k===i?`<a href="#${L.id}/a/${j}">Ablauf: ${esc(at1(a))}</a>`:''),...(L.tab||[]).map((t,j)=>t.k===i?`<a href="#${L.id}/t/${j}">Tabelle: ${esc(tt(t)[0])}</a>`:''),ohneE?'':`<a href="#${L.id}/e/${i}">${k.recs.length===1?'1 Empfehlung':k.recs.length+' Empfehlungen'} im Detail</a>`].filter(Boolean);return x.length?`<ul class="quer">${x.map(a=>`<li>${a}</li>`).join('')}</ul>`:''};

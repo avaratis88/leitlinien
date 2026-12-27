@@ -39,9 +39,12 @@ h1,h2,h3{font-stretch:82%;font-weight:700;line-height:1.12;margin:0;text-wrap:ba
 .th{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 32px;padding-block:30px 0}
 .th h2{font-size:23px;padding-top:11px}
 .ll{list-style:none;margin:0;padding:0}
-.ll a{display:grid;grid-template-columns:minmax(0,1fr) 44px 76px 150px;gap:2px 14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
-.ll b{font-size:17px;font-weight:600;line-height:1.3;hyphens:auto}.ll .gel{font-weight:400;font-size:14px;color:var(--gruen);color:light-dark(#1c7440,#74cf9a);white-space:nowrap}
+.ll a{display:grid;grid-template-columns:minmax(0,1fr) 40px 70px 142px 104px;gap:2px 14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.ll b{font-size:17px;font-weight:600;line-height:1.3;hyphens:auto}
 .ll span{color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ant,.ll .ant{display:inline-flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.ant i{flex:none;align-self:center;width:52px;height:6px;border-radius:3px;background:linear-gradient(light-dark(#1c7440,#74cf9a) 0 0) 0/var(--p) 100% no-repeat var(--line)}
+.ant.leer,.ll .ant.leer{color:var(--mut);font-weight:400}.ant.voll,.ll .ant.voll{color:light-dark(#1c7440,#74cf9a)}
 .ab,.ll .ab{color:var(--alt);font-weight:600}
 
 .neu{margin:4px 0 -8px;color:var(--mut);font-size:15px}.neu a{display:inline-block;padding:8px 0}
@@ -143,7 +146,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 90px}
 @media(max-width:900px){.sp{display:block}.toc{display:none}#sprung{display:block}.th{display:block}.th h2{padding:0 0 10px}}
 @media(max-width:600px){
 #heim span{display:none}#bar .w{gap:8px}#q{font-size:16px}
-.ll a{grid-template-columns:auto auto 1fr;gap:1px 12px}.ll b{grid-column:1/-1}.ll span:last-child{text-align:right}
+.ll a{grid-template-columns:auto auto 1fr auto;gap:1px 12px}.ll b{grid-column:1/4}.ll .ant{grid-area:1/4;width:84px;justify-content:space-between}.ll .ant i{width:34px}.ll span:nth-of-type(3){grid-column:3/-1;text-align:right}
 .fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 22px;padding-inline:16px}.fil button{flex:none}
 #tabs .w{gap:0;justify-content:space-between}#tabs a{font-size:15px;font-stretch:84%}#tabs small{display:none}
 .rec{grid-template-columns:auto auto 1fr}.rec p{grid-column:1/-1;order:2}.rec .p{text-align:right}.rec .n{min-width:28px}.rec .g{min-width:80px}
@@ -180,6 +183,7 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
+['2.2','27.12.2026',['Leseanteil in Prozent je Leitlinie, berechnet aus den als gelesen markierten Kapiteln']],
 ['2.1','27.12.2026',['Notfallabläufe von der Startseite entfernt, die Abläufe stehen weiter in der jeweiligen Leitlinie']],
 ['2.0','26.12.2026',['Startseite mit Notfallabläufen und allen Leitlinien nach Themen, abgelaufene markiert','Je Leitlinie Kurzfassung, Abläufe, Tabellen und Empfehlungen, mit Kapitelliste zum Springen','Empfehlungsnummern öffnen die Empfehlung direkt, ohne die Seite zu verlassen','Suche nach Leitlinie sortiert, findet auch Abläufe und Tabellen','Neue Gestaltung für Handy und Computer, hell und dunkel','Update-Historie']],
 ['1.1','26.12.2026',['Kapitel als gelesen markieren']],
@@ -233,7 +237,11 @@ const nRec=l=>l.kap.reduce((a,k)=>a+k.recs.length,0),nTab=l=>(l.tab||[]).length;
 const stufe=l=>(l.art.match(/^S\d\w?/)||[''])[0],ende=l=>/^\d+\.\d+\.\d{4}$/.test(l.bis)?new Date(l.bis.split('.').reverse().map(x=>x.padStart(2,'0')).join('-')+'T23:59:59'):null;
 const alt=l=>{const d=ende(l);return d&&d<new Date()},offen=l=>!ende(l);
 const gilt=l=>alt(l)?`<span class="ab">abgelaufen ${l.bis.slice(-7).replace('.','/')}</span>`:offen(l)?'<span class="ab">Gültigkeit offen</span>':`<span>gültig bis ${l.bis.slice(-7).replace('.','/')}</span>`;
-const zeile=l=>`<li><a href="#${l.id}"><b>${esc(l.titel)}${nRead(l)?` <span class="gel">${nRead(l)===l.kap.length?'✓ gelesen':`${nRead(l)} von ${l.kap.length} gelesen`}</span>`:''}</b><span>${stufe(l)||'–'}</span><span>${esc(l.reg.replace('AWMF ',''))}</span>${gilt(l)}</a></li>`;
+// Leseanteil: gelesene Kapitel in Prozent, 100 % erst, wenn alle abgehakt sind
+const proz=l=>nRead(l)===l.kap.length?100:Math.min(99,Math.round(nRead(l)/l.kap.length*100));
+const anteil=l=>`<span class="ant${proz(l)===100?' voll':proz(l)?'':' leer'}" aria-label="${proz(l)} Prozent gelesen"><i style="--p:${proz(l)}%"></i>${proz(l)} %</span>`;
+const stand=()=>`${anteil(L)} gelesen, ${nRead(L)} von ${L.kap.length} Kapiteln`;
+const zeile=l=>`<li><a href="#${l.id}"><b>${esc(l.titel)}</b><span>${stufe(l)||'–'}</span><span>${esc(l.reg.replace('AWMF ',''))}</span>${gilt(l)}${anteil(l)}</a></li>`;
 
 const historie=()=>`<div class="w kopf"><h1>Update-Historie</h1></div><div class="w">${UPDATES.map(([v,d,a])=>`<section class="th"><div><h2>Version ${esc(v)}</h2><p class="meta">${esc(d)}</p></div><ul class="k">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>`;
 
@@ -259,7 +267,7 @@ const ziel=x=>`<span>${esc(x.t)}</span>${x.k&&READ.has(rk(L,x.k))?'<small aria-l
 function leitlinie(){
  const T=[['k','Kurzfassung',''],['a','Abläufe',L.ablauf.length],['t','Tabellen',nTab(L)],['e','Empfehlungen',nRec(L)]].filter(t=>t[2]!==0);
  if(!T.some(t=>t[0]===st.tab))st.tab='k';
- return`<div class="w kopf"><h1>${esc(L.titel)}</h1><p>${esc(L.art)}, ${esc(L.reg)}, Version ${esc(L.version)}, Stand ${esc(L.stand)}${alt(L)||offen(L)?'':`, gültig bis ${esc(L.bis)}`}${L.status?`, ${esc(L.status)}`:''}. <a href="${esc(L.pdf)}">Langfassung</a></p>${alt(L)?`<p class="warn">Gültigkeit am ${esc(L.bis)} abgelaufen.</p>`:offen(L)?`<p class="warn">Gültigkeit: ${esc(L.bis)}</p>`:''}</div>
+ return`<div class="w kopf"><h1>${esc(L.titel)}</h1><p>${esc(L.art)}, ${esc(L.reg)}, Version ${esc(L.version)}, Stand ${esc(L.stand)}${alt(L)||offen(L)?'':`, gültig bis ${esc(L.bis)}`}${L.status?`, ${esc(L.status)}`:''}. <a href="${esc(L.pdf)}">Langfassung</a></p>${alt(L)?`<p class="warn">Gültigkeit am ${esc(L.bis)} abgelaufen.</p>`:offen(L)?`<p class="warn">Gültigkeit: ${esc(L.bis)}</p>`:''}<p id="stand-l" role="status">${stand()}</p></div>
  <nav id="tabs" aria-label="Ansicht"><div class="w">${T.map(t=>`<a href="#${L.id}${t[0]==='k'?'':'/'+t[0]}"${t[0]===st.tab?' aria-current="page"':''}>${t[1]}${t[2]?`<small>${t[2]}</small>`:''}</a>`).join('')}</div></nav>
  <div class="${nrw(L)}">${seite(st.tab==='e'?filt([L]):'',teile[st.tab]())}</div>`}
 
@@ -329,7 +337,7 @@ $('blatt').onclick=e=>{if(e.target===$('blatt'))return $('blatt').close();const 
 $('sprung').onclick=()=>{blatt($('sprung').textContent,`<div class="ziel">${SEK.map((x,i)=>`<button data-s="${i}"${i===AKT?' aria-current="true"':''}>${ziel(x)}</button>`).join('')}</div>`)};
 $('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.s)spring(+d.s);
- else if(d.read){const k=rk(L,L.kap[d.read]);READ.delete(k)||READ.add(k);try{localStorage.setItem(RKEY,JSON.stringify([...READ]))}catch{}b.setAttribute('aria-pressed',READ.has(k));document.querySelectorAll('.toc button').forEach((t,i)=>t.innerHTML=ziel(SEK[i]))}
+ else if(d.read){const k=rk(L,L.kap[d.read]);READ.delete(k)||READ.add(k);try{localStorage.setItem(RKEY,JSON.stringify([...READ]))}catch{}b.setAttribute('aria-pressed',READ.has(k));$('stand-l').innerHTML=stand();document.querySelectorAll('.toc button').forEach((t,i)=>t.innerHTML=ziel(SEK[i]))}
  else if(d.r){const i=d.r.indexOf('-'),n=d.r.slice(i+1),k=L.kap.find(k=>k.recs.some(r=>r[0]===n)),r=k?.recs.find(r=>r[0]===n);if(r)blatt(k.t,row(L,r,[],0)+`<a href="#${d.r}">Im Kapitel zeigen</a>`)}
  else if('g'in d){st.g=d.g;const y=scrollY;draw();scrollTo(0,Math.min(y,document.querySelector('.in').offsetTop))}};
 function start(){FS=SYN.map(g=>g.map(fold));ORT=null;route()}

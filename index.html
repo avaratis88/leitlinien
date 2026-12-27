@@ -35,6 +35,14 @@ h1,h2,h3{font-stretch:82%;font-weight:700;line-height:1.12;margin:0;text-wrap:ba
 #q::placeholder{color:#4a6168;opacity:1}#q::-webkit-search-cancel-button{display:none}
 #x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#10262c;font-size:22px}
 
+#gem{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;color:#fff}
+#gem svg,.mk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#gem.an svg,#gem[aria-current] svg,.mk[aria-pressed=true] svg{fill:currentColor}
+.mk{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-10px -11px -10px 0;padding:0;border:0;background:none;color:var(--mut)}
+.mk[aria-pressed=true]{color:var(--link)}
+.p .mk{display:inline-grid;vertical-align:middle;margin-left:0}.p .mk svg{width:18px;height:18px}
+.akt{flex:none;display:flex;align-items:center;gap:16px}
+
 /* Übersicht */
 .th{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 32px;padding-block:30px 0}
 .th h2{font-size:23px;padding-top:11px}
@@ -129,6 +137,8 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 .fc path{fill:none;stroke:var(--c);stroke-width:2.25}.fc polygon,.fc text{fill:var(--c)}
 
 /* Blatt: Empfehlung nachschlagen, Sprungliste */
+.ge{padding-bottom:12px}.ge .rec{padding-bottom:2px}.ge .meta{margin:0;font-size:14px}.ge a{display:inline-block;padding:4px 0}
+.gz{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.gz span{display:grid}.gz small{color:var(--mut);font-size:14px}.gz small.ab{color:var(--alt)}.gz a{font-weight:600}
 #blatt{border:0;padding:0;margin:auto;width:min(620px,calc(100vw - 32px));max-height:80vh;border-radius:10px;background:var(--bg);color:var(--ink)}
 #blatt::backdrop{background:#04141999}
 #blatt .bk{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-bottom:1px solid var(--line)}
@@ -157,7 +167,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 90px}
 @media(prefers-reduced-motion:no-preference){#blatt[open]{animation:auf .18s ease-out}@keyframes auf{from{transform:translateY(24px);opacity:0}}}
 </style></head><body>
 <div id="bar"><div class="w"><a id="heim" href="#" aria-label="Zur Übersicht"><svg viewBox="0 0 26 26" fill="#fff" aria-hidden="true"><path d="M8 2h10a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-4v3h7v4h-2v-2H7v2H5v-4h7V9H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM15 17h9a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/><path fill="#ffe14d" d="M2 17h9a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/></svg><span>Leitlinienkompendium</span></a>
-<div class="s" id="suche"><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Alle Leitlinien durchsuchen" placeholder="Suchen, z. B. Koniotomie, PEEP"><button id="x" aria-label="Suche leeren" hidden>×</button></div></div></div>
+<div class="s" id="suche"><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Alle Leitlinien durchsuchen" placeholder="Suchen, z. B. Koniotomie"><button id="x" aria-label="Suche leeren" hidden>×</button></div><a id="gem" href="#gemerkt" aria-label="Gemerkte Abschnitte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></a></div></div>
 <main><div id="out"></div>
 <!--app--><div class="w"><section id="imp" hidden><h2>.txt einfügen</h2><p>Die Datei <b>leitlinien-inhalte.txt</b> auswählen. Die Inhalte bleiben nur auf diesem Gerät gespeichert. Neue Inhalte ersetzen die alten.</p>
 <p><button type="button" id="pick" class="btn">Datei auswählen</button> <button type="button" id="clip" class="btn">Aus Zwischenablage einfügen</button></p>
@@ -183,6 +193,7 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
+['2.3','27.12.2026',['Lesezeichen für Kapitel, Abläufe, Tabellen, einzelne Empfehlungen und Absätze aus dem Begleittext, gesammelt unter „Gemerkt“ oben rechts']],
 ['2.2','27.12.2026',['Leseanteil in Prozent je Leitlinie, berechnet aus den als gelesen markierten Kapiteln']],
 ['2.1','27.12.2026',['Notfallabläufe von der Startseite entfernt, die Abläufe stehen weiter in der jeweiligen Leitlinie']],
 ['2.0','26.12.2026',['Startseite mit Notfallabläufen und allen Leitlinien nach Themen, abgelaufene markiert','Je Leitlinie Kurzfassung, Abläufe, Tabellen und Empfehlungen, mit Kapitelliste zum Springen','Empfehlungsnummern öffnen die Empfehlung direkt, ohne die Seite zu verlassen','Suche nach Leitlinie sortiert, findet auch Abläufe und Tabellen','Neue Gestaltung für Handy und Computer, hell und dunkel','Update-Historie']],
@@ -204,9 +215,13 @@ const hl=(s,gs)=>{if(!gs.length)return esc(s);const f=fold(s),on=new Array(s.len
  for(const t of gs.flat().flatMap(spell)){let o=0,i;while((i=at(f.slice(o),t))>=0){on.fill(1,o+i,o+i+t.length);o+=i+t.length}}
  let r='',p=0;for(let i=0;i<s.length;i++){if(on[i]!==p){r+=on[i]?'<mark>':'</mark>';p=on[i]}r+=esc(s[i])}return r+(p?'</mark>':'')};
 
+// Gemerkte Stellen: [Leitlinie, Art (k Kapitel, a Ablauf, t Tabelle, e Empfehlung, i Begleittext), Titel, Nummer oder Text, Version]
+const GKEY='llk-gemerkt';let GEM=[];try{const x=JSON.parse(localStorage.getItem(GKEY));if(Array.isArray(x))GEM=x.filter(Array.isArray)}catch{}
+const gleich=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2],gemerkt=m=>GEM.some(x=>gleich(x,m));
+const mk=(l,art,name)=>{const m=[l.id,art,name,l.version];return`<button class="mk" data-m="${esc(JSON.stringify(m))}" aria-pressed="${gemerkt(m)}" aria-label="${art==='e'?`Empfehlung ${esc(name)}`:art==='i'?'Absatz aus dem Begleittext':esc(name)} merken" title="Merken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>`};
 const refs=(a,l)=>a.map(n=>`<button class="r" data-r="${l.id}-${n}" aria-label="Empfehlung ${n} anzeigen">E${n}</button>`).join(' ');
-const row=(l,r,gs=[],id=1)=>`<div class="rec"${id?` id="${l.id}-${r[0]}"`:''}><span class="n">${r[0]}</span><span class="g ${r[1]}">${esc(GR[r[1]])}</span><p>${hl(r[2],gs)}${r[4]?`<small>${esc(r[4])}</small>`:''}</p><span class="p">S. ${esc(r[3])}</span></div>`;
-const inf=(r,gs=[])=>`<div class="rec tx"><p>${hl(r[0],gs)}</p><span class="p">S. ${esc(r[1])}</span></div>`;
+const row=(l,r,gs=[],id=1)=>`<div class="rec"${id?` id="${l.id}-${r[0]}"`:''}><span class="n">${r[0]}</span><span class="g ${r[1]}">${esc(GR[r[1]])}</span><p>${hl(r[2],gs)}${r[4]?`<small>${esc(r[4])}</small>`:''}</p><span class="p">S. ${esc(r[3])} ${mk(l,'e',r[0])}</span></div>`;
+const inf=(l,r,gs=[])=>`<div class="rec tx"><p>${hl(r[0],gs)}</p><span class="p">S. ${esc(r[1])} ${mk(l,'i',r[0])}</span></div>`;
 const nd=(n,c,t,d='',e=[],o=[],w='')=>`<div class="nd ${c}" data-n="${n}"><b>${esc(t)}</b>${d?`<span>${esc(d)}</span>`:''}${o.length?`<ul>${o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w?`<em>${esc(w)}</em>`:''}${e.length?`<div class="rs">${refs(e,L)}</div>`:''}</div>`;
 const raster=a=>a.html?a.html():a.raster.map(x=>!x?'<i></i>':x.col?`<div class="col">${x.col.map(y=>nd(...y)).join('')}</div>`:nd(...x)).join('');
 // zeichnet die Pfeile anhand der tatsächlichen Knotenpositionen
@@ -245,6 +260,15 @@ const zeile=l=>`<li><a href="#${l.id}"><b>${esc(l.titel)}</b><span>${stufe(l)||'
 
 const historie=()=>`<div class="w kopf"><h1>Update-Historie</h1></div><div class="w">${UPDATES.map(([v,d,a])=>`<section class="th"><div><h2>Version ${esc(v)}</h2><p class="meta">${esc(d)}</p></div><ul class="k">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>`;
 
+function merkseite(){
+ const s=LL.map(l=>{const da=GEM.filter(m=>m[0]===l.id).map(m=>{const[,art,name,v]=m;L=l;
+   const i=(art==='a'?l.ablauf.map(a=>a.t):art==='t'?(l.tab||[]).map(t=>t.t):l.kap.map(k=>k.t)).indexOf(name),neu=v===l.version?'':`<small class="ab">Gemerkt in Version ${esc(v)}, Inhalt bitte neu prüfen</small>`;
+   if(art==='e'||art==='i'){const e=art==='e',j=l.kap.findIndex(k=>(e?k.recs:k.info).some(x=>x[0]===name));if(j<0)return null;const k=l.kap[j],x=(e?k.recs:k.info).find(x=>x[0]===name);
+    return[e?1:2,`<div class="ge">${e?row(l,x):inf(l,x)}<p class="meta">${e?'':'Begleittext, '}Kapitel <a href="#${e?`${l.id}-${name}`:`${l.id}/e/${j}`}">${esc(k.t)}</a></p>${neu}</div>`]}
+   return i<0?null:[0,`<div class="gz"><span><small>${{k:'Kapitel',a:'Ablauf',t:'Tabelle'}[art]}</small><a href="#${l.id}/${art}/${i}">${esc(art==='a'?at1(l.ablauf[i]):art==='t'?tt(l.tab[i])[0]:name)}</a>${neu}</span>${mk(l,art,name)}</div>`]}).filter(Boolean).sort((a,b)=>a[0]-b[0]);
+  return da.length?{t:l.titel,href:'#'+l.id,n:da.length,cls:nrw(l),h:(alt(l)||offen(l)?`<p class="meta que">${gilt(l)}</p>`:'')+da.map(x=>x[1]).join('')}:null}).filter(Boolean);
+ return`<div class="w kopf"><h1>Gemerkt</h1>${s.length?'':'<p>Noch nichts gemerkt. Tippe in einer Leitlinie auf das Lesezeichen neben einem Kapitel, einem Ablauf, einer Tabelle, einer Empfehlung oder einem Absatz aus dem Begleittext.</p>'}</div>${s.length?`<div class="such">${seite('',s)}</div>`:''}`}
+
 function heim(){
  const by=id=>LL.find(l=>l.id===id),da=new Set(THEMEN.flatMap(t=>t[1].split(' ')));
  const th=[...THEMEN.map(([t,ids])=>[t,ids.split(' ').map(by).filter(Boolean)]),['Weitere',LL.filter(l=>!da.has(l.id))]].filter(t=>t[1].length);
@@ -255,13 +279,13 @@ const quer=(k,i,ohneE)=>{const x=[...L.ablauf.map((a,j)=>a.k===i?`<a href="#${L.
 const nrw=l=>{const n=Math.max(...l.kap.flatMap(k=>k.recs.map(r=>r[0].length)));return n>7?'ln2':n>4?'ln':''};
 // Abschnitte eines Reiters: {t: Titel, h: Inhalt, k: Kapitel, n: Anzahl}
 const teile={
- k:()=>[...(L.zahlen.length?[{t:'Zahlen zum Merken',h:`<dl class="nums">${L.zahlen.map(z=>`<div><dt>${esc(z[0])}</dt><dd>${esc(z[1])} ${refs(z[2],L)}</dd></div>`).join('')}</dl>`}]:[]),...L.kap.map((k,i)=>({t:k.t,k,h:`<ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>${quer(k,i)}`}))],
- a:()=>L.ablauf.map((a,i)=>({t:at1(a),i,h:flow(a,i)})),
- t:()=>(L.tab||[]).map((t,i)=>({t:tt(t)[0],i,h:tab(t)})),
- e:()=>L.kap.map((k,i)=>{const a=k.recs.filter(pass),b=st.g?[]:k.info;return{t:k.t,k,i,n:a.length,h:a.map(r=>row(L,r)).join('')+(b.length?`<h3>Aus dem Begleittext</h3>${b.map(r=>inf(r)).join('')}`:'')+quer(k,i,1),leer:!a.length&&!b.length}}).filter(x=>!x.leer)};
+ k:()=>[...(L.zahlen.length?[{t:'Zahlen zum Merken',i:'z',h:`<dl class="nums">${L.zahlen.map(z=>`<div><dt>${esc(z[0])}</dt><dd>${esc(z[1])} ${refs(z[2],L)}</dd></div>`).join('')}</dl>`}]:[]),...L.kap.map((k,i)=>({t:k.t,k,i,m:['k',k.t],h:`<ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>${quer(k,i)}`}))],
+ a:()=>L.ablauf.map((a,i)=>({t:at1(a),i,m:['a',a.t],h:flow(a,i)})),
+ t:()=>(L.tab||[]).map((t,i)=>({t:tt(t)[0],i,m:['t',t.t],h:tab(t)})),
+ e:()=>L.kap.map((k,i)=>{const a=k.recs.filter(pass),b=st.g?[]:k.info;return{t:k.t,k,i,m:['k',k.t],n:a.length,h:a.map(r=>row(L,r)).join('')+(b.length?`<h3>Aus dem Begleittext</h3>${b.map(r=>inf(L,r)).join('')}`:'')+quer(k,i,1),leer:!a.length&&!b.length}}).filter(x=>!x.leer)};
 const filt=ls=>{const g=[...new Set(ls.flatMap(l=>l.grade||['soll','sollte','kann']))];return`<div class="fil" role="group" aria-label="Empfehlungsgrad">${[['','Alle Grade'],...g.map(x=>[x,FG[x][0]])].map(x=>`<button data-g="${x[0]}" aria-pressed="${st.g===x[0]}">${esc(x[1])}</button>`).join('')}</div>`};
 let SEK=[];
-const seite=(vor,s)=>{SEK=s;return`<div class="w sp"><nav class="toc" aria-label="Auf dieser Seite">${s.map((x,i)=>`<button data-s="${i}">${ziel(x)}</button>`).join('')}</nav><div class="in">${vor}${s.map((x,i)=>`<section id="s${x.i??i}"${x.cls?` class="${x.cls}"`:''}><div class="hk"><h2>${x.href?`<a href="${x.href}">${esc(x.t)}</a>`:esc(x.t)}</h2>${x.k?rb(L,x.k):''}</div>${x.h}</section>`).join('')}</div></div>`};
+const seite=(vor,s)=>{SEK=s;return`<div class="w sp"><nav class="toc" aria-label="Auf dieser Seite">${s.map((x,i)=>`<button data-s="${i}">${ziel(x)}</button>`).join('')}</nav><div class="in">${vor}${s.map((x,i)=>`<section id="s${x.i??i}"${x.cls?` class="${x.cls}"`:''}><div class="hk"><h2>${x.href?`<a href="${x.href}">${esc(x.t)}</a>`:esc(x.t)}</h2>${x.m?`<div class="akt">${x.k?rb(L,x.k):''}${mk(L,...x.m)}</div>`:''}</div>${x.h}</section>`).join('')}</div></div>`};
 const ziel=x=>`<span>${esc(x.t)}</span>${x.k&&READ.has(rk(L,x.k))?'<small aria-label="gelesen">✓</small>':x.n!=null?`<small>${x.n}</small>`:''}`;
 
 function leitlinie(){
@@ -278,7 +302,7 @@ function treffer(){
  let n=0;const s=LL.map((l,o)=>{L=l;const titel=alle(l.titel);let m=0;
   const li=st.g?[]:[...l.ablauf.map((a,j)=>alle(a.t+' '+knoten(a))?`<a href="#${l.id}/a/${j}">Ablauf: ${esc(at1(a))}</a>`:''),...(l.tab||[]).map((t,j)=>alle(t.t+' '+t.z.flat().map(tx).join(' '))?`<a href="#${l.id}/t/${j}">Tabelle: ${esc(tt(t)[0])}</a>`:'')].filter(Boolean);
   const h=l.kap.map(k=>{const a=k.recs.filter(r=>pass(r)&&(alle(r[2],k.t)||r[0].toLowerCase()===st.q.toLowerCase()||num&&r[0].replace(/[ab]$/,'')===num.replace(/[ab]$/,''))),b=st.g?[]:k.info.filter(r=>alle(r[0],k.t));m+=a.length+b.length;
-   return a.length+b.length?`<h3>${esc(k.t)}</h3>${a.map(r=>row(l,r,gs)).join('')}${b.map(r=>inf(r,gs)).join('')}`:''}).join('');
+   return a.length+b.length?`<h3>${esc(k.t)}</h3>${a.map(r=>row(l,r,gs)).join('')}${b.map(r=>inf(l,r,gs)).join('')}`:''}).join('');
   n+=m;return m||li.length||titel?{t:l.titel,href:'#'+l.id,n:m,cls:nrw(l),r:titel?-1:o,h:(alt(l)||offen(l)?`<p class="meta">${gilt(l)}</p>`:'')+(li.length?`<ul class="quer">${li.map(a=>`<li>${a}</li>`).join('')}</ul>`:'')+h}:null}).filter(Boolean).sort((a,b)=>a.r-b.r);
  return`<div class="such">${seite(filt(LL)+(s.length?`<p class="meta" role="status">${n} Treffer in ${s.length===1?'1 Leitlinie':s.length+' Leitlinien'}, Synonyme eingeschlossen</p>`:`<p role="status">Nichts gefunden für „${esc(st.q)}“. Kürzerer Begriff oder „Alle Grade“ hilft oft weiter.</p>`),s)}</div>`}
 
@@ -286,10 +310,10 @@ function fuss(){$('foot').innerHTML=st.l&&!st.q?`<p>${nRec(L)} Empfehlungen in e
 
 function draw(){
  if(!LL.length)return;
- $('x').hidden=!st.q;SEK=[];
- if(st.q)$('out').innerHTML=treffer();else if(st.l){L=LL.find(l=>l.id===st.l);$('out').innerHTML=leitlinie()}else $('out').innerHTML=st.u?historie():heim();
- document.title=(st.l&&!st.q?L.titel+' – ':st.u&&!st.q?'Update-Historie – ':'')+'Leitlinienkompendium';
- $('sprung').hidden=SEK.length<2;$('sprung').textContent=st.q?'Leitlinien':{k:'Kapitel',a:'Abläufe',t:'Tabellen',e:'Kapitel'}[st.tab];
+ $('x').hidden=!st.q;SEK=[];$('gem').classList.toggle('an',GEM.length>0);st.m&&!st.q?$('gem').setAttribute('aria-current','page'):$('gem').removeAttribute('aria-current');
+ if(st.q)$('out').innerHTML=treffer();else if(st.l){L=LL.find(l=>l.id===st.l);$('out').innerHTML=leitlinie()}else $('out').innerHTML=st.u?historie():st.m?merkseite():heim();
+ document.title=(st.l&&!st.q?L.titel+' – ':st.u&&!st.q?'Update-Historie – ':st.m&&!st.q?'Gemerkt – ':'')+'Leitlinienkompendium';
+ $('sprung').hidden=SEK.length<2;$('sprung').textContent=st.q||st.m?'Leitlinien':{k:'Kapitel',a:'Abläufe',t:'Tabellen',e:'Kapitel'}[st.tab];
  fuss();wireRo.disconnect();document.querySelectorAll('.fc').forEach(e=>wireRo.observe(e));wires();spion()}
 
 // Markiert den sichtbaren Abschnitt in der Seitenleiste
@@ -301,18 +325,18 @@ function spion(){const e=sekEl();if(!e.length)return;let a=e.findLastIndex(x=>x.
 addEventListener('scroll',spion,{passive:true});
 const spring=i=>sekEl()[i]?.scrollIntoView();
 
-// Adresse: #kürzel, #kürzel/a|t|e, #kürzel/a/0, #kürzel-Empfehlung, #?Suchbegriff
+// Adresse: #kürzel, #kürzel/k|a|t|e, #kürzel/a/0, #kürzel-Empfehlung, #?Suchbegriff
 const POS=new Map;let ORT=null;
 function route(zurueck){
  const h=decodeURIComponent(location.hash.slice(1)),neu=ORT!==h;if(ORT!==null&&neu)POS.set(ORT,ORTY);ORT=h;
  $('blatt').close();
- const m=/^([a-z0-9]+)(?:\/([ate])(?:\/(\d+))?|-(.+))?$/.exec(h),l=m&&LL.find(l=>l.id===m[1]);
- st={u:h==='updates'&&UPDATES.length>0,l:l?l.id:'',tab:l?m[4]?'e':m[2]||'k':'k',g:h[0]==='?'?st.g:'',q:h[0]==='?'?h.slice(1).trim():''};
+ const m=/^([a-z0-9]+)(?:\/([akte])(?:\/(\d+))?|-(.+))?$/.exec(h),l=m&&LL.find(l=>l.id===m[1]);
+ st={u:h==='updates'&&UPDATES.length>0,m:h==='gemerkt',l:l?l.id:'',tab:l?m[4]?'e':m[2]||'k':'k',g:h[0]==='?'?st.g:'',q:h[0]==='?'?h.slice(1).trim():''};
  if($('q').value.trim()!==st.q)$('q').value=st.q;
  draw();
  if(zurueck&&POS.has(h)){scrollTo(0,POS.get(h))}
  else if(l&&m[4]){const e=$(h);if(e){e.classList.add('hit');e.scrollIntoView({block:'center'})}else scrollTo(0,0)}
- else if(l&&+m[3])$('s'+m[3])?.scrollIntoView();
+ else if(l&&m[3]&&(+m[3]||m[2]==='k'))$('s'+m[3])?.scrollIntoView();
  else scrollTo(0,0);
  ORTY=scrollY}
 let ORTY=0;addEventListener('scroll',()=>{ORTY=scrollY},{passive:true});
@@ -324,13 +348,16 @@ const nach=h=>{if(decodeURIComponent(location.hash.slice(1))===h)route();else{KL
 
 let VOR='';
 $('q').oninput=()=>{const q=$('q').value.trim();
- if(q&&!st.q){VOR=st.l||st.u?location.hash.slice(1):'';POS.set(ORT,scrollY);st.g='';KLICK=true;try{history.pushState(null,'','#?'+encodeURIComponent(q))}catch{}KLICK=false}
+ if(q&&!st.q){VOR=st.l||st.u||st.m?location.hash.slice(1):'';POS.set(ORT,scrollY);st.g='';KLICK=true;try{history.pushState(null,'','#?'+encodeURIComponent(q))}catch{}KLICK=false}
  else try{history.replaceState(null,'','#'+(q?'?'+encodeURIComponent(q):VOR))}catch{}
  if(!q){ORT=null;route(true);return}
  st={...st,l:'',q};ORT='?'+q;draw();scrollTo(0,0)};
 $('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
 $('x').onclick=()=>{$('q').value='';$('q').oninput();$('q').focus()};
 
+addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=JSON.parse(b.dataset.m),an=!gemerkt(m);
+ GEM=GEM.filter(x=>!gleich(x,m));if(an)GEM.push(m);try{localStorage.setItem(GKEY,JSON.stringify(GEM))}catch{}
+ document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',gemerkt(JSON.parse(x.dataset.m))));$('gem').classList.toggle('an',GEM.length>0)});
 const blatt=(t,h)=>{$('bt').textContent=t;$('bi').innerHTML=h;$('blatt').showModal();$('bi').scrollTop=0};
 $('zu').onclick=()=>$('blatt').close();
 $('blatt').onclick=e=>{if(e.target===$('blatt'))return $('blatt').close();const s=e.target.closest('[data-s]');if(s){$('blatt').close();spring(+s.dataset.s)}};
@@ -359,7 +386,7 @@ function parse(t){
   }
  }
  return o}
-const panel=open=>{$('imp').hidden=!open;$('cancel').hidden=!LL.length;$('out').hidden=$('suche').hidden=$('foot').hidden=$('impbar').hidden=open;if(open)$('sprung').hidden=true;$('impmsg').textContent='';if(!LL.length)$('help').open=true};
+const panel=open=>{$('imp').hidden=!open;$('cancel').hidden=!LL.length;$('out').hidden=$('suche').hidden=$('gem').hidden=$('foot').hidden=$('impbar').hidden=open;if(open)$('sprung').hidden=true;$('impmsg').textContent='';if(!LL.length)$('help').open=true};
 function use(o){
  LL=o.ll;GR=o.gr;FG=o.fg;SYN=o.syn;
  const d=new Date(o.stand);$('stand').textContent=`Stand der Inhalte: ${isNaN(d)?o.stand:d.toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}`;

@@ -150,7 +150,8 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 footer.w{max-width:1160px}footer p{max-width:75ch}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 90px}
 .btn{margin-bottom:6px;min-height:44px;padding:0 18px;background:var(--tuch);color:#fff;border:0;border-radius:6px;font-weight:600}
-/*app*/#imp{padding-block:34px 0}#imp h2{font-size:27px}#imp p{max-width:75ch}#imp textarea{display:block;width:100%;max-width:75ch;margin-top:6px;font:inherit;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}
+/*app*/#neuv{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;min-height:48px;padding:0 18px;border:0;border-radius:24px;background:#ffe14d;color:#10262c;font-weight:600;box-shadow:0 3px 14px #0005}
+#imp{padding-block:34px 0}#imp h2{font-size:27px}#imp p{max-width:75ch}#imp textarea{display:block;width:100%;max-width:75ch;margin-top:6px;font:inherit;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}
 #impmsg{color:var(--hot);font-weight:600}summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:600}/*app-ende*/
 
 @media(max-width:900px){.sp{display:block}.toc{display:none}#sprung{display:block}.th{display:block}.th h2{padding:0 0 10px}}
@@ -176,6 +177,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 90px}
 <p><button type="button" id="apply" class="btn">Übernehmen</button> <button type="button" id="cancel" class="btn">Abbrechen</button></p>
 <p id="impmsg" role="status"></p></section></div><!--app-ende--></main>
 <button id="sprung" hidden></button>
+<!--app--><button id="neuv" hidden></button><!--app-ende-->
 <dialog id="blatt" aria-labelledby="bt"><div class="bk"><b id="bt"></b><button id="zu" aria-label="Schließen">×</button></div><div class="bi" id="bi"></div></dialog>
 <footer class="w meta"><div id="foot"></div>
 <!--app--><p id="impbar" hidden><button type="button" id="impopen" class="btn">.txt einfügen</button> <span id="stand"></span></p>
@@ -193,6 +195,7 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
+['2.4','27.12.2026',['Updates kommen sofort an, ein Knopf unten links meldet neue Versionen']],
 ['2.3','27.12.2026',['Lesezeichen für Kapitel, Abläufe, Tabellen, einzelne Empfehlungen und Absätze aus dem Begleittext, gesammelt unter „Gemerkt“ oben rechts']],
 ['2.2','27.12.2026',['Leseanteil in Prozent je Leitlinie, berechnet aus den als gelesen markierten Kapiteln']],
 ['2.1','27.12.2026',['Notfallabläufe von der Startseite entfernt, die Abläufe stehen weiter in der jeweiligen Leitlinie']],
@@ -404,7 +407,15 @@ $('heim').addEventListener('click',()=>{if(LL.length&&!$('imp').hidden)panel(fal
 let saved=null;try{const t=localStorage.getItem(KEY);if(t)saved=parse(t)}catch{}
 if(saved)use(saved);else panel(true);
 navigator.storage?.persist?.();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+// Beim Öffnen und Zurückkehren prüfen, ob online eine andere Version liegt
+let GEPRUEFT=0;
+async function neueVersion(){
+ if(document.hidden||Date.now()-GEPRUEFT<60000)return;GEPRUEFT=Date.now();
+ try{const r=await fetch('./index.html',{cache:'no-store'}),v=r.ok&&(await r.text()).match(/UPDATES=\[\s*\['([\d.]+)'/)?.[1];
+  if(v&&v!==UPDATES[0][0]){$('neuv').textContent=`Version ${v} laden`;$('neuv').hidden=false}}catch{}}
+$('neuv').onclick=()=>location.reload();
+addEventListener('visibilitychange',neueVersion);neueVersion();
 /*app-ende*/
 }
 </script></body></html>

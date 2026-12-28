@@ -30,7 +30,9 @@ h1,h2,h3{font-stretch:82%;font-weight:700;line-height:1.12;margin:0;text-wrap:ba
 #heim{color:#fff;text-decoration:none;font-size:22px;font-stretch:78%;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:9px;min-height:44px}
 #heim svg{width:26px;height:26px;flex:none}
 #bar :focus-visible{outline-color:#ffe14d}
-.s{flex:1;position:relative;max-width:620px;margin-left:auto}
+#wahl{flex:0 1 300px;margin-left:auto;height:44px;border:0;border-radius:6px;padding:0 34px 0 14px;font:inherit;text-overflow:ellipsis;color:#fff;background:var(--tuch2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") right 12px center/12px no-repeat;-webkit-appearance:none;appearance:none;cursor:pointer}
+#wahl option,#wahl optgroup{background:var(--bg);color:var(--ink)}
+.s{flex:1;position:relative;max-width:460px}
 #q{width:100%;height:44px;border:0;border-radius:6px;padding:0 46px 0 14px;font:inherit;background:#fff;color:#10262c;-webkit-appearance:none;appearance:none}
 #q::placeholder{color:#4a6168;opacity:1}#q::-webkit-search-cancel-button{display:none}
 #x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#10262c;font-size:22px}
@@ -156,7 +158,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 90px}
 
 @media(max-width:900px){.sp{display:block}.toc{display:none}#sprung{display:block}.th{display:block}.th h2{padding:0 0 10px}}
 @media(max-width:600px){
-#heim span{display:none}#bar .w{gap:8px}#q{font-size:16px}
+#heim span{display:none}#bar .w{gap:8px}#q{font-size:16px}#wahl{flex:1 1 0;padding:0 28px 0 11px;background-position:right 10px center}
+#bar:has(#q:focus,#q:not(:placeholder-shown)) #wahl{display:none}
 .ll a{grid-template-columns:auto auto 1fr auto;gap:1px 12px}.ll b{grid-column:1/4}.ll .ant{grid-area:1/4;width:84px;justify-content:space-between}.ll .ant i{width:34px}.ll span:nth-of-type(3){grid-column:3/-1;text-align:right}
 .fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 22px;padding-inline:16px}.fil button{flex:none}
 #tabs .w{gap:0;justify-content:space-between}#tabs a{font-size:15px;font-stretch:84%}#tabs small{display:none}
@@ -168,7 +171,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-block:20px 90px}
 @media(prefers-reduced-motion:no-preference){#blatt[open]{animation:auf .18s ease-out}@keyframes auf{from{transform:translateY(24px);opacity:0}}}
 </style></head><body>
 <div id="bar"><div class="w"><a id="heim" href="#" aria-label="Zur Übersicht"><svg viewBox="0 0 26 26" fill="#fff" aria-hidden="true"><path d="M8 2h10a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-4v3h7v4h-2v-2H7v2H5v-4h7V9H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM15 17h9a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/><path fill="#ffe14d" d="M2 17h9a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/></svg><span>Leitlinienkompendium</span></a>
-<div class="s" id="suche"><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Alle Leitlinien durchsuchen" placeholder="Suchen, z. B. Koniotomie"><button id="x" aria-label="Suche leeren" hidden>×</button></div><a id="gem" href="#gemerkt" aria-label="Gemerkte Abschnitte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></a></div></div>
+<select id="wahl" aria-label="Leitlinie öffnen"></select>
+<div class="s" id="suche"><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Alle Leitlinien durchsuchen" placeholder="Suchen"><button id="x" aria-label="Suche leeren" hidden>×</button></div><a id="gem" href="#gemerkt" aria-label="Gemerkte Abschnitte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></a></div></div>
 <main><div id="out"></div>
 <!--app--><div class="w"><section id="imp" hidden><h2>.txt einfügen</h2><p>Die Datei <b>leitlinien-inhalte.txt</b> auswählen. Die Inhalte bleiben nur auf diesem Gerät gespeichert. Neue Inhalte ersetzen die alten.</p>
 <p><button type="button" id="pick" class="btn">Datei auswählen</button> <button type="button" id="clip" class="btn">Aus Zwischenablage einfügen</button></p>
@@ -195,6 +199,7 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
+['2.5','28.12.2026',['Dropdown neben der Suche, nach Themen gruppiert, öffnet die Leitlinie direkt']],
 ['2.4','27.12.2026',['Updates kommen sofort an, ein Knopf unten links meldet neue Versionen']],
 ['2.3','27.12.2026',['Lesezeichen für Kapitel, Abläufe, Tabellen, einzelne Empfehlungen und Absätze aus dem Begleittext, gesammelt unter „Gemerkt“ oben rechts']],
 ['2.2','27.12.2026',['Leseanteil in Prozent je Leitlinie, berechnet aus den als gelesen markierten Kapiteln']],
@@ -205,7 +210,7 @@ let UPDATES=[];
 /*app-ende*/
 let FS=[],L,st={l:'',tab:'k',g:'',q:''};
 // Themen der Übersicht. Neue Leitlinie: Kürzel hier eintragen, sonst erscheint sie unter „Weitere“.
-const THEMEN=[['Atemweg und Beatmung','awm bea niv'],['Intensivmedizin','sep das net hap lm'],['Hämodynamik und Volumen','hm hmk vo'],['Perioperativ und Schmerz','akut an hy pap fr'],['Regionalanästhesie','ra rap hg la'],['Geburtshilfe','gh pph'],['Kinder','nz ki med ed osa fk'],['Notfall und Schockraum','pt gz anaph mh']];
+const THEMEN=[['Atemweg und Beatmung','awm bea niv'],['Intensivmedizin','sep das net hn hap lm'],['Hämodynamik und Volumen','hm hmk vo'],['Perioperativ und Schmerz','akut an hy pap fr'],['Regionalanästhesie','ra rap hg la'],['Geburtshilfe','gh pph'],['Kinder','nz ki med ed osa fk'],['Notfall und Schockraum','pt gz anaph mh']];
 const groups=q=>{let f=fold(q).trim(),o=[];
  // mehrteilige Begriffe zuerst
  for(const g of FS)for(const t of g)if(/[ ]/.test(t)&&f.includes(t)){o.push(g);f=f.replace(t,' ')}
@@ -259,7 +264,7 @@ const gilt=l=>alt(l)?`<span class="ab">abgelaufen ${l.bis.slice(-7).replace('.',
 const proz=l=>nRead(l)===l.kap.length?100:Math.min(99,Math.round(nRead(l)/l.kap.length*100));
 const anteil=l=>`<span class="ant${proz(l)===100?' voll':proz(l)?'':' leer'}" aria-label="${proz(l)} Prozent gelesen"><i style="--p:${proz(l)}%"></i>${proz(l)} %</span>`;
 const stand=()=>`${anteil(L)} gelesen, ${nRead(L)} von ${L.kap.length} Kapiteln`;
-const zeile=l=>`<li><a href="#${l.id}"><b>${esc(l.titel)}</b><span>${stufe(l)||'–'}</span><span>${esc(l.reg.replace('AWMF ',''))}</span>${gilt(l)}${anteil(l)}</a></li>`;
+const zeile=l=>`<li><a href="#${l.id}"><b>${esc(l.titel)}</b><span>${stufe(l)||'–'}</span><span>${/^AWMF /.test(l.reg)?esc(l.reg.slice(5)):'–'}</span>${gilt(l)}${anteil(l)}</a></li>`;
 
 const historie=()=>`<div class="w kopf"><h1>Update-Historie</h1></div><div class="w">${UPDATES.map(([v,d,a])=>`<section class="th"><div><h2>Version ${esc(v)}</h2><p class="meta">${esc(d)}</p></div><ul class="k">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>`;
 
@@ -272,10 +277,11 @@ function merkseite(){
   return da.length?{t:l.titel,href:'#'+l.id,n:da.length,cls:nrw(l),h:(alt(l)||offen(l)?`<p class="meta que">${gilt(l)}</p>`:'')+da.map(x=>x[1]).join('')}:null}).filter(Boolean);
  return`<div class="w kopf"><h1>Gemerkt</h1>${s.length?'':'<p>Noch nichts gemerkt. Tippe in einer Leitlinie auf das Lesezeichen neben einem Kapitel, einem Ablauf, einer Tabelle, einer Empfehlung oder einem Absatz aus dem Begleittext.</p>'}</div>${s.length?`<div class="such">${seite('',s)}</div>`:''}`}
 
+const themen=()=>{const by=id=>LL.find(l=>l.id===id),da=new Set(THEMEN.flatMap(t=>t[1].split(' ')));
+ return[...THEMEN.map(([t,ids])=>[t,ids.split(' ').map(by).filter(Boolean)]),['Weitere',LL.filter(l=>!da.has(l.id))]].filter(t=>t[1].length)};
+function wahl(){$('wahl').innerHTML='<option value="">Leitlinie wählen</option>'+themen().map(([t,a])=>`<optgroup label="${t}">${a.map(l=>`<option value="${l.id}">${esc(l.titel)}${alt(l)?' (abgelaufen)':''}</option>`).join('')}</optgroup>`).join('')}
 function heim(){
- const by=id=>LL.find(l=>l.id===id),da=new Set(THEMEN.flatMap(t=>t[1].split(' ')));
- const th=[...THEMEN.map(([t,ids])=>[t,ids.split(' ').map(by).filter(Boolean)]),['Weitere',LL.filter(l=>!da.has(l.id))]].filter(t=>t[1].length);
- return`<div class="w kopf"><h1>Leitlinien nach Themen</h1></div><div class="w">${UPDATES.length?`<p class="neu">App-Version ${esc(UPDATES[0][0])} vom ${esc(UPDATES[0][1])}. <a href="#updates">Update-Historie</a></p>`:''}${th.map(([t,a])=>`<section class="th"><h2>${t}</h2><ul class="ll">${a.map(zeile).join('')}</ul></section>`).join('')}</div>`}
+ return`<div class="w kopf"><h1>Leitlinien nach Themen</h1></div><div class="w">${UPDATES.length?`<p class="neu">App-Version ${esc(UPDATES[0][0])} vom ${esc(UPDATES[0][1])}. <a href="#updates">Update-Historie</a></p>`:''}${themen().map(([t,a])=>`<section class="th"><h2>${t}</h2><ul class="ll">${a.map(zeile).join('')}</ul></section>`).join('')}</div>`}
 
 // Verweise eines Kapitels auf Abläufe, Tabellen und Empfehlungen
 const quer=(k,i,ohneE)=>{const x=[...L.ablauf.map((a,j)=>a.k===i?`<a href="#${L.id}/a/${j}">Ablauf: ${esc(at1(a))}</a>`:''),...(L.tab||[]).map((t,j)=>t.k===i?`<a href="#${L.id}/t/${j}">Tabelle: ${esc(tt(t)[0])}</a>`:''),ohneE?'':`<a href="#${L.id}/e/${i}">${k.recs.length===1?'1 Empfehlung':k.recs.length+' Empfehlungen'} im Detail</a>`].filter(Boolean);return x.length?`<ul class="quer">${x.map(a=>`<li>${a}</li>`).join('')}</ul>`:''};
@@ -309,11 +315,11 @@ function treffer(){
   n+=m;return m||li.length||titel?{t:l.titel,href:'#'+l.id,n:m,cls:nrw(l),r:titel?-1:o,h:(alt(l)||offen(l)?`<p class="meta">${gilt(l)}</p>`:'')+(li.length?`<ul class="quer">${li.map(a=>`<li>${a}</li>`).join('')}</ul>`:'')+h}:null}).filter(Boolean).sort((a,b)=>a.r-b.r);
  return`<div class="such">${seite(filt(LL)+(s.length?`<p class="meta" role="status">${n} Treffer in ${s.length===1?'1 Leitlinie':s.length+' Leitlinien'}, Synonyme eingeschlossen</p>`:`<p role="status">Nichts gefunden für „${esc(st.q)}“. Kürzerer Begriff oder „Alle Grade“ hilft oft weiter.</p>`),s)}</div>`}
 
-function fuss(){$('foot').innerHTML=st.l&&!st.q?`<p>${nRec(L)} Empfehlungen in eigener Kurzformulierung, kein Originalwortlaut. Maßgeblich ist die <a href="${esc(L.pdf)}">Langfassung</a>, aktueller Status im <a href="${esc(L.url)}">AWMF-Register</a>${L.geprueft?` (geprüft am ${esc(L.geprueft)})`:''}. Ersetzt nicht den Klinikstandard.</p><p>${esc(L.hinweis)}</p><p>${esc(L.zitat)}</p>`:`<p>${LL.length} Leitlinien, ${LL.reduce((a,l)=>a+nRec(l),0)} Empfehlungen in eigener Kurzformulierung. Maßgeblich sind die Langfassungen. Ersetzt nicht den Klinikstandard.</p>`}
+function fuss(){$('foot').innerHTML=st.l&&!st.q?`<p>${nRec(L)} Empfehlungen in eigener Kurzformulierung, kein Originalwortlaut. Maßgeblich ist die <a href="${esc(L.pdf)}">Langfassung</a>, aktueller Status ${/^AWMF /.test(L.reg)?`im <a href="${esc(L.url)}">AWMF-Register</a>`:`beim <a href="${esc(L.url)}">Herausgeber</a>`}${L.geprueft?` (geprüft am ${esc(L.geprueft)})`:''}. Ersetzt nicht den Klinikstandard.</p><p>${esc(L.hinweis)}</p><p>${esc(L.zitat)}</p>`:`<p>${LL.length} Leitlinien, ${LL.reduce((a,l)=>a+nRec(l),0)} Empfehlungen in eigener Kurzformulierung. Maßgeblich sind die Langfassungen. Ersetzt nicht den Klinikstandard.</p>`}
 
 function draw(){
  if(!LL.length)return;
- $('x').hidden=!st.q;SEK=[];$('gem').classList.toggle('an',GEM.length>0);st.m&&!st.q?$('gem').setAttribute('aria-current','page'):$('gem').removeAttribute('aria-current');
+ $('x').hidden=!st.q;SEK=[];$('wahl').value=st.q?'':st.l;$('gem').classList.toggle('an',GEM.length>0);st.m&&!st.q?$('gem').setAttribute('aria-current','page'):$('gem').removeAttribute('aria-current');
  if(st.q)$('out').innerHTML=treffer();else if(st.l){L=LL.find(l=>l.id===st.l);$('out').innerHTML=leitlinie()}else $('out').innerHTML=st.u?historie():st.m?merkseite():heim();
  document.title=(st.l&&!st.q?L.titel+' – ':st.u&&!st.q?'Update-Historie – ':st.m&&!st.q?'Gemerkt – ':'')+'Leitlinienkompendium';
  $('sprung').hidden=SEK.length<2;$('sprung').textContent=st.q||st.m?'Leitlinien':{k:'Kapitel',a:'Abläufe',t:'Tabellen',e:'Kapitel'}[st.tab];
@@ -349,6 +355,7 @@ addEventListener('hashchange',()=>{const z=!KLICK;KLICK=false;route(z)});
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(decodeURIComponent(location.hash.slice(1))===h){e.preventDefault();route()}else KLICK=true});
 const nach=h=>{if(decodeURIComponent(location.hash.slice(1))===h)route();else{KLICK=true;location.hash=h}};
 
+$('wahl').onchange=()=>nach($('wahl').value);
 let VOR='';
 $('q').oninput=()=>{const q=$('q').value.trim();
  if(q&&!st.q){VOR=st.l||st.u||st.m?location.hash.slice(1):'';POS.set(ORT,scrollY);st.g='';KLICK=true;try{history.pushState(null,'','#?'+encodeURIComponent(q))}catch{}KLICK=false}
@@ -370,7 +377,7 @@ $('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.d
  else if(d.read){const k=rk(L,L.kap[d.read]);READ.delete(k)||READ.add(k);try{localStorage.setItem(RKEY,JSON.stringify([...READ]))}catch{}b.setAttribute('aria-pressed',READ.has(k));$('stand-l').innerHTML=stand();document.querySelectorAll('.toc button').forEach((t,i)=>t.innerHTML=ziel(SEK[i]))}
  else if(d.r){const i=d.r.indexOf('-'),n=d.r.slice(i+1),k=L.kap.find(k=>k.recs.some(r=>r[0]===n)),r=k?.recs.find(r=>r[0]===n);if(r)blatt(k.t,row(L,r,[],0)+`<a href="#${d.r}">Im Kapitel zeigen</a>`)}
  else if('g'in d){st.g=d.g;const y=scrollY;draw();scrollTo(0,Math.min(y,document.querySelector('.in').offsetTop))}};
-function start(){FS=SYN.map(g=>g.map(fold));ORT=null;route()}
+function start(){wahl();FS=SYN.map(g=>g.map(fold));ORT=null;route()}
 /*app*/
 // Inhalte kommen aus der eingefügten .txt und bleiben auf dem Gerät. Erzeugt wird sie mit werkzeug/export.mjs.
 const KEY='llk-inhalte';
@@ -389,7 +396,7 @@ function parse(t){
   }
  }
  return o}
-const panel=open=>{$('imp').hidden=!open;$('cancel').hidden=!LL.length;$('out').hidden=$('suche').hidden=$('gem').hidden=$('foot').hidden=$('impbar').hidden=open;if(open)$('sprung').hidden=true;$('impmsg').textContent='';if(!LL.length)$('help').open=true};
+const panel=open=>{$('imp').hidden=!open;$('cancel').hidden=!LL.length;$('out').hidden=$('suche').hidden=$('wahl').hidden=$('gem').hidden=$('foot').hidden=$('impbar').hidden=open;if(open)$('sprung').hidden=true;$('impmsg').textContent='';if(!LL.length)$('help').open=true};
 function use(o){
  LL=o.ll;GR=o.gr;FG=o.fg;SYN=o.syn;
  const d=new Date(o.stand);$('stand').textContent=`Stand der Inhalte: ${isNaN(d)?o.stand:d.toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}`;

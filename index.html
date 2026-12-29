@@ -145,11 +145,14 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 .weg button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:44px;padding:6px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:15px;line-height:1.25;color:var(--mut)}
 .weg b{color:var(--ink);font-weight:600;max-width:50%;text-align:right}
 .jetzt{margin:18px 0}.jetzt h3{font-size:28px;margin:0;line-height:1.12;outline:0}
-.jetzt.no,.jetzt.ok{border-radius:6px;padding:16px;color:#fff;background:var(--gruen)}.jetzt.no{background:var(--rot)}.jetzt.no .r,.jetzt.ok .r{color:#fff}
+.jetzt.no,.jetzt.ok{--c:light-dark(#1c7440,#74cf9a);border:2px solid var(--c);border-radius:6px;padding:14px 16px}.jetzt.no{--c:var(--hot)}.jetzt.no h3,.jetzt.ok h3{color:var(--c)}
 .jetzt p{margin:8px 0 0}.jetzt ul{margin:10px 0 0;padding-left:20px}.jetzt li{padding:3px 0}.jetzt em{display:block;font-style:normal;font-weight:600;background:#ffe14d;color:#10262c;border-radius:4px;padding:8px 10px;margin-top:12px}
-.aw{display:grid;gap:10px}.aw button{min-height:80px;padding:12px 16px;border:0;border-radius:6px;text-align:left;color:#fff;background:var(--tuch)}
-.aw .j{background:var(--gruen)}.aw .x{background:var(--rot)}
-.aw b{display:block;font-size:25px;font-stretch:82%;line-height:1.1}.aw span{display:block;margin-top:4px;line-height:1.3;hyphens:auto}
+.aw{display:grid;gap:14px}
+.aw button{--k:light-dark(#086176,#83d2e0);--s:light-dark(#043c4a,#3f8d9c);display:flex;align-items:center;gap:14px;min-height:84px;padding:12px 14px 12px 18px;border:0;border-radius:12px;text-align:left;color:light-dark(#fff,#0f191c);background:var(--k);box-shadow:0 4px 0 var(--s)}
+.aw .j{--k:light-dark(#1c7440,#74cf9a);--s:light-dark(#0f4a27,#378658)}.aw .x{--k:light-dark(#b8281a,#ff9482);--s:light-dark(#76150b,#b95445)}
+.aw button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--s)}
+.aw button>span{flex:1}.aw b,.aw small{display:block;hyphens:auto}.aw b{font-size:23px;font-stretch:82%;line-height:1.15}.aw small{font-size:16px;line-height:1.3}
+.aw svg{flex:none;width:46px;height:46px;padding:10px;border-radius:50%;background:light-dark(#fff,#0f191c);fill:none;stroke:var(--k);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .vorn{min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .sf .nd{margin-top:14px}
 .fc path{fill:none;stroke:var(--c);stroke-width:2.25}.fc polygon,.fc text{fill:var(--c)}
@@ -228,7 +231,8 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
-['2.7','29.12.2026',['Rechner an Dosisschwellen: Gewicht und Spritze eingeben, die Schwelle erscheint in ml/h']],
+['2.9','29.12.2026',['Rechner an Dosisschwellen: Gewicht und Spritze eingeben, die Schwelle erscheint in ml/h']],
+['2.8','29.12.2026',['Schritt für Schritt: Knöpfe mit Pfeil und kräftiger Farbe, Ergebnisse nur noch umrandet']],
 ['2.6','29.12.2026',['Fließschemata wahlweise Schritt für Schritt: eine Frage nach der anderen, frühere Antworten zum Zurückspringen']],
 ['2.5','28.12.2026',['Dropdown neben der Suche, nach Themen gruppiert, öffnet die Leitlinie direkt']],
 ['2.4','27.12.2026',['Updates kommen sofort an, ein Knopf unten links meldet neue Versionen']],
@@ -338,7 +342,7 @@ function schritt(a,i){
  const{N,s,lose}=graph(a),w=WEG.get(L.id+'/'+i)||[];let k=s,letzte='';
  const zeilen=w.map((x,j)=>{const n=N[k],o=n.a[x];k=o.z;letzte=o.t;return`<li><button data-z="${j}" aria-label="Zurück zu: ${esc(n.t)}"><span>${esc(n.t)}</span><b>${o.t?esc(o.t):'✓'}</b></button></li>`}).join('');
  const n=N[k],vor=z=>z?N[z].t+(N[z].o.length?': '+N[z].o.join(', '):''):'im Schema kein weiterer Schritt',naechster=L.ablauf[i+1];
- return`${zeilen?`<ol class="weg" aria-label="Bisherige Schritte">${zeilen}</ol>`:''}<div class="jetzt ${n?n.c:''}">${n?`<h3 tabindex="-1">${esc(n.t)}</h3>${n.d?`<p>${esc(n.d)}</p>`:''}${n.o.length?`<ul>${n.o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${n.w?`<em>${esc(n.w)}</em>`:''}${n.r?`<p>${n.r}</p>`:''}${rekk(i,k)}`:`<h3 tabindex="-1">Kein weiterer Schritt</h3><p>Das Schema nennt für „${esc(gross(letzte))}“ an dieser Stelle kein weiteres Vorgehen.</p>`}</div>${n?.a.length?`<div class="aw">${n.a.map((o,j)=>`<button data-w="${j}" class="${o.c}"><b>${o.t?esc(gross(o.t)):'Weiter'}</b><span>${esc(vor(o.z))}</span></button>`).join('')}</div>`:`<p class="meta">Ende des Ablaufs.${n?.q&&/\?$/.test(n.t)&&naechster?` Weiter mit <a href="#${L.id}/a/${i+1}">${esc(at1(naechster))}</a>`:''}</p>`}${w.length?'<button class="vorn" data-z="0">Von vorn</button>':''}${lose.map(k=>N[k].e.outerHTML).join('')}`}
+ return`${zeilen?`<ol class="weg" aria-label="Bisherige Schritte">${zeilen}</ol>`:''}<div class="jetzt ${n?n.c:''}">${n?`<h3 tabindex="-1">${esc(n.t)}</h3>${n.d?`<p>${esc(n.d)}</p>`:''}${n.o.length?`<ul>${n.o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${n.w?`<em>${esc(n.w)}</em>`:''}${n.r?`<p>${n.r}</p>`:''}${rekk(i,k)}`:`<h3 tabindex="-1">Kein weiterer Schritt</h3><p>Das Schema nennt für „${esc(gross(letzte))}“ an dieser Stelle kein weiteres Vorgehen.</p>`}</div>${n?.a.length?`<div class="aw">${n.a.map((o,j)=>`<button data-w="${j}" class="${o.c}"><span>${o.t?`<b>${esc(gross(o.t))}</b><small>${esc(vor(o.z))}</small>`:`<small>Weiter</small><b>${esc(vor(o.z))}</b>`}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>`).join('')}</div>`:`<p class="meta">Ende des Ablaufs.${n?.q&&/\?$/.test(n.t)&&naechster?` Weiter mit <a href="#${L.id}/a/${i+1}">${esc(at1(naechster))}</a>`:''}</p>`}${w.length?'<button class="vorn" data-z="0">Von vorn</button>':''}${lose.map(k=>N[k].e.outerHTML).join('')}`}
 // Auswahl übernehmen und den aktuellen Schritt samt Knöpfen ins Bild holen
 function gehe(b,neu){
  const f=b.closest('.sf'),i=+f.dataset.i,k=L.id+'/'+i;WEG.set(k,neu(WEG.get(k)||[]));f.innerHTML=schritt(L.ablauf[i],i);

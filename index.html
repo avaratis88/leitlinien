@@ -157,6 +157,16 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 .sf .nd{margin-top:14px}
 .fc path{fill:none;stroke:var(--c);stroke-width:2.25}.fc polygon,.fc text{fill:var(--c)}
 
+/* Trefferliste */
+.korr{margin:0 0 10px;padding:9px 12px;border-radius:6px;background:var(--soft)}
+.such .eh{font-size:clamp(22px,2.6vw,27px);margin:34px 0 12px}
+.blick h3{margin:22px 0 6px}.lt a{font-weight:600;font-size:17px}
+.bz,.bt{padding:10px 0;border-top:1px solid var(--line)}.blick small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.bz{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr);gap:14px}.bz>b{font-size:19px;font-stretch:80%;line-height:1.3}
+.bt>b{font-weight:600}.bt>a{font-weight:600}.bt .re{margin:0 0 2px}
+.bt dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:4px 18px;margin:4px 0 6px}.bt dt{color:var(--mut);font-size:14px}.bt dd{margin:0}
+.mehr{min-height:44px;width:100%;padding:0;border:0;border-top:1px solid var(--line);background:none;color:var(--link);font-weight:600;text-align:left}
+
 /* Rechner */
 .re{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:12px 10px 0 0;padding:0 14px;border:1.5px solid var(--link);border-radius:6px;background:var(--bg);color:var(--link);font-size:15px;font-weight:600;line-height:1.2;text-align:left}
 .re svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -231,6 +241,7 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
+['2.10','29.12.2026',['Startet sofort aus dem Gerätespeicher, auch wenn das WLAN hängt','Suche: Leitlinientitel zählt mit, Tippfehler werden erkannt, mehr Synonyme und Handelsnamen','Suchergebnis: Zahlen, Tabellenzeilen, Rechner und Abläufe stehen oben, lange Trefferlisten sind eingeklappt']],
 ['2.9','29.12.2026',['Rechner an Dosisschwellen: Gewicht und Spritze eingeben, die Schwelle erscheint in ml/h']],
 ['2.8','29.12.2026',['Schritt für Schritt: Knöpfe mit Pfeil und kräftiger Farbe, Ergebnisse nur noch umrandet']],
 ['2.6','29.12.2026',['Fließschemata wahlweise Schritt für Schritt: eine Frage nach der anderen, frühere Antworten zum Zurückspringen']],
@@ -246,11 +257,38 @@ let UPDATES=[];
 let FS=[],L,st={l:'',tab:'k',g:'',q:''};
 // Themen der Übersicht. Neue Leitlinie: Kürzel hier eintragen, sonst erscheint sie unter „Weitere“.
 const THEMEN=[['Atemweg und Beatmung','awm bea niv'],['Intensivmedizin','sep das net hn hap lm'],['Hämodynamik und Volumen','hm hmk vo'],['Perioperativ und Schmerz','akut an hy pap fr'],['Regionalanästhesie','ra rap hg la'],['Geburtshilfe','gh pph'],['Kinder','nz ki med ed osa fk'],['Notfall und Schockraum','pt gz anaph mh']];
-const groups=q=>{let f=fold(q).trim(),o=[];
+// Allgemeine Synonyme und Handelsnamen; ergänzt die Gruppen aus den Inhalten, wenn ein Wort dort schon vorkommt
+const SYN2=[['sectio','notsectio','not-sectio','notfallsectio','notkaiserschnitt'],['lipid','intralipid','lipofundin'],['spinal','spinalanästhesie','spa','rückenmark','rückenmarknah','rückenmarksnah','neuraxial'],['kind','kinder','pädiatrisch','säugling'],['reanimation','cpr','kreislaufstillstand','herzstillstand'],['ponv','übelkeit','erbrechen'],['hit','heparin-induziert'],['lungenembolie','lae','lungenarterienembolie'],['ass','acetylsalicylsäure','aspirin'],['vka','vitamin-k-antagonist','phenprocoumon','marcumar'],['ppsb','prothrombinkomplex'],['adrenalin','suprarenin'],['succinylcholin','succi','suxamethonium','pantolax','lysthenon'],['rocuronium','esmeron'],['sugammadex','bridion'],['enoxaparin','clexane'],['rivaroxaban','xarelto'],['apixaban','eliquis'],['edoxaban','lixiana'],['dabigatran','pradaxa'],['clopidogrel','plavix'],['ticagrelor','brilique'],['prasugrel','efient'],['tranexamsäure','cyklokapron'],['fibrinogen','haemocomplettan'],['remifentanil','ultiva'],['sufentanil','sufenta'],['piritramid','dipidolor'],['metamizol','novalgin'],['midazolam','dormicum'],['dexmedetomidin','dexdor'],['clonidin','catapresan'],['levosimendan','simdax'],['cafedrin','theodrenalin','akrinor'],['oxytocin','syntocinon'],['carbetocin','pabal'],['sulproston','nalador'],['meropenem','meronem']];
+// Suchindex: ein Eintrag je Fundstelle. f = eigener Text, c = Kapitel und Leitlinientitel (zählen mit, reichen allein aber nicht)
+let IDX=[],VOLL='',VOK=new Map;
+const knoten=a=>a.raster?a.raster.flatMap(x=>!x?[]:x.col||[x]).flatMap(x=>[x[2],x[3],...x[5],x[6]]).join(' '):a.html().replace(/<[^>]+>/g,' ');
+function index(){
+ IDX=[];VOK=new Map;const roh=[];
+ for(const l of LL){L=l;const add=(art,j,t,c,x)=>{IDX.push({l,art,j,t,f:fold(t),c:fold(c+' '+l.titel),x});roh.push(t,c)},kt=j=>l.kap[j]?.t||'';
+  roh.push(l.titel);
+  l.kap.forEach((k,j)=>{k.recs.forEach(r=>add('e',j,r[2],k.t,r));k.info.forEach(r=>add('i',j,r[0],k.t,r))});
+  l.zahlen.forEach((z,j)=>add('z',j,z[0]+' '+z[1],'',z));
+  l.ablauf.forEach((a,j)=>add('a',j,a.t+' '+knoten(a),kt(a.k)));
+  (l.rechner||[]).forEach((r,j)=>add('r',j,[r.t,r.stoff||'',...(r.grenzen||[]).map(g=>g[3]||'')].join(' '),''));
+  (l.tab||[]).forEach((t,j)=>{const kopf=t.w?t.z[0]:[];add('tt',j,t.t+' '+t.z.flat().join(' '),kt(t.k));t.z.slice(t.w?1:0).forEach(z=>add('t',j,z.join(' '),t.t+' '+kopf.join(' '),z))})}
+ VOLL=fold(roh.join(' '));
+ for(const w of (roh.join(' ')+' '+[...SYN,...SYN2].flat().join(' ')).match(/[A-Za-zÄÖÜäöüß]{5,}/g)||[]){const f=fold(w),v=VOK.get(f);if(v)v[1]++;else VOK.set(f,[w,1])}}
+// Tippfehler: ähnlichstes vorhandenes Wort mit gleichem Anfangsbuchstaben, höchstens 1 Abweichung, ab 10 Buchstaben 2
+const laut=t=>t.replace(/ph/g,'f').replace(/th/g,'t').replace(/y/g,'i');
+const abst=(a,b,max)=>{if(Math.abs(a.length-b.length)>1)return 9;let v=[],p=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++){n[j]=Math.min(p[j]+1,n[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])n[j]=Math.min(n[j],v[j-2]+1)}if(Math.min(...n)>max)return 9;v=p;p=n}return p[b.length]};
+const aehnlich=w=>{if(w.length<5||/\d/.test(w))return null;const max=w.length<10?1:2;let best=null;
+ for(const x of spell(w).map(laut))for(const[f,[o,n]]of VOK){if(f[0]!==w[0])continue;const d=abst(x,laut(f),max);if(d<=max&&(!best||d<best.d||d===best.d&&n>best.n))best={d,n,f,o}}return best};
+// Suchbegriffe: je Wort eine Gruppe, das gesuchte Wort zuerst, danach Synonyme. g.w = Eingabe, g.neu = korrigiertes Wort
+const DOSW=/^(dosis|dosen|dosierung|dosieren)$/;
+const groups=q=>{const Q=fold(q.trim()),orig=w=>{const i=Q.indexOf(w);return i<0?w:q.trim().slice(i,i+w.length)};let f=Q,o=[];const dazu=(w,g,x={})=>o.push(Object.assign([...new Set([w,...(g||[])].map(stem))],{w:orig(w),...x}));
  // mehrteilige Begriffe zuerst
- for(const g of FS)for(const t of g)if(/[ ]/.test(t)&&f.includes(t)){o.push(g);f=f.replace(t,' ')}
- for(const w of f.split(/[\s,;]+/).filter(Boolean)){const g=FS.find(g=>g.some(t=>t===w||(w.length>3&&t.startsWith(stem(spell(w).pop())))));o.push(g?[w,...g]:[w])}return o.map(g=>[...new Set(g.map(stem))])};
-const at=(f,t)=>{for(let i=f.indexOf(t);i>=0;i=f.indexOf(t,i+1))if(t.length>3&&(t!=='wach'||!/[a-z]/.test(f[i-1]||' '))||t.length<4&&!/[a-z0-9]/.test(f[i-1]||' ')&&!/[a-z]/.test(f[i+t.length]||' '))return i;return -1};
+ for(const g of FS)for(const t of g)if(/[ ]/.test(t)&&f.includes(t)){dazu(t,g);f=f.replace(t,' ')}
+ const zu=w=>FS.find(g=>g.includes(w))||FS.find(g=>w.length>3&&g.some(t=>t.startsWith(stem(spell(w).pop()))));
+ for(const w of f.split(/[\s,;]+/).filter(Boolean)){const g=zu(w);if(!g&&!has(VOLL,[stem(w)])){const v=aehnlich(w);if(v){dazu(v.f,zu(v.f),{w:orig(w),neu:v.o});continue}}dazu(w,g)}
+ return o};
+const at=(f,t)=>{for(let i=f.indexOf(t);i>=0;i=f.indexOf(t,i+1)){const vor=/[a-z]/.test(f[i-1]||' ');
+ if(t.length<4?!vor&&!/[0-9]/.test(f[i-1]||' ')&&!/[a-z]/.test(f[i+t.length]||' '):!((t==='wach'||t==='last')&&vor)&&!(/^(adrenalin|epinephrin)/.test(t)&&f.slice(Math.max(0,i-3),i)==='nor'))return i}return -1};
 const spell=t=>{const v=new Set([t,t.replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u')]);for(const x of[...v]){v.add(x.replace(/graf/g,'graph'));v.add(x.replace(/kric/g,'krik'))}return[...v]};
 const stem=w=>{const x=w.replace(/(ierung|ieren|iert|ische?|ie|ung|en|e)$/,'');return x.length>4?x:w};
 const has=(f,g)=>g.some(t=>spell(t).some(x=>at(f,x)>=0));
@@ -406,16 +444,42 @@ function leitlinie(){
  <nav id="tabs" aria-label="Ansicht"><div class="w">${T.map(t=>`<a href="#${L.id}${t[0]==='k'?'':'/'+t[0]}"${t[0]===st.tab?' aria-current="page"':''}>${t[1]}${t[2]?`<small>${t[2]}</small>`:''}</a>`).join('')}</div></nav>
  <div class="${nrw(L)}">${seite(st.tab==='e'?filt([L]):'',teile[st.tab]())}</div>`}
 
+// Aufgeklappte Teile der Trefferliste, gültig für einen Suchbegriff
+let AUF=new Set,AUFQ='';
+const klapp=(id,a,n,was)=>{const auf=AUF.has(id)||a.length<=n+(n>0);return a.slice(0,auf?a.length:n).join('')+(auf?'':`<button class="mehr" data-auf="${id}">${a.length-n} ${n?'weitere '+was:was+' zu verwandten Begriffen'}</button>`)};
+const DOSZ=/\d\s*(mg|µg|μg|g|ml|IE|I\.E\.|mmol)(?![a-zäöü])/i;
 function treffer(){
- const gs=groups(st.q),direct=t=>gs.some(g=>has(fold(t),g)),alle=(t,x='')=>gs.every(g=>has(fold(t+' '+x),g))&&direct(t);
- const num=/^e?\s?\d+(\.s?\d+)*[ab]?$/i.test(st.q)?st.q.replace(/\D*/,''):'',tx=x=>typeof x==='string'?x:'';
- const knoten=a=>a.raster?a.raster.flatMap(x=>!x?[]:x.col||[x]).flatMap(x=>[x[2],x[3],...x[5],x[6]]).join(' '):a.html().replace(/<[^>]+>/g,' ');
- let n=0;const s=LL.map((l,o)=>{L=l;const titel=alle(l.titel);let m=0;
-  const li=st.g?[]:[...l.ablauf.map((a,j)=>alle(a.t+' '+knoten(a))?`<a href="#${l.id}/a/${j}">Ablauf: ${esc(at1(a))}</a>`:''),...(l.tab||[]).map((t,j)=>alle(t.t+' '+t.z.flat().map(tx).join(' '))?`<a href="#${l.id}/t/${j}">Tabelle: ${esc(tt(t)[0])}</a>`:'')].filter(Boolean);
-  const h=l.kap.map(k=>{const a=k.recs.filter(r=>pass(r)&&(alle(r[2],k.t)||r[0].toLowerCase()===st.q.toLowerCase()||num&&r[0].replace(/[ab]$/,'')===num.replace(/[ab]$/,''))),b=st.g?[]:k.info.filter(r=>alle(r[0],k.t));m+=a.length+b.length;
-   return a.length+b.length?`<h3>${esc(k.t)}</h3>${a.map(r=>row(l,r,gs)).join('')}${b.map(r=>inf(l,r,gs)).join('')}`:''}).join('');
-  n+=m;return m||li.length||titel?{t:l.titel,href:'#'+l.id,n:m,cls:nrw(l),r:titel?-1:o,h:(alt(l)||offen(l)?`<p class="meta">${gilt(l)}</p>`:'')+(li.length?`<ul class="quer">${li.map(a=>`<li>${a}</li>`).join('')}</ul>`:'')+h}:null}).filter(Boolean).sort((a,b)=>a.r-b.r);
- return`<div class="such">${seite(filt(LL)+(s.length?`<p class="meta" role="status">${n} Treffer in ${s.length===1?'1 Leitlinie':s.length+' Leitlinien'}, Synonyme eingeschlossen</p>`:`<p role="status">Nichts gefunden für „${esc(st.q)}“. Kürzerer Begriff oder „Alle Grade“ hilft oft weiter.</p>`),s)}</div>`}
+ if(AUFQ!==st.q){AUF.clear();AUFQ=st.q}
+ let gs=groups(st.q);const dw=gs.length>1&&gs.some(g=>DOSW.test(fold(g.w)));if(dw)gs=gs.filter(g=>!DOSW.test(fold(g.w)));
+ const num=/^e?\s?\d+(\.s?\d+)*[ab]?$/i.test(st.q)?st.q.replace(/\D*/,''):'',ohne=x=>x.replace(/[ab]$/,'');
+ // jeder Begriff in Text, Kapitel oder Leitlinientitel, mindestens einer im Text selbst. d: das gesuchte Wort steht da, nicht nur ein Synonym
+ const passt=e=>{const v=gs.map(g=>has(e.f,g));return v.some(Boolean)&&gs.every((g,i)=>v[i]||has(e.c,g))},wort=e=>gs.every(g=>has(e.f+' '+e.c,[g[0]]));
+ const suche=dos=>IDX.filter(e=>e.art==='e'&&(e.x[0].toLowerCase()===st.q.toLowerCase()||num&&ohne(e.x[0])===ohne(num))||passt(e)&&(!dos||e.art==='r'||DOSZ.test(e.t))).map(e=>({...e,d:wort(e)}));
+ let E=suche(dw),dosLeer=false;if(dw&&!E.length){E=suche(false);dosLeer=E.length>0}
+ const T=st.g?[]:LL.filter(l=>gs.length&&gs.every(g=>has(fold(l.titel),g)));
+ // Reihenfolge der Leitlinien: Titel passt, dann Zahl der wörtlichen Treffer
+ const R=new Map(LL.map((l,o)=>[l,(T.includes(l)?1e6:0)+E.reduce((a,e)=>a+(e.l===l?(e.d?100:1)*('ei'.includes(e.art)?1:3):0),0)-o/100]));
+ E.sort((a,b)=>b.d-a.d||R.get(b.l)-R.get(a.l));
+ const von=(...a)=>E.filter(e=>a.includes(e.art)),wo=l=>`${esc(l.titel)}${alt(l)||offen(l)?', '+gilt(l):''}`;
+ let blick='';
+ // Gibt es wörtliche Treffer, stehen Fundstellen, die nur ein Synonym enthalten, hinter dem Knopf
+ const wd=E.some(e=>e.d),anz=(n,...a)=>wd?Math.min(n,von(...a).filter(e=>e.d).length):n;
+ if(!st.g&&!num){const tz=von('t'),mitZ=new Set(tz.map(e=>e.l.id+e.j)),zeilen=[...tz,...von('tt').filter(e=>!mitZ.has(e.l.id+e.j))];
+  const zahlen=von('z').map(e=>`<div class="bz"><b>${hl(e.x[0],gs)}</b><span>${hl(e.x[1],gs)} ${refs(e.x[2],e.l)}<small>${wo(e.l)}</small></span></div>`);
+  const tab=zeilen.map(e=>{const t=e.l.tab[e.j],q=`<small><a href="#${e.l.id}/t/${e.j}">Tabelle: ${esc(tt(t)[0])}</a>${t.h&&e.art==='t'?' (Hinweis dort beachten)':''}<br>${wo(e.l)}</small>`;
+   return`<div class="bt">${e.art==='tt'?'':`<b>${hl(e.x[0],gs)}</b>${e.x.length>1?`<dl>${e.x.slice(1).map((c,i)=>c&&c!=='–'?`<div>${t.w?`<dt>${esc(t.z[0][i+1]||'')}</dt>`:''}<dd>${hl(c,gs)}</dd></div>`:'').join('')}</dl>`:''}`}${q}</div>`});
+  const abl=von('a').map(e=>`<div class="bt"><a href="#${e.l.id}/a/${e.j}">${esc(at1(e.l.ablauf[e.j]))}</a><small>${wo(e.l)}</small></div>`);
+  const re=von('r').map(e=>`<div class="bt">${rk1(e.l,e.j)}<small>${wo(e.l)}</small></div>`);
+  const teil=(t,x)=>x?`<h3>${t}</h3>${x}`:'';
+  blick=(T.length?`<ul class="quer lt">${T.map(l=>`<li><a href="#${l.id}">Leitlinie: ${esc(l.titel)}</a></li>`).join('')}</ul>`:'')+teil('Zahlen',klapp('z',zahlen,anz(3,'z'),'Zahlen'))+teil('Aus Tabellen',klapp('t',tab,wd?Math.min(3,zeilen.filter(e=>e.d).length):3,'Tabellenstellen'))+teil('Rechner',klapp('r',re,anz(2,'r'),'Rechner'))+teil('Abläufe',klapp('a',abl,anz(3,'a'),'Abläufe'));
+  if(blick)blick=`<div class="blick">${blick}</div>`}
+ const F=von('e','i').filter(e=>e.art==='e'?pass(e.x):!st.g),s=[...R].sort((a,b)=>b[1]-a[1]).map(([l])=>{const x=F.filter(e=>e.l===l);if(!x.length)return null;
+  let kap=-1;return{t:l.titel,href:'#'+l.id,n:x.length,cls:nrw(l),h:(alt(l)||offen(l)?`<p class="meta">${gilt(l)}</p>`:'')+klapp('l-'+l.id,x.map(e=>{const k=e.j!==kap?`<h3>${esc(l.kap[e.j].t)}</h3>`:'';kap=e.j;return k+(e.art==='e'?row(l,e.x,gs):inf(l,e.x,gs))}),3,'Treffer')}}).filter(Boolean);
+ const korr=gs.filter(g=>g.neu),fehlt=gs.filter(g=>!has(VOLL,g)),nl=new Set([...E.map(e=>e.l),...T]).size,such=w=>`<a href="#?${encodeURIComponent(w)}">${esc(w)}</a>`,rest=gs.filter(g=>!fehlt.includes(g));
+ const kopf=(korr.length?`<p class="korr">${korr.map(g=>`„${esc(g.w)}“ nicht gefunden, gesucht wurde <b>${esc(g.neu)}</b>.`).join(' ')}</p>`:'')+(dosLeer?'<p class="korr">Keine Fundstelle mit Dosisangabe, hier alle Treffer.</p>':'')
+  +(E.length||T.length?`<p class="meta" role="status">${E.filter(e=>e.art!=='tt').length} Treffer in ${nl===1?'1 Leitlinie':nl+' Leitlinien'}, Synonyme eingeschlossen</p>`
+   :`<p role="status">${fehlt.length?`${fehlt.map(g=>`„${esc(g.w)}“`).join(' und ')} kommt in keiner der ${LL.length} Leitlinien vor.`:'Keine Fundstelle enthält alle Begriffe.'}</p>${gs.length>1&&rest.length?`<p>Einzeln suchen: ${rest.map(g=>such(g.neu||g.w)).join(', ')}</p>`:''}`);
+ return`<div class="such">${seite(kopf+blick+(E.some(e=>e.art==='e')||st.g?`<h2 class="eh">Empfehlungen</h2>${filt(LL)}${st.g&&!s.length?'<p>Keine Empfehlung mit diesem Grad.</p>':''}`:''),s)}</div>`}
 
 function fuss(){$('foot').innerHTML=st.l&&!st.q?`<p>${nRec(L)} Empfehlungen in eigener Kurzformulierung, kein Originalwortlaut. Maßgeblich ist die <a href="${esc(L.pdf)}">Langfassung</a>, aktueller Status ${/^AWMF /.test(L.reg)?`im <a href="${esc(L.url)}">AWMF-Register</a>`:`beim <a href="${esc(L.url)}">Herausgeber</a>`}${L.geprueft?` (geprüft am ${esc(L.geprueft)})`:''}. Ersetzt nicht den Klinikstandard.</p><p>${esc(L.hinweis)}</p><p>${esc(L.zitat)}</p>`:`<p>${LL.length} Leitlinien, ${LL.reduce((a,l)=>a+nRec(l),0)} Empfehlungen in eigener Kurzformulierung. Maßgeblich sind die Langfassungen. Ersetzt nicht den Klinikstandard.</p>`}
 
@@ -477,13 +541,14 @@ $('sprung').onclick=()=>{blatt($('sprung').textContent,`<div class="ziel">${SEK.
 $('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.s)spring(+d.s);
  else if(d.read){const k=rk(L,L.kap[d.read]);READ.delete(k)||READ.add(k);try{localStorage.setItem(RKEY,JSON.stringify([...READ]))}catch{}b.setAttribute('aria-pressed',READ.has(k));$('stand-l').innerHTML=stand();document.querySelectorAll('.toc button').forEach((t,i)=>t.innerHTML=ziel(SEK[i]))}
- else if(d.r){const i=d.r.indexOf('-'),n=d.r.slice(i+1),k=L.kap.find(k=>k.recs.some(r=>r[0]===n)),r=k?.recs.find(r=>r[0]===n);if(r)blatt(k.t,row(L,r,[],0)+`<a href="#${d.r}">Im Kapitel zeigen</a>`)}
+ else if(d.r){const i=d.r.indexOf('-'),n=d.r.slice(i+1),l=LL.find(l=>l.id===d.r.slice(0,i)),k=l.kap.find(k=>k.recs.some(r=>r[0]===n)),r=k?.recs.find(r=>r[0]===n);if(r)blatt(k.t,row(l,r,[],0)+`<a href="#${d.r}">Im Kapitel zeigen</a>`)}
  else if(d.um){if(d.um===ANS)return;const i=b.closest('section').id,y=b.getBoundingClientRect().top;ANS=d.um;try{localStorage.setItem(AKEY,ANS)}catch{}
   draw();const n=$(i).querySelector(`[data-um=${ANS}]`);scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})}
+ else if(d.auf){const y=scrollY;AUF.add(d.auf);draw();scrollTo(0,y)}
  else if(d.w)gehe(b,w=>[...w,+d.w]);
  else if(d.z)gehe(b,w=>w.slice(0,+d.z));
  else if('g'in d){st.g=d.g;const y=scrollY;draw();scrollTo(0,Math.min(y,document.querySelector('.in').offsetTop))}};
-function start(){WEG.clear();wahl();FS=SYN.map(g=>g.map(fold));ORT=null;route()}
+function start(){WEG.clear();wahl();FS=SYN.map(g=>g.map(fold));for(const g of SYN2.map(g=>g.map(fold))){const e=FS.find(x=>x.some(t=>g.includes(t)));if(e)e.push(...g.filter(t=>!e.includes(t)));else FS.push(g)}index();ORT=null;route()}
 /*app*/
 // Inhalte kommen aus der eingefügten .txt und bleiben auf dem Gerät. Erzeugt wird sie mit werkzeug/export.mjs.
 const KEY='llk-inhalte';
@@ -528,7 +593,10 @@ async function neueVersion(){
  if(document.hidden||Date.now()-GEPRUEFT<60000)return;GEPRUEFT=Date.now();
  try{const r=await fetch('./index.html',{cache:'no-store'}),v=r.ok&&(await r.text()).match(/UPDATES=\[\s*\['([\d.]+)'/)?.[1];
   if(v&&v!==UPDATES[0][0]){$('neuv').textContent=`Version ${v} laden`;$('neuv').hidden=false}}catch{}}
-$('neuv').onclick=()=>location.reload();
+// Der Start kommt aus dem Gerätespeicher. Neu laden erst, wenn der Service Worker die neue Version vollständig gespeichert hat
+$('neuv').onclick=async()=>{const b=$('neuv');b.disabled=true;b.textContent='Lädt …';let ok=false;
+ try{const r=await navigator.serviceWorker.getRegistration();if(!r)ok=true;else ok=await Promise.race([(async()=>{await r.update();const w=r.installing||r.waiting;if(w&&w.state!=='activated')await new Promise((f,x)=>w.addEventListener('statechange',()=>w.state==='activated'?f():w.state==='redundant'&&x()));return true})(),new Promise(f=>setTimeout(f,20000,false))])}catch{}
+ if(ok)location.reload();else{b.disabled=false;b.textContent='Netz zu schwach, nochmal versuchen'}};
 addEventListener('visibilitychange',neueVersion);neueVersion();
 /*app-ende*/
 }

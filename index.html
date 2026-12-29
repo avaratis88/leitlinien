@@ -157,6 +157,19 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 .sf .nd{margin-top:14px}
 .fc path{fill:none;stroke:var(--c);stroke-width:2.25}.fc polygon,.fc text{fill:var(--c)}
 
+/* Rechner */
+.re{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:12px 10px 0 0;padding:0 14px;border:1.5px solid var(--link);border-radius:6px;background:var(--bg);color:var(--link);font-size:15px;font-weight:600;line-height:1.2;text-align:left}
+.re svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nd .re{align-self:center;margin:10px 0 0;padding:6px 10px;hyphens:manual}@media(max-width:600px){.nd .re{padding:6px 8px;text-align:center}.nd .re svg{display:none}}
+#rf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding-top:8px}
+#rf label{display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:1.3;color:var(--mut)}#rf label span{display:flex;align-items:center;margin-top:3px;border:1px solid var(--mut);border-radius:6px;color:var(--mut)}
+#rf label span:focus-within{outline:3px solid var(--link);outline-offset:1px}
+#rf input{flex:1;width:100%;height:46px;border:0;padding:0 4px 0 12px;background:none;color:var(--ink);font:600 18px Archivo,system-ui,sans-serif;outline:0}#rf label i{font-style:normal;padding-right:12px;white-space:nowrap}
+#ro{margin-top:16px}#ro p{margin:10px 0 0}
+.rz{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
+.rz b{font-size:26px;font-stretch:80%;line-height:1.15;font-variant-numeric:tabular-nums;text-align:right}.rz b.kl{font-size:18px}
+.rz small{color:var(--mut);font-size:14px}.rz small:last-child:nth-child(4){text-align:right;font-weight:600;color:var(--ink)}.rz small.an{color:var(--hot)!important}
+
 /* Blatt: Empfehlung nachschlagen, Sprungliste */
 .ge{padding-bottom:12px}.ge .rec{padding-bottom:2px}.ge .meta{margin:0;font-size:14px}.ge a{display:inline-block;padding:4px 0}
 .gz{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.gz span{display:grid}.gz small{color:var(--mut);font-size:14px}.gz small.ab{color:var(--alt)}.gz a{font-weight:600}
@@ -218,6 +231,7 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
+['2.9','29.12.2026',['Rechner an Dosisschwellen: Gewicht und Spritze eingeben, die Schwelle erscheint in ml/h']],
 ['2.8','29.12.2026',['Schritt für Schritt: Knöpfe mit Pfeil und kräftiger Farbe, Ergebnisse nur noch umrandet']],
 ['2.6','29.12.2026',['Fließschemata wahlweise Schritt für Schritt: eine Frage nach der anderen, frühere Antworten zum Zurückspringen']],
 ['2.5','28.12.2026',['Dropdown neben der Suche, nach Themen gruppiert, öffnet die Leitlinie direkt']],
@@ -268,6 +282,45 @@ const wire=(box,ps)=>{const B=box.getBoundingClientRect(),P=n=>{const q=box.quer
 const wires=()=>document.querySelectorAll('.fc').forEach(b=>wire(b,L.ablauf[+b.dataset.i].pfeile));
 const wireRo=new ResizeObserver(wires);document.fonts?.ready.then(wires);
 const at1=a=>{const t=a.t.replace(/^Ablauf: /,'');return t[0].toUpperCase()+t.slice(1)};
+// Rechner an Dosisschwellen, Daten je Leitlinie im Feld rechner
+const rk1=(l,j)=>`<button class="re" data-re="${l.id}-${j}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>${esc(l.rechner[j].t)}</button>`;
+const rek=(l,art,i)=>(l.rechner||[]).map((r,j)=>r.an.some(a=>a[0]===art&&a[1]===i&&!a[2])?rk1(l,j):'').join('');
+const rekk=(i,k)=>(L.rechner||[]).map((r,j)=>r.an.some(a=>a[0]==='a'&&a[1]===i&&a[2]===k)?rk1(L,j):'').join('');
+// Rechner an einzelnen Knoten eines Fließschemas, nach dem Zeichnen eingesetzt
+const rekn=()=>{if(st.q||st.tab!=='a'||!L)return;(L.rechner||[]).forEach((r,j)=>r.an.forEach(a=>{if(a[0]==='a'&&a[2])document.querySelectorAll(`#s${a[1]} .fc [data-n="${a[2]}"]`).forEach(n=>n.insertAdjacentHTML('beforeend',rk1(L,j)))}))};
+const zahl=s=>{s=String(s).trim().replace(',','.');return /^\d+(\.\d+)?$|^\.\d+$/.test(s)?+s:NaN};
+const EPS=1e-9,fmt=(x,n)=>x.toLocaleString('de-DE',{maximumFractionDigits:n,useGrouping:false});
+// Raten: ab 1 ml/h eine Nachkommastelle, darunter zwei; Obergrenzen werden abgerundet
+const rund=(x,ab)=>{const n=x<1?2:1,f=10**n;return fmt(ab?Math.floor(x*f+EPS)/f:Math.round(x*f+EPS)/f,n)};
+const dos=x=>fmt(x,x<1?3:x<10?2:1);
+const rate=(d,e,kg,mgml)=>e==='ml/kg/h'?d*kg:e==='mg/kg/h'?d*kg/mgml:d*kg*60/(mgml*1000);
+const dosisAus=(v,e,kg,mgml)=>v/rate(1,e,kg,mgml);
+const lage=(x,[a,b,art])=>art==='ab'?(b!=null&&x>=b-EPS?['oberhalb des Bereichs',1]:x>=a-EPS?[b!=null?'im Bereich':'erreicht',1]:['nicht erreicht',0]):art==='max'?(x>a+EPS?['überschritten',1]:['eingehalten',0]):art==='unter'?(x<a-EPS?['trifft zu',1]:['trifft nicht zu',0]):art==='bis'?(x<=a+EPS?['trifft zu',1]:['trifft nicht zu',0]):x<a-EPS?['unterhalb',0]:x>b+EPS?['oberhalb',1]:['im Bereich',0];
+const rz=(a,b,c='',d='',an=0,kl=0)=>`<div class="rz"><span>${esc(a)}</span><b${kl?' class="kl"':''}>${esc(b)}</b><small>${esc(c)}</small><small${an?' class="an"':''}>${esc(d)}</small></div>`;
+const gr=([a,b,art],e)=>`${{ab:'ab ',max:'höchstens ',unter:'< ',bis:'≤ ',von:''}[art]}${fmt(a,3)}${b!=null?'–'+fmt(b,3):''} ${e}`;
+const KG='Gewichtsbezug (Ideal- oder Gesamtgewicht) nicht angegeben.';
+const KKEY='llk-konz';let KONZ={};try{KONZ=JSON.parse(localStorage.getItem(KKEY))||{}}catch{}
+const RF={
+ rate:{f:r=>[['kg','Körpergewicht','kg'],...(r.einheit==='ml/kg/h'?[]:[['mg',r.stoff+' in der Spritze','mg',KONZ[r.stoff]?.[0]],['ml','Volumen der Spritze','ml',KONZ[r.stoff]?.[1]||'50']]),['v',r.einheit==='ml/kg/h'?'Aktuelles Effluat (optional)':'Aktuelle Laufrate (optional)','ml/h']],
+  o:(r,w)=>{const eff=r.einheit==='ml/kg/h',c=eff?1:w.mg/w.ml;if(!(w.kg>0)||!(c>0)||!isFinite(c))return'';const x=w.v>=0?dosisAus(w.v,r.einheit,w.kg,c):NaN;
+   return r.grenzen.map(g=>{const[a,b,art,t,q]=g,m=art==='max',z=d=>rund(rate(d,r.einheit,w.kg,c),m),l=isNaN(x)?['',0]:lage(x,g);return rz(t,`${{ab:'ab ',max:'max. ',von:''}[art]}${z(a)}${b!=null?'–'+z(b):''} ml/h`,`${gr(g,r.einheit)} (${q})`,l[0],l[1])}).join('')
+    +(isNaN(x)?'':rz(`Aktuell ${fmt(w.v,2)} ml/h`,`${dos(x)} ${r.einheit}`,'','',0,1))+(eff?'':`<p class="meta">Gerechnet mit ${fmt(c*(r.einheit==='mg/kg/h'?1:1000),2)} ${r.einheit==='mg/kg/h'?'mg':'µg'}/ml.</p>`)+`<p class="meta">${KG}</p>`}},
+ dosis:{f:r=>[['kg','Körpergewicht','kg'],...(r.summe?[['s',r.summe[0]+' (optional)',r.summe[1]]]:[])],
+  o:(r,w)=>!(w.kg>0)?'':r.zeilen.map(([t,f,e,q,ab,fest,pk])=>rz(t,ab&&w.kg>=ab?fest:`${rund(f*w.kg)} ${e}`,q,pk?`${Math.ceil(f*w.kg/pk[0]-EPS)} ${pk[1]}`:'',0,ab&&w.kg>=ab&&fest.length>9)).join('')
+   +(r.summe&&w.s>=0?rz(`${r.summe[0]}: ${fmt(w.s,1)} ${r.summe[1]}`,`${dos(w.s/w.kg)} ${r.summe[2]}`,r.summe[4],w.s/w.kg>r.summe[3]+EPS?'überschritten':'nicht überschritten',w.s/w.kg>r.summe[3]+EPS,1):'')+`<p class="meta">${KG}</p>`},
+ oxy:{f:()=>[['p','PaO₂','mmHg'],['f','FiO₂ (0,21–1,0 oder %)','']],
+  o:(r,w)=>{const f=w.f>1?w.f/100:w.f;if(!(w.p>0)||!(w.f>0))return'';if(f<.21-EPS||f>1)return'<p class="meta">FiO₂ zwischen 0,21 und 1,0 oder 21 und 100 % eingeben.</p>';const x=w.p/f;return rz('PaO₂/FiO₂',`${Math.round(x)} mmHg`,`FiO₂ ${fmt(f,2)}`)+r.grenzen.map(g=>{const l=lage(x,g);return rz(g[3],gr(g,'mmHg'),g[4],l[0],l[1],1)}).join('')}},
+ na:{f:()=>[['a','S-Na⁺ vorher','mmol/l'],['b','S-Na⁺ jetzt','mmol/l'],['h','Abstand der Messungen','h']],
+  o:(r,w)=>{if(!(w.a>0)||!(w.b>0)||!(w.h>0))return'';if(w.h>24)return'<p class="meta">Die Grenzen gelten für jeden 24-h-Zeitraum. Bitte zwei Werte mit höchstens 24 h Abstand nehmen.</p>';const x=w.b-w.a;return rz(`Änderung in ${fmt(w.h,1)} h`,`${x>0?'+':x<0?'−':''}${fmt(Math.abs(x),1)} mmol/l`)+r.grenzen.map(([g,t,q])=>rz(t,`${g} mmol/l`,q,x>g+EPS?'überschritten':'nicht überschritten',x>g+EPS,1)).join('')}}};
+let RE=null;
+function rechner(l,j){RE=l.rechner[j];const F=RF[RE.typ];
+ blatt(RE.t,`<div id="rf">${F.f(RE).map(([n,t,e,v])=>`<label>${esc(t)}<span><input name="${n}" type="text" inputmode="decimal" autocomplete="off" value="${esc(v??'')}">${e?`<i>${e}</i>`:''}</span></label>`).join('')}</div><div id="ro" aria-live="polite"></div>${RE.h?`<p class="meta">${esc(RE.h)}</p>`:''}<p class="meta">${esc(l.titel)}${alt(l)||offen(l)?', '+gilt(l):''}. Rechenhilfe, Ergebnis vor Anwendung prüfen.</p>`);
+ rechne();$('rf').querySelector('input').focus()}
+function rechne(){const w={},falsch=[];$('rf').querySelectorAll('input').forEach(i=>{w[i.name]=zahl(i.value);if(i.value.trim()&&isNaN(w[i.name]))falsch.push(i)});
+ if(RE.stoff&&w.mg>0&&w.ml>0){KONZ[RE.stoff]=[fmt(w.mg,4),fmt(w.ml,4)];try{localStorage.setItem(KKEY,JSON.stringify(KONZ))}catch{}}
+ $('ro').innerHTML=falsch.length?'<p class="meta">Bitte nur Zahlen eingeben, z. B. 12,5.</p>':w.kg>400?'<p class="meta">Körpergewicht prüfen.</p>':RF[RE.typ].o(RE,w)||`<p class="meta">${RE.typ==='rate'&&RE.einheit!=='ml/kg/h'?'Gewicht und Spritze eingeben, dann erscheint die Schwelle in ml/h.':'Werte eingeben.'}</p>`}
+addEventListener('click',e=>{const b=e.target.closest('[data-re]');if(!b)return;const[i,j]=b.dataset.re.split('-');rechner(LL.find(l=>l.id===i),+j)});
+$('bi').addEventListener('input',e=>{if(e.target.closest('#rf'))rechne()});
 // Schritt für Schritt: derselbe Ablauf als geführte Folge. ANS = Darstellung (f Schema, s Schritte), WEG = gewählte Ausgänge je Ablauf
 const AKEY='llk-ablauf',WEG=new Map;let ANS='f';try{if(localStorage.getItem(AKEY)==='s')ANS='s'}catch{}
 const gross=t=>t[0].toUpperCase()+t.slice(1),jn=t=>t==='ja'||t==='nein';
@@ -289,7 +342,7 @@ function schritt(a,i){
  const{N,s,lose}=graph(a),w=WEG.get(L.id+'/'+i)||[];let k=s,letzte='';
  const zeilen=w.map((x,j)=>{const n=N[k],o=n.a[x];k=o.z;letzte=o.t;return`<li><button data-z="${j}" aria-label="Zurück zu: ${esc(n.t)}"><span>${esc(n.t)}</span><b>${o.t?esc(o.t):'✓'}</b></button></li>`}).join('');
  const n=N[k],vor=z=>z?N[z].t+(N[z].o.length?': '+N[z].o.join(', '):''):'im Schema kein weiterer Schritt',naechster=L.ablauf[i+1];
- return`${zeilen?`<ol class="weg" aria-label="Bisherige Schritte">${zeilen}</ol>`:''}<div class="jetzt ${n?n.c:''}">${n?`<h3 tabindex="-1">${esc(n.t)}</h3>${n.d?`<p>${esc(n.d)}</p>`:''}${n.o.length?`<ul>${n.o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${n.w?`<em>${esc(n.w)}</em>`:''}${n.r?`<p>${n.r}</p>`:''}`:`<h3 tabindex="-1">Kein weiterer Schritt</h3><p>Das Schema nennt für „${esc(gross(letzte))}“ an dieser Stelle kein weiteres Vorgehen.</p>`}</div>${n?.a.length?`<div class="aw">${n.a.map((o,j)=>`<button data-w="${j}" class="${o.c}"><span>${o.t?`<b>${esc(gross(o.t))}</b><small>${esc(vor(o.z))}</small>`:`<small>Weiter</small><b>${esc(vor(o.z))}</b>`}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>`).join('')}</div>`:`<p class="meta">Ende des Ablaufs.${n?.q&&/\?$/.test(n.t)&&naechster?` Weiter mit <a href="#${L.id}/a/${i+1}">${esc(at1(naechster))}</a>`:''}</p>`}${w.length?'<button class="vorn" data-z="0">Von vorn</button>':''}${lose.map(k=>N[k].e.outerHTML).join('')}`}
+ return`${zeilen?`<ol class="weg" aria-label="Bisherige Schritte">${zeilen}</ol>`:''}<div class="jetzt ${n?n.c:''}">${n?`<h3 tabindex="-1">${esc(n.t)}</h3>${n.d?`<p>${esc(n.d)}</p>`:''}${n.o.length?`<ul>${n.o.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${n.w?`<em>${esc(n.w)}</em>`:''}${n.r?`<p>${n.r}</p>`:''}${rekk(i,k)}`:`<h3 tabindex="-1">Kein weiterer Schritt</h3><p>Das Schema nennt für „${esc(gross(letzte))}“ an dieser Stelle kein weiteres Vorgehen.</p>`}</div>${n?.a.length?`<div class="aw">${n.a.map((o,j)=>`<button data-w="${j}" class="${o.c}"><span>${o.t?`<b>${esc(gross(o.t))}</b><small>${esc(vor(o.z))}</small>`:`<small>Weiter</small><b>${esc(vor(o.z))}</b>`}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>`).join('')}</div>`:`<p class="meta">Ende des Ablaufs.${n?.q&&/\?$/.test(n.t)&&naechster?` Weiter mit <a href="#${L.id}/a/${i+1}">${esc(at1(naechster))}</a>`:''}</p>`}${w.length?'<button class="vorn" data-z="0">Von vorn</button>':''}${lose.map(k=>N[k].e.outerHTML).join('')}`}
 // Auswahl übernehmen und den aktuellen Schritt samt Knöpfen ins Bild holen
 function gehe(b,neu){
  const f=b.closest('.sf'),i=+f.dataset.i,k=L.id+'/'+i;WEG.set(k,neu(WEG.get(k)||[]));f.innerHTML=schritt(L.ablauf[i],i);
@@ -337,9 +390,9 @@ const quer=(k,i,ohneE)=>{const x=[...L.ablauf.map((a,j)=>a.k===i?`<a href="#${L.
 const nrw=l=>{const n=Math.max(...l.kap.flatMap(k=>k.recs.map(r=>r[0].length)));return n>7?'ln2':n>4?'ln':''};
 // Abschnitte eines Reiters: {t: Titel, h: Inhalt, k: Kapitel, n: Anzahl}
 const teile={
- k:()=>[...(L.zahlen.length?[{t:'Zahlen zum Merken',i:'z',h:`<dl class="nums">${L.zahlen.map(z=>`<div><dt>${esc(z[0])}</dt><dd>${esc(z[1])} ${refs(z[2],L)}</dd></div>`).join('')}</dl>`}]:[]),...L.kap.map((k,i)=>({t:k.t,k,i,m:['k',k.t],h:`<ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>${quer(k,i)}`}))],
- a:()=>L.ablauf.map((a,i)=>({t:at1(a),i,m:['a',a.t],h:flow(a,i)})),
- t:()=>(L.tab||[]).map((t,i)=>({t:tt(t)[0],i,m:['t',t.t],h:tab(t)})),
+ k:()=>[...(L.zahlen.length?[{t:'Zahlen zum Merken',i:'z',h:`<dl class="nums">${L.zahlen.map(z=>`<div><dt>${esc(z[0])}</dt><dd>${esc(z[1])} ${refs(z[2],L)}</dd></div>`).join('')}</dl>`}]:[]),...L.kap.map((k,i)=>({t:k.t,k,i,m:['k',k.t],h:`<ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>${rek(L,'k',i)}${quer(k,i)}`}))],
+ a:()=>L.ablauf.map((a,i)=>({t:at1(a),i,m:['a',a.t],h:flow(a,i)+rek(L,'a',i)})),
+ t:()=>(L.tab||[]).map((t,i)=>({t:tt(t)[0],i,m:['t',t.t],h:tab(t)+rek(L,'t',i)})),
  e:()=>L.kap.map((k,i)=>{const a=k.recs.filter(pass),b=st.g?[]:k.info;return{t:k.t,k,i,m:['k',k.t],n:a.length,h:a.map(r=>row(L,r)).join('')+(b.length?`<h3>Aus dem Begleittext</h3>${b.map(r=>inf(L,r)).join('')}`:'')+quer(k,i,1),leer:!a.length&&!b.length}}).filter(x=>!x.leer)};
 const filt=ls=>{const g=[...new Set(ls.flatMap(l=>l.grade||['soll','sollte','kann']))];return`<div class="fil" role="group" aria-label="Empfehlungsgrad">${[['','Alle Grade'],...g.map(x=>[x,FG[x][0]])].map(x=>`<button data-g="${x[0]}" aria-pressed="${st.g===x[0]}">${esc(x[1])}</button>`).join('')}</div>`};
 let SEK=[];
@@ -372,7 +425,7 @@ function draw(){
  if(st.q)$('out').innerHTML=treffer();else if(st.l){L=LL.find(l=>l.id===st.l);$('out').innerHTML=leitlinie()}else $('out').innerHTML=st.u?historie():st.m?merkseite():heim();
  document.title=(st.l&&!st.q?L.titel+' – ':st.u&&!st.q?'Update-Historie – ':st.m&&!st.q?'Gemerkt – ':'')+'Leitlinienkompendium';
  $('sprung').hidden=SEK.length<2;$('sprung').textContent=st.q||st.m?'Leitlinien':{k:'Kapitel',a:'Abläufe',t:'Tabellen',e:'Kapitel'}[st.tab];
- fuss();wireRo.disconnect();document.querySelectorAll('.fc').forEach(e=>wireRo.observe(e));wires();spion()}
+ rekn();fuss();wireRo.disconnect();document.querySelectorAll('.fc').forEach(e=>wireRo.observe(e));wires();spion()}
 
 // Markiert den sichtbaren Abschnitt in der Seitenleiste
 let AKT=-1;
@@ -441,6 +494,7 @@ function parse(t){
  for(const l of o.ll){
   need(/^[a-z0-9]+$/.test(l.id)&&['titel','art','reg','version','stand','bis','hinweis','zitat'].every(k=>S(l[k]))&&web(l.url)&&web(l.pdf)&&(!l.grade||l.grade.every(g=>o.fg[g])));
   need(A(l.zahlen)&&l.zahlen.every(z=>S(z[0])&&S(z[1])&&nrs(z[2]))&&(!l.tab||l.tab.every(t=>S(t.t)&&t.z.every(z=>z.every(S)))));
+  need(!l.rechner||A(l.rechner)&&l.rechner.every(r=>S(r.t)&&RF[r.typ]&&S(r.h)&&A(r.an)&&r.an.every(a=>/^[akt]$/.test(a[0])&&Number.isInteger(a[1])&&(!a[2]||/^[a-z0-9]+$/i.test(a[2])))&&(r.typ!=='rate'||/^(µg\/kg\/min|mg\/kg\/h|ml\/kg\/h)$/.test(r.einheit)&&S(r.stoff))&&(r.typ==='dosis'?r.zeilen.every(z=>S(z[0])&&z[1]>0&&S(z[2])):r.grenzen.every(g=>g[0]>0))));
   need(A(l.kap)&&l.kap.every(k=>S(k.t)&&S(k.k)&&k.kurz.every(x=>S(x[0])&&nrs(x[1]))&&k.recs.every(r=>nr(r[0])&&S(o.gr[r[1]])&&/^[a-z]+$/.test(r[1])&&S(r[2])&&S(r[3]))&&k.info.every(r=>S(r[0])&&S(r[1]))));
   for(const a of l.ablauf){
    const n=a.raster.flatMap(x=>!x?[]:x.col||[x]),ids=n.map(x=>x[0]);

@@ -241,6 +241,7 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
+['2.12','30.12.2026',['Perioperative Antibiotikaprophylaxe: eigener Reiter „Regime“ mit Eingriff und Antibiotikum, nach Fachgebiet']],
 ['2.11','30.12.2026',['Übersicht und Auswahl: Gruppe „Intensivmedizin“ um einen Eintrag ergänzt']],
 ['2.10','29.12.2026',['Startet sofort aus dem Gerätespeicher, auch wenn das WLAN hängt','Suche: Leitlinientitel zählt mit, Tippfehler werden erkannt, mehr Synonyme und Handelsnamen','Suchergebnis: Zahlen, Tabellenzeilen, Rechner und Abläufe stehen oben, lange Trefferlisten sind eingeklappt']],
 ['2.9','29.12.2026',['Rechner an Dosisschwellen: Gewicht und Spritze eingeben, die Schwelle erscheint in ml/h']],
@@ -391,13 +392,15 @@ function gehe(b,neu){
 const flow=(a,i)=>`${alt(L)||offen(L)?`<p class="meta que">Leitlinie: ${gilt(L)}</p>`:''}<div class="um" role="group" aria-label="Darstellung">${[['f','Schema'],['s','Schritt für Schritt']].map(([k,t])=>`<button data-um="${k}" aria-pressed="${ANS===k}">${t}</button>`).join('')}</div>${ANS==='s'?`<div class="sf" data-i="${i}">${schritt(a,i)}</div>`:`<div class="fc" data-i="${i}"><svg aria-hidden="true"></svg>${raster(a)}</div>`}<p class="meta">${a.a?`<a href="${esc(a.url||L.anlage(a.a))}">${esc(a.quelle||'Originalalgorithmus (Anlage '+a.a+')')}</a>`:'Aus den verlinkten Empfehlungen abgeleitet, kein Originalalgorithmus der Leitlinie.'}</p>`;
 // Fundstelle in Klammern vom Tabellentitel trennen
 const tt=t=>{const m=/^(.*?) \(([^()]*(?:Tab\.|S\.|Abb\.|Infobox|Kapitel|Anhang|Expertenempf)[^()]*)\)$/.exec(t.t);return m?[m[1],m[2]]:[t.t,'']};
+// Regime-Tabellen (Eingriff → Antibiotikum) stehen im eigenen Reiter r, Nummer j wie in l.tab
+const istR=t=>!!t.w&&t.z[0][0]==='Eingriff'&&t.z[0][1]==='1. Wahl',tl=(l,j)=>`#${l.id}/${istR(l.tab[j])?'r':'t'}/${j}`;
 const tab=t=>{const n=t.z[0].length,z=(x,i)=>x.map((c,j)=>i<0?`<th scope="col">${esc(c)}</th>`:j?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('');
  return`${tt(t)[1]?`<p class="meta que">${esc(tt(t)[1])}</p>`:''}<div class="tb${t.w?' w':''}" tabindex="0" role="region" aria-label="${esc(t.t)}"><table${n>2?` class="br" style="--tw:${n*165}px"`:''}>${t.w?`<thead><tr>${z(t.z[0],-1)}</tr></thead>`:''}<tbody>${t.z.slice(t.w?1:0).map(x=>`<tr>${z(x,1)}</tr>`).join('')}</tbody></table></div>${t.h?`<p class="meta">${esc(t.h)}</p>`:''}`};
 // Gelesen-Marken je Kapitel; neue Version der Leitlinie = wieder ungelesen
 const RKEY='llk-gelesen';let READ=new Set();try{READ=new Set(JSON.parse(localStorage.getItem(RKEY))||[])}catch{}
 const rk=(l,k)=>JSON.stringify([l.id,l.version,k.t]),nRead=l=>l.kap.filter(k=>READ.has(rk(l,k))).length;
 const rb=(l,k)=>`<button class="rd" data-read="${l.kap.indexOf(k)}" aria-pressed="${READ.has(rk(l,k))}" aria-label="Kapitel ${esc(k.t)} gelesen"><i aria-hidden="true">✓</i>Gelesen</button>`;
-const nRec=l=>l.kap.reduce((a,k)=>a+k.recs.length,0),nTab=l=>(l.tab||[]).length;
+const nRec=l=>l.kap.reduce((a,k)=>a+k.recs.length,0),nTab=(l,re=false)=>(l.tab||[]).filter(t=>istR(t)===re).length;
 const stufe=l=>(l.art.match(/^S\d\w?/)||[''])[0],ende=l=>/^\d+\.\d+\.\d{4}$/.test(l.bis)?new Date(l.bis.split('.').reverse().map(x=>x.padStart(2,'0')).join('-')+'T23:59:59'):null;
 const alt=l=>{const d=ende(l);return d&&d<new Date()},offen=l=>!ende(l);
 const gilt=l=>alt(l)?`<span class="ab">abgelaufen ${l.bis.slice(-7).replace('.','/')}</span>`:offen(l)?'<span class="ab">Gültigkeit offen</span>':`<span>gültig bis ${l.bis.slice(-7).replace('.','/')}</span>`;
@@ -414,7 +417,7 @@ function merkseite(){
    const i=(art==='a'?l.ablauf.map(a=>a.t):art==='t'?(l.tab||[]).map(t=>t.t):l.kap.map(k=>k.t)).indexOf(name),neu=v===l.version?'':`<small class="ab">Gemerkt in Version ${esc(v)}, Inhalt bitte neu prüfen</small>`;
    if(art==='e'||art==='i'){const e=art==='e',j=l.kap.findIndex(k=>(e?k.recs:k.info).some(x=>x[0]===name));if(j<0)return null;const k=l.kap[j],x=(e?k.recs:k.info).find(x=>x[0]===name);
     return[e?1:2,`<div class="ge">${e?row(l,x):inf(l,x)}<p class="meta">${e?'':'Begleittext, '}Kapitel <a href="#${e?`${l.id}-${name}`:`${l.id}/e/${j}`}">${esc(k.t)}</a></p>${neu}</div>`]}
-   return i<0?null:[0,`<div class="gz"><span><small>${{k:'Kapitel',a:'Ablauf',t:'Tabelle'}[art]}</small><a href="#${l.id}/${art}/${i}">${esc(art==='a'?at1(l.ablauf[i]):art==='t'?tt(l.tab[i])[0]:name)}</a>${neu}</span>${mk(l,art,name)}</div>`]}).filter(Boolean).sort((a,b)=>a[0]-b[0]);
+   return i<0?null:[0,`<div class="gz"><span><small>${{k:'Kapitel',a:'Ablauf',t:'Tabelle'}[art]}</small><a href="${art==='t'?tl(l,i):`#${l.id}/${art}/${i}`}">${esc(art==='a'?at1(l.ablauf[i]):art==='t'?tt(l.tab[i])[0]:name)}</a>${neu}</span>${mk(l,art,name)}</div>`]}).filter(Boolean).sort((a,b)=>a[0]-b[0]);
   return da.length?{t:l.titel,href:'#'+l.id,n:da.length,cls:nrw(l),h:(alt(l)||offen(l)?`<p class="meta que">${gilt(l)}</p>`:'')+da.map(x=>x[1]).join('')}:null}).filter(Boolean);
  return`<div class="w kopf"><h1>Gemerkt</h1>${s.length?'':'<p>Noch nichts gemerkt. Tippe in einer Leitlinie auf das Lesezeichen neben einem Kapitel, einem Ablauf, einer Tabelle, einer Empfehlung oder einem Absatz aus dem Begleittext.</p>'}</div>${s.length?`<div class="such">${seite('',s)}</div>`:''}`}
 
@@ -425,13 +428,14 @@ function heim(){
  return`<div class="w kopf"><h1>Leitlinien nach Themen</h1></div><div class="w">${UPDATES.length?`<p class="neu">App-Version ${esc(UPDATES[0][0])} vom ${esc(UPDATES[0][1])}. <a href="#updates">Update-Historie</a></p>`:''}${themen().map(([t,a])=>`<section class="th"><h2>${t}</h2><ul class="ll">${a.map(zeile).join('')}</ul></section>`).join('')}</div>`}
 
 // Verweise eines Kapitels auf Abläufe, Tabellen und Empfehlungen
-const quer=(k,i,ohneE)=>{const x=[...L.ablauf.map((a,j)=>a.k===i?`<a href="#${L.id}/a/${j}">Ablauf: ${esc(at1(a))}</a>`:''),...(L.tab||[]).map((t,j)=>t.k===i?`<a href="#${L.id}/t/${j}">Tabelle: ${esc(tt(t)[0])}</a>`:''),ohneE?'':`<a href="#${L.id}/e/${i}">${k.recs.length===1?'1 Empfehlung':k.recs.length+' Empfehlungen'} im Detail</a>`].filter(Boolean);return x.length?`<ul class="quer">${x.map(a=>`<li>${a}</li>`).join('')}</ul>`:''};
+const quer=(k,i,ohneE)=>{const x=[...L.ablauf.map((a,j)=>a.k===i?`<a href="#${L.id}/a/${j}">Ablauf: ${esc(at1(a))}</a>`:''),...(L.tab||[]).map((t,j)=>t.k===i?`<a href="${tl(L,j)}">Tabelle: ${esc(tt(t)[0])}</a>`:''),ohneE?'':`<a href="#${L.id}/e/${i}">${k.recs.length===1?'1 Empfehlung':k.recs.length+' Empfehlungen'} im Detail</a>`].filter(Boolean);return x.length?`<ul class="quer">${x.map(a=>`<li>${a}</li>`).join('')}</ul>`:''};
 const nrw=l=>{const n=Math.max(...l.kap.flatMap(k=>k.recs.map(r=>r[0].length)));return n>7?'ln2':n>4?'ln':''};
 // Abschnitte eines Reiters: {t: Titel, h: Inhalt, k: Kapitel, n: Anzahl}
 const teile={
  k:()=>[...(L.zahlen.length?[{t:'Zahlen zum Merken',i:'z',h:`<dl class="nums">${L.zahlen.map(z=>`<div><dt>${esc(z[0])}</dt><dd>${esc(z[1])} ${refs(z[2],L)}</dd></div>`).join('')}</dl>`}]:[]),...L.kap.map((k,i)=>({t:k.t,k,i,m:['k',k.t],h:`<ul class="k">${k.kurz.map(x=>`<li>${esc(x[0])} ${refs(x[1],L)}</li>`).join('')}</ul>${rek(L,'k',i)}${quer(k,i)}`}))],
  a:()=>L.ablauf.map((a,i)=>({t:at1(a),i,m:['a',a.t],h:flow(a,i)+rek(L,'a',i)})),
- t:()=>(L.tab||[]).map((t,i)=>({t:tt(t)[0],i,m:['t',t.t],h:tab(t)+rek(L,'t',i)})),
+ t:(re=false)=>(L.tab||[]).map((t,i)=>istR(t)===re&&{t:re?tt(t)[0].replace(/^Regime /,''):tt(t)[0],i,m:['t',t.t],h:tab(t)+rek(L,'t',i)}).filter(Boolean),
+ r:()=>teile.t(true),
  e:()=>L.kap.map((k,i)=>{const a=k.recs.filter(pass),b=st.g?[]:k.info;return{t:k.t,k,i,m:['k',k.t],n:a.length,h:a.map(r=>row(L,r)).join('')+(b.length?`<h3>Aus dem Begleittext</h3>${b.map(r=>inf(L,r)).join('')}`:'')+quer(k,i,1),leer:!a.length&&!b.length}}).filter(x=>!x.leer)};
 const filt=ls=>{const g=[...new Set(ls.flatMap(l=>l.grade||['soll','sollte','kann']))];return`<div class="fil" role="group" aria-label="Empfehlungsgrad">${[['','Alle Grade'],...g.map(x=>[x,FG[x][0]])].map(x=>`<button data-g="${x[0]}" aria-pressed="${st.g===x[0]}">${esc(x[1])}</button>`).join('')}</div>`};
 let SEK=[];
@@ -439,7 +443,7 @@ const seite=(vor,s)=>{SEK=s;return`<div class="w sp"><nav class="toc" aria-label
 const ziel=x=>`<span>${esc(x.t)}</span>${x.k&&READ.has(rk(L,x.k))?'<small aria-label="gelesen">✓</small>':x.n!=null?`<small>${x.n}</small>`:''}`;
 
 function leitlinie(){
- const T=[['k','Kurzfassung',''],['a','Abläufe',L.ablauf.length],['t','Tabellen',nTab(L)],['e','Empfehlungen',nRec(L)]].filter(t=>t[2]!==0);
+ const T=[['k','Kurzfassung',''],['r','Regime',nTab(L,true)],['a','Abläufe',L.ablauf.length],['t','Tabellen',nTab(L)],['e','Empfehlungen',nRec(L)]].filter(t=>t[2]!==0);
  if(!T.some(t=>t[0]===st.tab))st.tab='k';
  return`<div class="w kopf"><h1>${esc(L.titel)}</h1><p>${esc(L.art)}, ${esc(L.reg)}, Version ${esc(L.version)}, Stand ${esc(L.stand)}${alt(L)||offen(L)?'':`, gültig bis ${esc(L.bis)}`}${L.status?`, ${esc(L.status)}`:''}. <a href="${esc(L.pdf)}">Langfassung</a></p>${alt(L)?`<p class="warn">Gültigkeit am ${esc(L.bis)} abgelaufen.</p>`:offen(L)?`<p class="warn">Gültigkeit: ${esc(L.bis)}</p>`:''}<p id="stand-l" role="status">${stand()}</p></div>
  <nav id="tabs" aria-label="Ansicht"><div class="w">${T.map(t=>`<a href="#${L.id}${t[0]==='k'?'':'/'+t[0]}"${t[0]===st.tab?' aria-current="page"':''}>${t[1]}${t[2]?`<small>${t[2]}</small>`:''}</a>`).join('')}</div></nav>
@@ -467,7 +471,7 @@ function treffer(){
  const wd=E.some(e=>e.d),anz=(n,...a)=>wd?Math.min(n,von(...a).filter(e=>e.d).length):n;
  if(!st.g&&!num){const tz=von('t'),mitZ=new Set(tz.map(e=>e.l.id+e.j)),zeilen=[...tz,...von('tt').filter(e=>!mitZ.has(e.l.id+e.j))];
   const zahlen=von('z').map(e=>`<div class="bz"><b>${hl(e.x[0],gs)}</b><span>${hl(e.x[1],gs)} ${refs(e.x[2],e.l)}<small>${wo(e.l)}</small></span></div>`);
-  const tab=zeilen.map(e=>{const t=e.l.tab[e.j],q=`<small><a href="#${e.l.id}/t/${e.j}">Tabelle: ${esc(tt(t)[0])}</a>${t.h&&e.art==='t'?' (Hinweis dort beachten)':''}<br>${wo(e.l)}</small>`;
+  const tab=zeilen.map(e=>{const t=e.l.tab[e.j],q=`<small><a href="${tl(e.l,e.j)}">Tabelle: ${esc(tt(t)[0])}</a>${t.h&&e.art==='t'?' (Hinweis dort beachten)':''}<br>${wo(e.l)}</small>`;
    return`<div class="bt">${e.art==='tt'?'':`<b>${hl(e.x[0],gs)}</b>${e.x.length>1?`<dl>${e.x.slice(1).map((c,i)=>c&&c!=='–'?`<div>${t.w?`<dt>${esc(t.z[0][i+1]||'')}</dt>`:''}<dd>${hl(c,gs)}</dd></div>`:'').join('')}</dl>`:''}`}${q}</div>`});
   const abl=von('a').map(e=>`<div class="bt"><a href="#${e.l.id}/a/${e.j}">${esc(at1(e.l.ablauf[e.j]))}</a><small>${wo(e.l)}</small></div>`);
   const re=von('r').map(e=>`<div class="bt">${rk1(e.l,e.j)}<small>${wo(e.l)}</small></div>`);
@@ -489,7 +493,7 @@ function draw(){
  $('x').hidden=!st.q;SEK=[];$('wahl').value=st.q?'':st.l;$('gem').classList.toggle('an',GEM.length>0);st.m&&!st.q?$('gem').setAttribute('aria-current','page'):$('gem').removeAttribute('aria-current');
  if(st.q)$('out').innerHTML=treffer();else if(st.l){L=LL.find(l=>l.id===st.l);$('out').innerHTML=leitlinie()}else $('out').innerHTML=st.u?historie():st.m?merkseite():heim();
  document.title=(st.l&&!st.q?L.titel+' – ':st.u&&!st.q?'Update-Historie – ':st.m&&!st.q?'Gemerkt – ':'')+'Leitlinienkompendium';
- $('sprung').hidden=SEK.length<2;$('sprung').textContent=st.q||st.m?'Leitlinien':{k:'Kapitel',a:'Abläufe',t:'Tabellen',e:'Kapitel'}[st.tab];
+ $('sprung').hidden=SEK.length<2;$('sprung').textContent=st.q||st.m?'Leitlinien':{k:'Kapitel',a:'Abläufe',t:'Tabellen',r:'Fachgebiete',e:'Kapitel'}[st.tab];
  rekn();fuss();wireRo.disconnect();document.querySelectorAll('.fc').forEach(e=>wireRo.observe(e));wires();spion()}
 
 // Markiert den sichtbaren Abschnitt in der Seitenleiste
@@ -501,13 +505,14 @@ function spion(){const e=sekEl();if(!e.length)return;let a=e.findLastIndex(x=>x.
 addEventListener('scroll',spion,{passive:true});
 const spring=i=>sekEl()[i]?.scrollIntoView();
 
-// Adresse: #kürzel, #kürzel/k|a|t|e, #kürzel/a/0, #kürzel-Empfehlung, #?Suchbegriff
+// Adresse: #kürzel, #kürzel/k|r|a|t|e, #kürzel/a/0, #kürzel-Empfehlung, #?Suchbegriff
 const POS=new Map;let ORT=null;
 function route(zurueck){
  const h=decodeURIComponent(location.hash.slice(1)),neu=ORT!==h;if(ORT!==null&&neu)POS.set(ORT,ORTY);ORT=h;
  $('blatt').close();
- const m=/^([a-z0-9]+)(?:\/([akte])(?:\/(\d+))?|-(.+))?$/.exec(h),l=m&&LL.find(l=>l.id===m[1]);
+ const m=/^([a-z0-9]+)(?:\/([akter])(?:\/(\d+))?|-(.+))?$/.exec(h),l=m&&LL.find(l=>l.id===m[1]);
  st={u:h==='updates'&&UPDATES.length>0,m:h==='gemerkt',l:l?l.id:'',tab:l?m[4]?'e':m[2]||'k':'k',g:h[0]==='?'?st.g:'',q:h[0]==='?'?h.slice(1).trim():''};
+ if(st.tab==='t'&&m[3]&&l.tab?.[+m[3]]&&istR(l.tab[+m[3]]))st.tab='r';
  if($('q').value.trim()!==st.q)$('q').value=st.q;
  draw();
  if(zurueck&&POS.has(h)){scrollTo(0,POS.get(h))}

@@ -241,6 +241,7 @@ const M={'ä':'a','ö':'o','ü':'u','ß':'s','₂':'2','é':'e'},fold=s=>[...s.t
 // Update-Historie der App, Neuestes zuerst: [Version, Datum, Änderungen]
 let UPDATES=[];
 /*app*/UPDATES=[
+['2.11','30.12.2026',['Übersicht und Auswahl: Gruppe „Intensivmedizin“ um einen Eintrag ergänzt']],
 ['2.10','29.12.2026',['Startet sofort aus dem Gerätespeicher, auch wenn das WLAN hängt','Suche: Leitlinientitel zählt mit, Tippfehler werden erkannt, mehr Synonyme und Handelsnamen','Suchergebnis: Zahlen, Tabellenzeilen, Rechner und Abläufe stehen oben, lange Trefferlisten sind eingeklappt']],
 ['2.9','29.12.2026',['Rechner an Dosisschwellen: Gewicht und Spritze eingeben, die Schwelle erscheint in ml/h']],
 ['2.8','29.12.2026',['Schritt für Schritt: Knöpfe mit Pfeil und kräftiger Farbe, Ergebnisse nur noch umrandet']],
@@ -256,7 +257,7 @@ let UPDATES=[];
 /*app-ende*/
 let FS=[],L,st={l:'',tab:'k',g:'',q:''};
 // Themen der Übersicht. Neue Leitlinie: Kürzel hier eintragen, sonst erscheint sie unter „Weitere“.
-const THEMEN=[['Atemweg und Beatmung','awm bea niv'],['Intensivmedizin','sep das net hn hap lm'],['Hämodynamik und Volumen','hm hmk vo'],['Perioperativ und Schmerz','akut an hy pap fr'],['Regionalanästhesie','ra rap hg la'],['Geburtshilfe','gh pph'],['Kinder','nz ki med ed osa fk'],['Notfall und Schockraum','pt gz anaph mh']];
+const THEMEN=[['Atemweg und Beatmung','awm bea niv'],['Intensivmedizin','sep abx das net hn hap lm'],['Hämodynamik und Volumen','hm hmk vo'],['Perioperativ und Schmerz','akut an hy pap fr'],['Regionalanästhesie','ra rap hg la'],['Geburtshilfe','gh pph'],['Kinder','nz ki med ed osa fk'],['Notfall und Schockraum','pt gz anaph mh']];
 // Allgemeine Synonyme und Handelsnamen; ergänzt die Gruppen aus den Inhalten, wenn ein Wort dort schon vorkommt
 const SYN2=[['sectio','notsectio','not-sectio','notfallsectio','notkaiserschnitt'],['lipid','intralipid','lipofundin'],['spinal','spinalanästhesie','spa','rückenmark','rückenmarknah','rückenmarksnah','neuraxial'],['kind','kinder','pädiatrisch','säugling'],['reanimation','cpr','kreislaufstillstand','herzstillstand'],['ponv','übelkeit','erbrechen'],['hit','heparin-induziert'],['lungenembolie','lae','lungenarterienembolie'],['ass','acetylsalicylsäure','aspirin'],['vka','vitamin-k-antagonist','phenprocoumon','marcumar'],['ppsb','prothrombinkomplex'],['adrenalin','suprarenin'],['succinylcholin','succi','suxamethonium','pantolax','lysthenon'],['rocuronium','esmeron'],['sugammadex','bridion'],['enoxaparin','clexane'],['rivaroxaban','xarelto'],['apixaban','eliquis'],['edoxaban','lixiana'],['dabigatran','pradaxa'],['clopidogrel','plavix'],['ticagrelor','brilique'],['prasugrel','efient'],['tranexamsäure','cyklokapron'],['fibrinogen','haemocomplettan'],['remifentanil','ultiva'],['sufentanil','sufenta'],['piritramid','dipidolor'],['metamizol','novalgin'],['midazolam','dormicum'],['dexmedetomidin','dexdor'],['clonidin','catapresan'],['levosimendan','simdax'],['cafedrin','theodrenalin','akrinor'],['oxytocin','syntocinon'],['carbetocin','pabal'],['sulproston','nalador'],['meropenem','meronem']];
 // Suchindex: ein Eintrag je Fundstelle. f = eigener Text, c = Kapitel und Leitlinientitel (zählen mit, reichen allein aber nicht)
